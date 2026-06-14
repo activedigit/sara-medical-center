@@ -12,6 +12,8 @@ const waText = lang === 'ar'
     ? 'שלום, אני מעוניין לברר'
     : 'Hello, inquiry';
 const waLink = `${SITE.whatsapp.link}?text=${encodeURIComponent(waText)}`;
+const wazeLink = `https://www.waze.com/ul?ll=${SITE.geo.latitude},${SITE.geo.longitude}&navigate=yes`;
+const wazeLabel = lang === 'ar' ? 'ويز' : lang === 'he' ? 'וייז' : 'Waze';
 ---
 <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-surface-tint shadow-[0_-4px_20px_rgba(11,37,69,0.08)]" style="padding-bottom: env(safe-area-inset-bottom)">
   <div class="grid grid-cols-3">
@@ -34,12 +36,14 @@ const waLink = `${SITE.whatsapp.link}?text=${encodeURIComponent(waText)}`;
       <span class="text-xs font-bold">{t('common.whatsapp')}</span>
     </a>
     <a
-      href={`${import.meta.env.BASE_URL}/${lang}/booking`}
-      class="flex flex-col items-center justify-center gap-1 py-3 text-teal-700 hover:bg-teal-50 active:bg-teal-100 transition-colors"
-      aria-label={t('common.bookNow')}
+      href={wazeLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex flex-col items-center justify-center gap-1 py-3 text-[#1399c6] hover:bg-[#33CCFF]/10 active:bg-[#33CCFF]/20 transition-colors"
+      aria-label={wazeLabel}
     >
-      <Icon name="calendar" size={22} />
-      <span class="text-xs font-bold">{t('common.bookNow')}</span>
+      <img src={`${import.meta.env.BASE_URL}/images/waze.svg`} alt="" width="22" height="22" class="w-[22px] h-[22px]" />
+      <span class="text-xs font-bold">{wazeLabel}</span>
     </a>
   </div>
 </div>
