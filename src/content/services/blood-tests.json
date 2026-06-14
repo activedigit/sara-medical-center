@@ -1,0 +1,29 @@
+{
+  "slug": "blood-tests",
+  "icon": "droplet",
+  "order": 5,
+  "featured": false,
+  "title": {
+    "ar": "فحوصات دم",
+    "he": "בדיקות דם",
+    "en": "Blood Tests"
+  },
+  "shortDescription": {
+    "ar": "فحوصات دم شاملة بنتائج دقيقة وسريعة في المركز.",
+    "he": "בדיקות דם מקיפות עם תוצאות מדויקות ומהירות במרכז.",
+    "en": "Comprehensive on-site blood tests with accurate, fast results."
+  },
+  "longDescription": {
+    "ar": "نوفّر فحوصات دم متنوعة داخل المركز بنتائج سريعة ودقيقة تساعد على التشخيص الفوري، تشمل إنزيمات القلب والكبد، فحص الحمل، وتعداد الدم الكامل.",
+    "he": "אנו מציעים מגוון בדיקות דם במרכז עם תוצאות מהירות ומדויקות לאבחון מיידי, כולל אנזימי לב וכבד, בדיקת היריון וספירת דם מלאה.",
+    "en": "We offer a range of on-site blood tests with fast, accurate results for immediate diagnosis, including cardiac and liver enzymes, pregnancy test, and complete blood count."
+  },
+  "features": [
+    { "ar": "إنزيم القلب (تروبونين)", "he": "אנזים לב (טרופונין)", "en": "Cardiac enzyme (Troponin)" },
+    { "ar": "فحص الحمل", "he": "בדיקת היריון", "en": "Pregnancy test" },
+    { "ar": "إنزيمات الكبد", "he": "אנזימי כבד", "en": "Liver enzymes" },
+    { "ar": "تعداد الدم الكامل (CBC)", "he": "ספירת דם מלאה", "en": "Complete blood count (CBC)" }
+  ],
+  "relatedDoctors": [],
+  "free": false
+}

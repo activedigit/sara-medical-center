@@ -88,6 +88,38 @@ const accessibility = ariaLabel
     <path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>
   </svg>
 )}
+{name === 'scan' && (
+  <svg xmlns="http://www.w3.org/2000/svg" width={sizeAttr} height={sizeAttr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} {...accessibility}>
+    <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+    <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+    <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+    <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+    <line x1="7" y1="12" x2="17" y2="12"/>
+  </svg>
+)}
+{name === 'droplet' && (
+  <svg xmlns="http://www.w3.org/2000/svg" width={sizeAttr} height={sizeAttr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} {...accessibility}>
+    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+  </svg>
+)}
+{name === 'bone' && (
+  <svg xmlns="http://www.w3.org/2000/svg" width={sizeAttr} height={sizeAttr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} {...accessibility}>
+    <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5z"/>
+  </svg>
+)}
+{name === 'tooth' && (
+  <svg xmlns="http://www.w3.org/2000/svg" width={sizeAttr} height={sizeAttr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} {...accessibility}>
+    <path d="M12 5.5C10.5 3.5 8 3.2 6.5 4.2 5 5.2 4.6 7.2 5 9.6c.3 2 .6 3.7 1.1 5.6.4 1.6.6 3.8 1.9 3.8 1.1 0 1.3-1.9 1.5-3.4.2-1.1.4-2 1.5-2s1.3.9 1.5 2c.2 1.5.4 3.4 1.5 3.4 1.3 0 1.5-2.2 1.9-3.8.5-1.9.8-3.6 1.1-5.6.4-2.4 0-4.4-1.5-5.4C16 3.2 13.5 3.5 12 5.5z"/>
+  </svg>
+)}
+{name === 'waze' && (
+  <svg xmlns="http://www.w3.org/2000/svg" width={sizeAttr} height={sizeAttr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} {...accessibility}>
+    <path d="M21 11.4a8.4 8 0 0 1-8.5 8 9 9 0 0 1-2-.3c-1 .7-2.3 1.2-3.5 1.2.4-.8.7-1.6.8-2.5A7.9 7.9 0 0 1 4 11.4 8.4 8 0 0 1 12.5 3.4 8.4 8 0 0 1 21 11.4z"/>
+    <path d="M9 10h.01"/>
+    <path d="M15 10h.01"/>
+    <path d="M9.5 13.5a3.5 3.5 0 0 0 5 0"/>
+  </svg>
+)}
 {name === 'user' && (
   <svg xmlns="http://www.w3.org/2000/svg" width={sizeAttr} height={sizeAttr} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className} {...accessibility}>
     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>

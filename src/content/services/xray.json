@@ -1,0 +1,29 @@
+{
+  "slug": "xray",
+  "icon": "scan",
+  "order": 4,
+  "featured": false,
+  "title": {
+    "ar": "تصوير أشعة",
+    "he": "צילומי רנטגן",
+    "en": "X-ray Imaging"
+  },
+  "shortDescription": {
+    "ar": "تصوير أشعة فوري بدون انتظار وبأحدث الأجهزة.",
+    "he": "צילומי רנטגן מיידיים ללא המתנה ובמכשור מתקדם.",
+    "en": "Immediate X-ray imaging, no waiting, with advanced equipment."
+  },
+  "longDescription": {
+    "ar": "خدمة تصوير أشعة فورية داخل المركز بأحدث الأجهزة، للكشف عن الكسور والإصابات بسرعة ودقة، مع نتائج سريعة دون الحاجة لمواعيد أو انتظار.",
+    "he": "שירות צילומי רנטגן מיידי במרכז עם מכשור מתקדם, לאיתור שברים ופציעות במהירות ובדיוק, עם תוצאות מהירות ללא תורים והמתנה.",
+    "en": "Immediate on-site X-ray imaging with advanced equipment to detect fractures and injuries quickly and accurately — with fast results and no appointments or waiting."
+  },
+  "features": [
+    { "ar": "أشعة فورية بدون انتظار", "he": "צילום מיידי ללא המתנה", "en": "Immediate imaging, no waiting" },
+    { "ar": "نتائج سريعة", "he": "תוצאות מהירות", "en": "Fast results" },
+    { "ar": "أجهزة حديثة", "he": "מכשור מתקדם", "en": "Modern equipment" },
+    { "ar": "كشف الكسور والإصابات", "he": "איתור שברים ופציעות", "en": "Fracture & injury detection" }
+  ],
+  "relatedDoctors": [],
+  "free": false
+}

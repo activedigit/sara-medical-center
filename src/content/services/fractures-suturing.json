@@ -1,0 +1,29 @@
+{
+  "slug": "fractures-suturing",
+  "icon": "bone",
+  "order": 6,
+  "featured": false,
+  "title": {
+    "ar": "تجبير كسور وخياطة جروح",
+    "he": "גיבוס שברים ותפירת פצעים",
+    "en": "Fracture Casting & Suturing"
+  },
+  "shortDescription": {
+    "ar": "تجبير الكسور وخياطة الجروح فوراً بدون انتظار.",
+    "he": "גיבוס שברים ותפירת פצעים באופן מיידי וללא המתנה.",
+    "en": "Immediate fracture casting and wound suturing, no waiting."
+  },
+  "longDescription": {
+    "ar": "خدمة تجبير الكسور وخياطة الجروح على يد طاقم متخصص، بشكل فوري ودون انتظار. نتعامل مع الكسور والإصابات والجروح ونوفّر المتابعة اللازمة بعد العلاج.",
+    "he": "שירות גיבוס שברים ותפירת פצעים על ידי צוות מומחה, באופן מיידי וללא המתנה. אנו מטפלים בשברים, פציעות ופצעים ומספקים מעקב לאחר הטיפול.",
+    "en": "Fracture casting and wound suturing by a specialized team, immediately and without waiting. We handle fractures, injuries, and wounds, with post-treatment follow-up."
+  },
+  "features": [
+    { "ar": "تجبير الكسور", "he": "גיבוס שברים", "en": "Fracture casting" },
+    { "ar": "خياطة الجروح", "he": "תפירת פצעים", "en": "Wound suturing" },
+    { "ar": "بدون انتظار", "he": "ללא המתנה", "en": "No waiting" },
+    { "ar": "طاقم متخصص", "he": "צוות מומחה", "en": "Specialized team" }
+  ],
+  "relatedDoctors": [],
+  "free": false
+}

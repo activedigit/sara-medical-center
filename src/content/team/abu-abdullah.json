@@ -2,7 +2,7 @@
   "slug": "abu-abdullah",
   "order": 1,
   "photo": "/images/team/abu-abdullah.png",
-  "photoAlt": "أبو عبدالله - موظف الاستقبال في مركز سارة الطبي",
-  "name": { "ar": "أبو عبدالله", "he": "אבו עבדאללה", "en": "Abu Abdullah" },
+  "photoAlt": "محمد محاميد - موظف الاستقبال في مركز سارة الطبي",
+  "name": { "ar": "محمد محاميد", "he": "מוחמד מחאמיד", "en": "Mohammad Mahamid" },
   "role": { "ar": "موظف الاستقبال", "he": "פקיד קבלה", "en": "Reception" }
 }
