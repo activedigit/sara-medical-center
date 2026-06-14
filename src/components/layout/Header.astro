@@ -12,7 +12,7 @@ interface Props { lang: LanguageCode; pathname: string; }
 const { lang, pathname } = Astro.props;
 const t = useTranslations(lang);
 ---
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-surface-tint">
+<header class="sticky top-0 z-40 bg-white border-b border-surface-tint">
   <EmergencyBar lang={lang} />
   <div class="container max-w-[1280px] flex items-center justify-between gap-4 h-20 md:h-24">
     <a href={`${import.meta.env.BASE_URL}/${lang}/`} class="flex items-center" aria-label={SITE.name[lang]}>
