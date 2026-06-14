@@ -29,7 +29,7 @@ const t = useTranslations(lang);
     <Navigation lang={lang} pathname={pathname} />
 
     <div class="flex items-center gap-2">
-      <div class="hidden lg:block">
+      <div class="block">
         <LanguageSwitcher lang={lang} pathname={pathname} />
       </div>
       <Button variant="emergency" size="sm" href={SITE.phone.tel} class="hidden md:inline-flex" ariaLabel={`${t('common.callNow')} ${SITE.phone.display}`}>
