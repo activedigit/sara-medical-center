@@ -199,7 +199,8 @@
     "rights": "All rights reserved",
     "designedBy": "Designed & developed by",
     "privacyPolicy": "Privacy Policy",
-    "accessibility": "Accessibility"
+    "accessibility": "Accessibility",
+    "publicFeedback": "Public feedback"
   },
   "errors": {
     "notFound": "Page not found",
