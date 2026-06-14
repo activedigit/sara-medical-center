@@ -51,7 +51,6 @@ const articleJsonLd = {
         <a href={`${import.meta.env.BASE_URL}/${lang}/news/`} class="hover:text-teal">{t('nav.news')}</a>
       </nav>
       <div class="flex flex-wrap gap-2 mb-4">
-        {featured && <Badge variant="teal" class="bg-teal text-navy">{t('common.new')}</Badge>}
         {tags.map((tag) => (
           <Badge variant="navy" class="bg-white/15 text-white">{tag}</Badge>
         ))}

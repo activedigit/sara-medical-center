@@ -26,7 +26,6 @@ const formatDate = (date: Date) => {
       <Heading
         level={2}
         size="xl"
-        eyebrow={t('common.new')}
         subtitle={t('news.sectionSubtitle')}
         align="center"
       >
@@ -38,7 +37,6 @@ const formatDate = (date: Date) => {
           <Card href={`${import.meta.env.BASE_URL}/${lang}/news/${post.slug.replace(/^[a-z]+\//, '')}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col">
             <NewsCover cover={post.data.cover} alt={post.data.heroImageAlt ?? post.data.title} />
             <div class="flex flex-wrap gap-2 mb-3">
-              {post.data.featured && <Badge variant="teal" size="sm">{t('common.new')}</Badge>}
               {post.data.tags.slice(0, 1).map((tag) => (
                 <Badge variant="default" size="sm">{tag}</Badge>
               ))}

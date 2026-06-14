@@ -17,7 +17,6 @@ const formattedDate = new Intl.DateTimeFormat(localeCode, { year: 'numeric', mon
 <Card href={`${import.meta.env.BASE_URL}/${lang}/news/${slug}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col group">
   <NewsCover cover={post.data.cover} alt={post.data.heroImageAlt ?? post.data.title} />
   <div class="flex flex-wrap gap-2 mb-3">
-    {post.data.featured && <Badge variant="teal" size="sm">{t('common.new')}</Badge>}
     {post.data.tags.slice(0, 2).map((tag) => (
       <Badge variant="default" size="sm">{tag}</Badge>
     ))}
