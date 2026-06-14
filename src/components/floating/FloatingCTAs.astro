@@ -14,11 +14,11 @@ const wazeLabel = lang === 'ar' ? 'الوصول عبر Waze' : lang === 'he' ? '
     href={wazeLink}
     target="_blank"
     rel="noopener noreferrer"
-    class="relative group inline-flex items-center justify-center w-14 h-14 rounded-full bg-white shadow-floating ring-1 ring-[#33CCFF]/30 hover:scale-105 transition-transform"
+    class="relative group inline-flex items-center justify-center w-14 h-14 rounded-2xl shadow-floating hover:scale-105 transition-transform"
     aria-label={wazeLabel}
   >
-    <span class="absolute inset-0 rounded-full bg-[#33CCFF]/30 animate-pulseRing" aria-hidden="true"></span>
-    <img src={`${import.meta.env.BASE_URL}/images/waze.svg`} alt="Waze" width="36" height="36" class="w-9 h-9" />
+    <span class="absolute inset-0 rounded-2xl bg-[#33CCFF]/40 animate-pulseRing" aria-hidden="true"></span>
+    <img src={`${import.meta.env.BASE_URL}/images/waze.svg`} alt="Waze" width="56" height="56" class="relative w-14 h-14 rounded-2xl" />
     <span class="absolute end-full me-3 top-1/2 -translate-y-1/2 bg-navy text-white text-sm font-medium px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
       Waze
     </span>
