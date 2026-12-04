@@ -1,0 +1,584 @@
+---
+/**
+ * "Where does it hurt?" section: an interactive holographic 3D body (three.js, lazy-loaded)
+ * next to a body-area picker that maps each area to the center's relevant services.
+ * Works without WebGL: the area buttons and detail panel are plain HTML.
+ */
+import { getCollection } from 'astro:content';
+import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
+import healthicons from '@iconify-json/healthicons/icons.json';
+import phosphor from '@iconify-json/ph/icons.json';
+import type { IconifyJSON } from '@iconify/types';
+import type { LanguageCode } from '@i18n/utils';
+import { BODY_REGIONS, BODY_UI } from '~/data/bodyRegions';
+
+interface Props { lang: LanguageCode; }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+function svg(set: IconifyJSON, name: string, cls = ''): string {
+  const data = getIconData(set, name);
+  if (!data) return '';
+  const rendered = iconToSVG(data, { height: '1em' });
+  return iconToHTML(replaceIDs(rendered.body), { ...rendered.attributes, class: cls, 'aria-hidden': 'true', focusable: 'false' });
+}
+
+const REGION_ICONS = ['head-outline', 'heart-organ-outline', 'stomach-outline', 'arm-outline', 'leg-outline'];
+const regionIcon = (i: number, cls = '') => svg(healthicons as IconifyJSON, REGION_ICONS[i], cls);
+const ph = (name: string, cls = '') => svg(phosphor as IconifyJSON, name, cls);
+
+const services = await getCollection('services');
+const serviceBySlug = new Map(services.map((s) => [s.data.slug, s.data]));
+const SERVICE_ICONS: Record<string, string> = {
+  emergency: 'ph:siren',
+  dental: 'healthicons:tooth-outline',
+  'general-medicine': 'ph:stethoscope',
+  'blood-tests': 'ph:drop',
+  xray: 'healthicons:xray-outline',
+  'fractures-suturing': 'healthicons:bone-outline',
+  pediatrics: 'ph:baby',
+};
+const serviceIcon = (slug: string) => {
+  const [set, name] = (SERVICE_ICONS[slug] ?? 'ph:first-aid').split(':');
+  return svg((set === 'ph' ? phosphor : healthicons) as IconifyJSON, name, 'w-[1.15em] h-[1.15em]');
+};
+const ui = (key: keyof typeof BODY_UI) => BODY_UI[key][lang];
+const pediatrics = serviceBySlug.get('pediatrics');
+---
+<section class="section bg-surface-alt overflow-hidden" aria-labelledby="bx-title" id="body-explorer">
+  <div class="container max-w-[1280px]">
+    <div class="bx-grid" data-bx-root>
+      <!-- Heading -->
+      <div class="bx-head" data-reveal="up">
+        <h2 id="bx-title" class="text-4xl md:text-5xl font-bold text-navy text-balance">{ui('title')}</h2>
+        <p class="mt-4 text-lg text-ink-muted text-pretty max-w-[52ch]">{ui('subtitle')}</p>
+      </div>
+
+      <!-- 3D stage -->
+      <div class="bx-stage" data-bx-stage data-reveal="scale">
+        <div class="bx-canvas" data-bx-canvas aria-hidden="true"></div>
+
+        <div class="bx-hotspots" aria-hidden="true">
+          {BODY_REGIONS.map((region, i) => (
+            <button type="button" tabindex="-1" class="bx-hotspot" data-hotspot data-region={i} data-hidden>
+              <span class="bx-hotspot-ring"></span>
+              <span class="bx-hotspot-dot"></span>
+              <span class="bx-hotspot-label">{region.label[lang]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="bx-loader" data-bx-loader role="status">
+          <span class="bx-loader-ring" aria-hidden="true"></span>
+          <span class="text-sm font-medium text-teal-100/80">{ui('loading')}</span>
+        </div>
+
+        <p class="bx-unsupported" data-bx-unsupported hidden>
+          <Fragment set:html={ph('cube-transparent', 'w-8 h-8 text-teal-300 mx-auto mb-3')} />
+          {ui('unsupported')}
+        </p>
+
+        <div class="bx-topbar">
+          <span class="bx-chip bx-hint" data-bx-hint>
+            <Fragment set:html={ph('hand-grabbing', 'w-[1.1em] h-[1.1em]')} />
+            {ui('dragHint')}
+          </span>
+          <button type="button" class="bx-chip bx-reset" data-bx-reset>
+            <Fragment set:html={ph('corners-out', 'w-[1.1em] h-[1.1em]')} />
+            {ui('reset')}
+          </button>
+        </div>
+
+        <!-- Small screens: the detail panel sits below the stage, so offer a shortcut to it -->
+        <a href="#bx-detail" class="bx-jump" data-bx-jump>
+          <span data-bx-jump-label></span>
+          <Fragment set:html={ph('arrow-down', 'w-[1em] h-[1em]')} />
+        </a>
+      </div>
+
+      <!-- Picker + details -->
+      <div class="bx-panel">
+        <p class="text-sm font-semibold text-navy/70 mb-3" id="bx-regions-label">{ui('regionsLabel')}</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-labelledby="bx-regions-label" data-reveal-stagger>
+          {BODY_REGIONS.map((region, i) => (
+            <button type="button" class="bx-region" data-region-btn data-region={i} aria-pressed="false" aria-controls="bx-detail" data-reveal="up">
+              <Fragment set:html={regionIcon(i, 'w-6 h-6 shrink-0')} />
+              <span>{region.label[lang]}</span>
+            </button>
+          ))}
+        </div>
+
+        <div id="bx-detail" class="bx-detail" aria-live="polite" tabindex="-1">
+          <div data-detail="none" class="bx-detail-empty">
+            <span class="bx-detail-icon" aria-hidden="true">
+              <Fragment set:html={ph('hand-tap', 'w-7 h-7')} />
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-navy">{ui('promptTitle')}</h3>
+              <p class="mt-1.5 text-ink-muted leading-relaxed">{ui('promptText')}</p>
+            </div>
+          </div>
+
+          {BODY_REGIONS.map((region, i) => (
+            <div data-detail={i} hidden>
+              <div class="flex items-center gap-3.5">
+                <span class="bx-detail-icon" aria-hidden="true">
+                  <Fragment set:html={regionIcon(i, 'w-8 h-8')} />
+                </span>
+                <h3 class="text-2xl font-bold text-navy">{region.label[lang]}</h3>
+              </div>
+              <p class="mt-4 text-ink-muted leading-relaxed">{region.description[lang]}</p>
+
+              <p class="mt-6 text-sm font-semibold text-navy">{ui('servicesLabel')}</p>
+              <ul class="mt-2.5 flex flex-wrap gap-2 list-none p-0 m-0">
+                {region.services.map((slug) => {
+                  const service = serviceBySlug.get(slug);
+                  if (!service) return null;
+                  return (
+                    <li>
+                      <a href={`${base}/${lang}/services/${slug}`} class="bx-service">
+                        <Fragment set:html={serviceIcon(slug)} />
+                        <span>{service.title[lang]}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {pediatrics && (
+                <a href={`${base}/${lang}/services/pediatrics`} class="bx-kids">
+                  <Fragment set:html={ph('baby', 'w-5 h-5 shrink-0')} />
+                  <span>{ui('kidsNote')}</span>
+                  <Fragment set:html={ph('arrow-right', 'w-4 h-4 shrink-0 icon-flip-rtl')} />
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-4 flex items-start gap-2 text-sm text-ink-subtle">
+          <Fragment set:html={ph('info', 'w-4 h-4 mt-[0.2em] shrink-0')} />
+          <span>{ui('disclaimer')}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bx-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'stage' 'panel';
+  }
+  .bx-head { grid-area: head; }
+  .bx-stage { grid-area: stage; }
+  .bx-panel { grid-area: panel; }
+
+  @media (min-width: 1024px) {
+    .bx-grid {
+      column-gap: 3.5rem;
+      row-gap: 2rem;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: 'head stage' 'panel stage';
+      align-items: start;
+    }
+  }
+
+  /* ---------------- stage ---------------- */
+  .bx-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 2rem;
+    height: min(78vh, 560px);
+    min-height: 440px;
+    background:
+      radial-gradient(60% 48% at 50% 44%, rgb(63 181 181 / 0.2), transparent 72%),
+      linear-gradient(to bottom, #0f1c36, #091224);
+    box-shadow: 0 30px 60px -24px rgb(9 18 36 / 0.55), inset 0 0 0 1px rgb(146 211 213 / 0.12);
+  }
+  @media (min-width: 1024px) {
+    .bx-stage { height: 680px; }
+  }
+
+  .bx-canvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .bx-canvas :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .bx-stage.is-ready .bx-canvas { opacity: 1; }
+
+  /* loader */
+  .bx-loader {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    transition: opacity 0.5s ease, visibility 0.5s;
+  }
+  .bx-loader-ring {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 2px solid rgb(63 181 181 / 0.2);
+    border-top-color: #3fb5b5;
+    animation: bx-spin 1s linear infinite;
+  }
+  .bx-stage.is-ready .bx-loader,
+  .bx-stage.is-unsupported .bx-loader { opacity: 0; visibility: hidden; }
+
+  .bx-unsupported {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: 2rem;
+    text-align: center;
+    color: rgb(232 246 246 / 0.85);
+    max-width: 32ch;
+    margin: auto;
+  }
+
+  /* hotspots */
+  .bx-hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .bx-stage.is-ready .bx-hotspots { opacity: 1; }
+  .bx-hotspot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    pointer-events: auto;
+    cursor: pointer;
+    will-change: transform;
+    transition: opacity 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bx-hotspot[data-hidden] { opacity: 0; pointer-events: none; }
+  .bx-hotspot-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: #e8f6f6;
+    box-shadow: 0 0 0 3px rgb(63 181 181 / 0.45), 0 0 18px 2px rgb(63 181 181 / 0.85);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+  }
+  .bx-hotspot-ring {
+    position: absolute;
+    inset: 9px;
+    border-radius: 9999px;
+    border: 1.5px solid rgb(146 211 213 / 0.85);
+    animation: bx-ping 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+  .bx-hotspot:hover .bx-hotspot-dot,
+  .bx-hotspot.is-active .bx-hotspot-dot { transform: scale(1.25); background: #fff; }
+  .bx-hotspot-label {
+    position: absolute;
+    left: calc(100% - 6px);
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #e8f6f6;
+    background: rgb(9 18 36 / 0.78);
+    border: 1px solid rgb(63 181 181 / 0.4);
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+  .bx-hotspot.is-flip .bx-hotspot-label { left: auto; right: calc(100% - 6px); transform: translateX(4px); }
+  .bx-hotspot:hover .bx-hotspot-label { opacity: 1; transform: none; }
+
+  /* top bar chips */
+  .bx-topbar {
+    position: absolute;
+    inset-inline: 1rem;
+    top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    pointer-events: none;
+  }
+  .bx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #e8f6f6;
+    background: rgb(9 18 36 / 0.55);
+    border: 1px solid rgb(146 211 213 / 0.22);
+  }
+  .bx-hint { transition: opacity 0.5s ease; }
+  .bx-stage:not(.is-ready) .bx-hint,
+  .bx-stage.has-dragged .bx-hint { opacity: 0; }
+  .bx-reset {
+    margin-inline-start: auto;
+    pointer-events: auto;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, background-color 0.2s ease;
+  }
+  .bx-reset:hover { background: rgb(63 181 181 / 0.3); }
+  .bx-reset:focus-visible { outline: 2px solid #92d3d5; outline-offset: 2px; }
+  .bx-stage.has-selection .bx-reset { opacity: 1; visibility: visible; transform: none; }
+
+  /* small-screen jump link */
+  .bx-jump {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: #091224;
+    background: #e8f6f6;
+    box-shadow: 0 10px 24px -8px rgb(63 181 181 / 0.6);
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  }
+  .bx-stage.has-selection .bx-jump { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  @media (min-width: 1024px) {
+    .bx-jump { display: none; }
+  }
+
+  /* ---------------- panel ---------------- */
+  .bx-region {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding-block: 0.5rem;
+    padding-inline: 0.85rem 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1a2e5a;
+    background: #fff;
+    border: 1px solid rgb(26 46 90 / 0.12);
+    box-shadow: 0 1px 2px rgb(26 46 90 / 0.06);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  .bx-region :global(svg) { color: #2e9495; transition: color 0.2s ease; }
+  .bx-region:hover,
+  .bx-region.is-hover { border-color: rgb(63 181 181 / 0.6); background: #e8f6f6; }
+  .bx-region:active { transform: scale(0.97); }
+  .bx-region:focus-visible { outline: 2px solid #3fb5b5; outline-offset: 2px; }
+  .bx-region[aria-pressed='true'] { background: #1a2e5a; border-color: #1a2e5a; color: #fff; }
+  .bx-region[aria-pressed='true'] :global(svg) { color: #5fbdc0; }
+
+  .bx-detail {
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 4px 14px -2px rgb(26 46 90 / 0.08), 0 2px 6px -1px rgb(26 46 90 / 0.04);
+    outline: none;
+    scroll-margin-top: 6rem;
+  }
+  @media (min-width: 640px) {
+    .bx-detail { padding: 1.75rem; }
+  }
+  .bx-detail > [hidden],
+  .bx-unsupported[hidden] { display: none; }
+  .bx-detail > div:not([hidden]) { animation: bx-fade 0.35s ease both; }
+  .bx-detail-empty { display: flex; align-items: flex-start; gap: 1rem; }
+  .bx-detail-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+    color: #206f70;
+    background: #e8f6f6;
+  }
+  .bx-service {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1a2e5a;
+    background: #fbf6ed;
+    border: 1px solid #e8dfd0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .bx-service :global(svg) { color: #2e9495; }
+  .bx-service:hover { background: #1a2e5a; border-color: #1a2e5a; color: #fff; }
+  .bx-service:hover :global(svg) { color: #5fbdc0; }
+  .bx-service:focus-visible,
+  .bx-kids:focus-visible { outline: 2px solid #3fb5b5; outline-offset: 2px; }
+  .bx-kids {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #f2ebe0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: #206f70;
+  }
+  .bx-kids:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+  @keyframes bx-spin { to { transform: rotate(360deg); } }
+  @keyframes bx-ping {
+    0% { transform: scale(0.8); opacity: 0.9; }
+    80%, 100% { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes bx-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-hotspot-ring { animation: none; opacity: 0.6; transform: scale(1.4); }
+    .bx-loader-ring { animation-duration: 3s; }
+    .bx-detail > div:not([hidden]) { animation: none; }
+  }
+</style>
+
+<script>
+  import type { BodyScene } from '../../scripts/body-explorer/scene';
+
+  function initBodyExplorer(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>('[data-bx-stage]');
+    const canvasHost = root.querySelector<HTMLElement>('[data-bx-canvas]');
+    if (!stage || !canvasHost) return;
+
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-region-btn]'));
+    const hotspots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hotspot]'));
+    const details = Array.from(root.querySelectorAll<HTMLElement>('[data-detail]'));
+    const reset = root.querySelector<HTMLButtonElement>('[data-bx-reset]');
+    const jumpLabel = root.querySelector<HTMLElement>('[data-bx-jump-label]');
+    const unsupported = root.querySelector<HTMLElement>('[data-bx-unsupported]');
+    const labels = buttons.map((b) => b.textContent?.trim() ?? '');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current: number | null = null;
+    let scene: BodyScene | null = null;
+
+    function setRegion(region: number | null) {
+      current = region;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.region) === region)));
+      hotspots.forEach((h) => h.classList.toggle('is-active', Number(h.dataset.region) === region));
+      details.forEach((d) => {
+        d.hidden = d.dataset.detail !== (region === null ? 'none' : String(region));
+      });
+      stage!.classList.toggle('has-selection', region !== null);
+      if (jumpLabel) jumpLabel.textContent = region === null ? '' : labels[region] ?? '';
+      scene?.select(region);
+    }
+
+    function highlight(region: number | null) {
+      buttons.forEach((b) => b.classList.toggle('is-hover', Number(b.dataset.region) === region));
+    }
+
+    buttons.forEach((button) => {
+      const region = Number(button.dataset.region);
+      button.addEventListener('click', () => setRegion(current === region ? null : region));
+      button.addEventListener('pointerenter', () => scene?.setHover(region));
+      button.addEventListener('pointerleave', () => scene?.setHover(null));
+      button.addEventListener('focus', () => scene?.setHover(region));
+      button.addEventListener('blur', () => scene?.setHover(null));
+    });
+    hotspots.forEach((hotspot) => {
+      const region = Number(hotspot.dataset.region);
+      hotspot.addEventListener('click', () => setRegion(region));
+      hotspot.addEventListener('pointerenter', () => {
+        scene?.setHover(region);
+        highlight(region);
+      });
+      hotspot.addEventListener('pointerleave', () => {
+        scene?.setHover(null);
+        highlight(null);
+      });
+    });
+    reset?.addEventListener('click', () => setRegion(null));
+
+    async function load() {
+      try {
+        const { createBodyScene } = await import('../../scripts/body-explorer/scene');
+        scene = await createBodyScene({
+          stage: stage!,
+          canvasHost: canvasHost!,
+          hotspots,
+          reducedMotion,
+          onPick: (region) => {
+            if (region === null && current === null) return;
+            setRegion(region);
+          },
+          onHover: highlight,
+          onFirstDrag: () => stage!.classList.add('has-dragged'),
+        });
+        stage!.classList.add('is-ready');
+        if (current !== null) scene.select(current);
+      } catch (error) {
+        console.warn('[body-explorer] 3D view unavailable:', error);
+        stage!.classList.add('is-unsupported');
+        if (unsupported) unsupported.hidden = false;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '400px 0px' },
+      );
+      io.observe(stage);
+    } else {
+      load();
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-bx-root]').forEach(initBodyExplorer);
+</script>

@@ -33,5 +33,9 @@ export default defineConfig({
     css: {
       preprocessorOptions: {},
     },
+    build: {
+      // The lazily loaded 3D body explorer chunk (three.js) is ~520 kB before gzip.
+      chunkSizeWarningLimit: 600,
+    },
   },
 });
