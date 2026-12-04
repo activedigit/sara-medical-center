@@ -6,7 +6,7 @@
  * Variants
  *  - feature : large navy tile (home bento, 2x2 at lg) with the hours chip and a direct call button
  *  - banner  : the same navy card laid out as a full-width row (services listing page)
- *  - wide    : 2-column tile at lg, icon beside the text, faint watermark of the glyph
+ *  - wide    : 2-column tile at lg (resting hue tint), icon beside the text, faint corner watermark of the glyph from xl
  *  - compact : 1-column tile, icon beside the text on phones and stacked above it from sm
  *  - detail  : listing card with the first features of the service
  *
@@ -126,8 +126,13 @@ const titleSize: Record<string, string> = {
     >
       <div class="svc-deco" aria-hidden="true">
         <span class="svc-wash"></span>
+        {/*
+          Corner watermark, shown only from xl, where the text column can spare the room for it. Rotated, the glyph
+          reaches at most about 105px into the card from the inline-end edge; the card padding (32px) plus the
+          xl:pe-20 (80px) on the text column below keep every line of text clear of it, in LTR and RTL.
+        */}
         {variant === 'wide' && (
-          <span class="svc-watermark svc-watermark--hue absolute -bottom-12 -end-6 hidden size-48 lg:block">
+          <span class="svc-watermark svc-watermark--hue absolute -bottom-16 -end-12 hidden size-40 xl:block">
             <ServiceIcon slug={data.slug} variant="glyph" class="h-full w-full" />
           </span>
         )}
@@ -137,7 +142,7 @@ const titleSize: Record<string, string> = {
         <ServiceIcon slug={data.slug} size={variant === 'wide' ? 'card-wide' : 'card'} />
       </span>
 
-      <div class:list={['flex min-w-0 flex-1 flex-col self-stretch', variant === 'wide' && 'lg:self-auto']}>
+      <div class:list={['flex min-w-0 flex-1 flex-col self-stretch', variant === 'wide' && 'lg:self-auto xl:pe-20']}>
         {data.free && <Badge variant="teal" class="mb-2 self-start">{t('common.free')}</Badge>}
         <Title class:list={['font-bold leading-snug text-navy text-balance', titleSize[variant]]}>
           <a href={href} class="svc-link">{title}</a>
@@ -228,9 +233,12 @@ const titleSize: Record<string, string> = {
     opacity: 0;
     transition: opacity 0.4s var(--svc-ease);
   }
-  /* Wide tiles keep a hint of their hue at rest, so the bento is not white on white. */
-  .svc-card--wide .svc-wash {
-    opacity: 0.6;
+  /* Wide tiles keep a hint of their hue at rest, so the bento is not white on white. They are only wide in the
+     lg bento; below lg they are ordinary single-column cards and rest plain white like their neighbours. */
+  @media (min-width: 1024px) {
+    .svc-card--wide .svc-wash {
+      opacity: 0.6;
+    }
   }
   .svc-watermark--hue {
     color: rgb(var(--svc-glow) / 0.13);
