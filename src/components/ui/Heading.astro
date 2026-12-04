@@ -1,13 +1,30 @@
 ---
+type RevealVariant = '' | 'up' | 'fade' | 'scale' | 'start' | 'end';
+
 interface Props {
   level?: 1 | 2 | 3 | 4 | 5 | 6;
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
   eyebrow?: string;
   subtitle?: string;
   align?: 'start' | 'center';
+  /** Scroll reveal for the whole heading block (see src/scripts/motion.ts). Pass false to opt out. */
+  reveal?: RevealVariant | false;
+  /** Short teal rule under the title. Defaults to on when there is no eyebrow, so every heading has one marker. */
+  accent?: boolean;
   class?: string;
+  [key: string]: any;
 }
-const { level = 2, size = 'xl', eyebrow, subtitle, align = 'start', class: className = '' } = Astro.props;
+const {
+  level = 2,
+  size = 'xl',
+  eyebrow,
+  subtitle,
+  align = 'start',
+  reveal = 'up',
+  accent,
+  class: className = '',
+  ...rest
+} = Astro.props;
 const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 const sizeClass = {
   sm: 'text-2xl',
@@ -17,12 +34,22 @@ const sizeClass = {
   '2xl': 'text-5xl md:text-6xl',
   '3xl': 'text-5xl md:text-6xl',
 }[size];
-const alignClass = align === 'center' ? 'text-center mx-auto' : '';
+const centered = align === 'center';
+const alignClass = centered ? 'text-center mx-auto' : '';
+const hasEyebrow = Boolean(eyebrow);
+const showAccent = accent ?? !hasEyebrow;
 ---
-<div class:list={['space-y-3 max-w-3xl', alignClass, className]}>
+<div
+  class:list={['ui-heading space-y-3 max-w-3xl', centered && 'ui-heading--center', alignClass, className]}
+  data-reveal={reveal === false ? undefined : reveal}
+  {...rest}
+>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <Tag class:list={[sizeClass, 'font-bold text-navy text-balance']}>
+  <Tag class:list={['ui-heading__title', sizeClass, 'font-bold text-navy text-balance']}>
     <slot />
   </Tag>
-  {subtitle && <p class="text-lg md:text-xl text-ink-muted text-pretty">{subtitle}</p>}
+  {showAccent && (
+    <span class:list={['ui-heading__accent block h-[3px] w-12 rounded-full bg-teal', centered && 'mx-auto']} aria-hidden="true"></span>
+  )}
+  {subtitle && <p class="ui-heading__subtitle text-lg md:text-xl text-ink-muted text-pretty">{subtitle}</p>}
 </div>

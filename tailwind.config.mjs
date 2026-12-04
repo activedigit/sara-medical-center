@@ -97,6 +97,11 @@ export default {
       maxWidth: {
         prose: '70ch',
       },
+      // Motion language: strong ease-out curves (calm, confident, never bouncy)
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'out-quint': 'cubic-bezier(0.23, 1, 0.32, 1)',
+      },
       keyframes: {
         pulseRing: {
           '0%': { transform: 'scale(0.9)', opacity: '0.7' },
@@ -107,10 +112,22 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        // Slow, soft halo for urgent-but-calm indicators (e.g. the siren badge)
+        pulseSoft: {
+          '0%': { transform: 'scale(0.92)', opacity: '0.55' },
+          '70%, 100%': { transform: 'scale(1.6)', opacity: '0' },
+        },
+        // Generic entrance: rise + fade (use with a backwards fill so the end state is the element's own style)
+        rise: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         pulseRing: 'pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         fadeUp: 'fadeUp 0.4s ease-out',
+        pulseSoft: 'pulseSoft 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards',
       },
     },
   },

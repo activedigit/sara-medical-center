@@ -12,7 +12,9 @@ interface Props { lang: LanguageCode; pathname: string; }
 const { lang, pathname } = Astro.props;
 const t = useTranslations(lang);
 ---
-<header class="sticky top-0 z-[60] bg-white border-b border-surface-tint">
+<!-- Scroll sentinel: once it leaves the viewport the header gets its "scrolled" shadow (no scroll listener) -->
+<div data-header-sentinel aria-hidden="true" class="pointer-events-none absolute top-0 start-0 h-2 w-px"></div>
+<header class="site-header sticky top-0 z-[60] bg-white border-b border-surface-tint" data-site-header>
   <EmergencyBar lang={lang} />
   <div class="container max-w-[1280px] flex items-center justify-between gap-4 h-20 md:h-24">
     <a href={`${import.meta.env.BASE_URL}/${lang}/`} class="flex items-center" aria-label={SITE.name[lang]}>
@@ -43,3 +45,37 @@ const t = useTranslations(lang);
     </div>
   </div>
 </header>
+
+<style>
+  /*
+    Scrolled state: a soft navy-tinted shadow under the header. It sits on a pseudo-element and only its
+    opacity animates. Never put transform, filter or backdrop-filter on the header itself: the mobile menu
+    drawer is position: fixed inside it and would be trapped in the header's box.
+  */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow:
+      0 12px 28px -14px rgb(26 46 90 / 0.28),
+      0 4px 10px -6px rgb(26 46 90 / 0.1);
+    opacity: 0;
+    transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .site-header.is-scrolled::after {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const sentinel = document.querySelector<HTMLElement>('[data-header-sentinel]');
+  if (header && sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      const latest = entries[entries.length - 1];
+      header.classList.toggle('is-scrolled', !latest.isIntersecting);
+    }).observe(sentinel);
+  }
+</script>

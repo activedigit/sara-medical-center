@@ -32,10 +32,10 @@ const formatDate = (date: Date) => {
         {t('news.sectionTitle')}
       </Heading>
 
-      <div class="grid gap-6 md:grid-cols-3 mt-12">
+      <div class="grid gap-6 md:grid-cols-3 mt-12" data-reveal-stagger>
         {newsPosts.map((post) => (
-          <Card href={`${import.meta.env.BASE_URL}/${lang}/news/${post.slug.replace(/^[a-z]+\//, '')}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col">
-            <NewsCover cover={post.data.cover} alt={post.data.heroImageAlt ?? post.data.title} />
+          <Card href={`${import.meta.env.BASE_URL}/${lang}/news/${post.slug.replace(/^[a-z]+\//, '')}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col" data-reveal="up">
+            <NewsCover cover={post.data.cover} alt={post.data.heroImageAlt ?? post.data.title} class="news-cover" />
             <div class="flex flex-wrap gap-2 mb-3">
               {post.data.tags.slice(0, 1).map((tag) => (
                 <Badge variant="default" size="sm">{tag}</Badge>
@@ -47,17 +47,17 @@ const formatDate = (date: Date) => {
               <time class="text-ink-subtle" datetime={post.data.publishDate.toISOString()}>{formatDate(post.data.publishDate)}</time>
               <span class="inline-flex items-center gap-1 text-navy font-semibold">
                 <span>{t('news.readArticle')}</span>
-                <Icon name="arrow-end" size={14} />
+                <span class="arrow-nudge"><Icon name="arrow-end" size={14} /></span>
               </span>
             </div>
           </Card>
         ))}
       </div>
 
-      <div class="text-center mt-10">
-        <a href={`${import.meta.env.BASE_URL}/${lang}/news/`} class="inline-flex items-center gap-2 text-navy font-semibold hover:gap-3 transition-all">
+      <div class="text-center mt-10" data-reveal="fade">
+        <a href={`${import.meta.env.BASE_URL}/${lang}/news/`} class="inline-flex items-center gap-2 text-navy font-semibold hover:text-teal-700 transition-colors duration-200">
           <span>{t('common.viewAll')}</span>
-          <Icon name="arrow-end" size={18} />
+          <span class="arrow-nudge"><Icon name="arrow-end" size={18} /></span>
         </a>
       </div>
     </div>

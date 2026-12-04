@@ -3,8 +3,10 @@ interface Props {
   as?: string;
   width?: 'narrow' | 'default' | 'wide' | 'full';
   class?: string;
+  /** Any other attribute (data-reveal-stagger, aria-*...) is passed through to the element. */
+  [key: string]: any;
 }
-const { as: Tag = 'div', width = 'default', class: className = '' } = Astro.props;
+const { as: Tag = 'div', width = 'default', class: className = '', ...rest } = Astro.props;
 const widthClass = {
   narrow: 'max-w-3xl',
   default: 'max-w-6xl',
@@ -12,6 +14,6 @@ const widthClass = {
   full: 'max-w-none',
 }[width];
 ---
-<Tag class:list={['container', widthClass, className]}>
+<Tag class:list={['container', widthClass, className]} {...rest}>
   <slot />
 </Tag>

@@ -23,12 +23,12 @@ const hourRows = [
     </Heading>
 
     <div class="grid lg:grid-cols-5 gap-6 mt-10">
-      <div class="lg:col-span-3 rounded-2xl overflow-hidden shadow-card">
+      <div class="lg:col-span-3 rounded-2xl overflow-hidden shadow-card" data-reveal="scale">
         <GoogleMap lang={lang} height="460px" rounded={false} />
       </div>
 
-      <div class="lg:col-span-2 space-y-4">
-        <div class="bg-white rounded-2xl shadow-card p-6">
+      <div class="lg:col-span-2 space-y-4" data-reveal-stagger>
+        <div class="bg-white rounded-2xl shadow-card p-6" data-reveal>
           <div class="flex items-center gap-3 mb-4">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy/5 text-navy">
               <Icon name="clock" size={20} />
@@ -49,7 +49,7 @@ const hourRows = [
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-card p-6">
+        <div class="bg-white rounded-2xl shadow-card p-6" data-reveal>
           <div class="flex items-center gap-3 mb-4">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy/5 text-navy">
               <Icon name="map-pin" size={20} />
@@ -59,7 +59,7 @@ const hourRows = [
           <p class="text-sm text-ink-muted leading-relaxed">{SITE.address[lang]}</p>
         </div>
 
-        <div class="bg-navy text-white rounded-2xl shadow-card p-6">
+        <div class="bg-navy text-white rounded-2xl shadow-card p-6" data-reveal>
           <div class="flex items-center gap-3 mb-3">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal text-navy">
               <Icon name="phone" size={20} />

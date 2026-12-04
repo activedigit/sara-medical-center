@@ -61,7 +61,7 @@ const loop = [...tips, ...tips, ...tips, ...tips];
     <div class="tips-track flex w-max" dir="ltr">
       {loop.map((tip, i) => (
         <article class="group shrink-0 w-[290px] mr-6 flex" dir={lang === 'en' ? 'ltr' : 'rtl'} aria-hidden={i >= tips.length ? 'true' : undefined}>
-          <a href={withBase(tip.href)} class="flex flex-col w-full bg-white rounded-3xl shadow-card overflow-hidden hover:shadow-cardHover transition-shadow focus-visible:outline-none" tabindex={i >= tips.length ? -1 : undefined}>
+          <a href={withBase(tip.href)} class="flex flex-col w-full bg-white rounded-3xl shadow-card overflow-hidden hover:shadow-cardHover transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt" tabindex={i >= tips.length ? -1 : undefined}>
             <div class="aspect-[4/3] relative bg-navy-700 overflow-hidden">
               <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
                 <img src={withBase(tip.img)} alt="" class="w-full h-full object-cover scale-125 blur-2xl opacity-50" />
@@ -90,8 +90,8 @@ const loop = [...tips, ...tips, ...tips, ...tips];
       ))}
     </div>
     <!-- Edge fades -->
-    <div class="pointer-events-none absolute inset-y-0 start-0 w-12 md:w-20 bg-gradient-to-r from-surface-alt to-transparent z-10"></div>
-    <div class="pointer-events-none absolute inset-y-0 end-0 w-12 md:w-20 bg-gradient-to-l from-surface-alt to-transparent z-10"></div>
+    <div class="tips-fade pointer-events-none absolute inset-y-0 start-0 w-12 md:w-20 bg-gradient-to-r from-surface-alt to-transparent z-10"></div>
+    <div class="tips-fade pointer-events-none absolute inset-y-0 end-0 w-12 md:w-20 bg-gradient-to-l from-surface-alt to-transparent z-10"></div>
   </div>
 </section>
 
@@ -110,6 +110,13 @@ const loop = [...tips, ...tips, ...tips, ...tips];
   }
   @media (prefers-reduced-motion: reduce) {
     .tips-track { animation: none; }
-    .tips-viewport { overflow-x: auto; }
+    /*
+      Static, scrollable fallback. overflow-x: auto makes the viewport clip vertically too, so the padding
+      leaves room for the 4px focus ring and scroll-padding stops focus scrolling from parking a card flush
+      against an edge. The edge fades are hidden here: inside a scroller they move with the cards and would
+      sit on top of the ring.
+    */
+    .tips-viewport { overflow-x: auto; padding: 6px; scroll-padding: 6px; }
+    .tips-fade { display: none; }
   }
 </style>

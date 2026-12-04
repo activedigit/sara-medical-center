@@ -33,9 +33,16 @@
     transform: scaleX(-1);
   }
 
-  /* Improved focus rings for accessibility */
+  /* Improved focus rings for accessibility (solid style, so every browser draws the same 2px ring) */
   *:focus-visible {
     @apply outline-2 outline-offset-2 outline-navy;
+    outline-style: solid;
+  }
+  /* A navy ring disappears on navy surfaces (header bar, page bands, footer): use light teal there, about 6:1.
+     Utility names are matched as attributes ([class~=...]) in hand-written selectors on purpose: a literal
+     .bg-navy here would be merged into Tailwind's bg-navy utility and copied into every @apply and variant of it. */
+  [class~="bg-navy"] :focus-visible {
+    outline-color: theme('colors.teal.300');
   }
 
   /* Headings — color inherited so sections control their own (dark vs light backgrounds) */
@@ -64,11 +71,14 @@
     background-color: theme('colors.surface.tint');
   }
 
-  /* Reduce motion */
+  /* Reduce motion: finish every animation at once and never loop, so nothing flickers or keeps moving */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
     }
     html { scroll-behavior: auto; }
   }
@@ -91,8 +101,9 @@
     padding-block: var(--space-section-sm);
   }
 
+  /* Small label above titles. teal-700 keeps AA contrast on white and cream (teal-600 was about 3.6:1) */
   .eyebrow {
-    @apply inline-block text-xs font-semibold uppercase tracking-[0.18em] text-teal-600;
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.18em] text-teal-700;
   }
 
   /* Visible-on-mobile-only utility */
@@ -101,15 +112,6 @@
   }
   .desktop-only {
     @apply hidden md:block;
-  }
-
-  /* Card hover lift */
-  .card-hover {
-    @apply transition-all duration-200;
-  }
-  .card-hover:hover {
-    box-shadow: var(--shadow-floating);
-    transform: translateY(-2px);
   }
 }
 
@@ -125,4 +127,309 @@
   /* Logical-direction utilities not yet in Tailwind */
   .ms-auto { margin-inline-start: auto; }
   .me-auto { margin-inline-end: auto; }
+}
+
+/* ==========================================================================================
+   Motion and polish layer
+   Written outside Tailwind layers on purpose: these rules are always emitted (no purge by class
+   detection) and their order relative to utilities is explicit. Tailwind utility names appear only as
+   [class~="..."] attribute selectors here, never as .class, so Tailwind does not fold these rules into
+   its utilities (and into every @apply or hover: variant of them).
+   Motion language: calm and confident. Strong ease-out curves, 600-750ms entrances, 150-280ms
+   feedback, transform and opacity only.
+   ========================================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --reveal-distance: 24px;
+  --reveal-duration: 720ms;
+}
+@media (max-width: 639px) {
+  :root { --reveal-distance: 18px; }
+}
+
+/* Horizontal reveals ("start" / "end") briefly sit outside their box; clip (not hidden) so the page never
+   gains a sideways scrollbar while keeping sticky positioning and vertical overflow untouched. */
+main {
+  overflow-x: clip;
+}
+
+/* ---------- Eyebrow: Arabic letters must stay joined (no tracking); both RTL scripts read better a size up */
+html:is([lang^="ar"], [lang^="he"]) .eyebrow {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+html[lang^="ar"] .eyebrow {
+  letter-spacing: 0;
+}
+html[lang^="he"] .eyebrow {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Headings on navy surfaces (inner-page bands): the default navy title would vanish there */
+[class~="bg-navy"] .ui-heading__title {
+  color: #fff;
+}
+[class~="bg-navy"] .ui-heading__subtitle {
+  color: rgb(255 255 255 / 0.8);
+}
+[class~="bg-navy"] .eyebrow {
+  color: theme('colors.teal.300');
+}
+
+/* ---------- Card hover: a soft lift with a navy-tinted shadow.
+   The shadow lives on a pseudo-element and only its opacity animates, so hovering never repaints a blur. */
+.card-hover {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 280ms var(--ease-out-quint),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.card-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow:
+    0 24px 48px -22px rgb(26 46 90 / 0.3),
+    0 10px 20px -12px rgb(26 46 90 / 0.16);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out-quint);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+  }
+  .card-hover:hover::after {
+    opacity: 1;
+  }
+}
+.card-hover:focus-visible {
+  transform: translateY(-4px);
+}
+.card-hover:focus-visible::after {
+  opacity: 1;
+}
+.card-hover:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 120ms;
+}
+
+/* Arrow that nudges toward the inline end when its link or card is hovered or focused */
+.arrow-nudge {
+  display: inline-flex;
+  transition: transform 220ms var(--ease-out-quint);
+}
+:is(a, button):hover .arrow-nudge,
+:is(a, button):focus-visible .arrow-nudge {
+  transform: translateX(4px);
+}
+[dir="rtl"] :is(a, button):hover .arrow-nudge,
+[dir="rtl"] :is(a, button):focus-visible .arrow-nudge {
+  transform: translateX(-4px);
+}
+
+/* Gentle zoom of portraits and news covers inside a hovered card */
+.doctor-avatar {
+  transition: transform 450ms var(--ease-out-quint);
+}
+.news-cover > img {
+  transition: transform 600ms var(--ease-out-quint);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover .doctor-avatar {
+    transform: scale(1.04);
+  }
+  .card-hover:hover .news-cover > img {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover,
+  .card-hover:focus-visible,
+  .card-hover:active,
+  .card-hover:hover .doctor-avatar,
+  .card-hover:hover .news-cover > img {
+    transform: none;
+  }
+}
+
+/* ---------- Scroll reveals (runtime: src/scripts/motion.ts)
+   data-reveal="" | "up" | "fade" | "scale" | "start" | "end"   start/end follow the page direction
+   data-reveal-delay="120"   data-reveal-stagger on a container
+   Hidden states exist only under html.motion-ok, which the head script sets when IntersectionObserver
+   exists and reduced motion is off, and drops again if the runtime never boots. The animation uses the
+   individual translate/scale properties, so it composes with any transform a component already has
+   (hover lifts, RTL flips). */
+html.motion-ok [data-reveal] {
+  --rv-x: 0px;
+  --rv-y: var(--reveal-distance);
+  --rv-s: 1;
+}
+html.motion-ok [data-reveal="fade"] {
+  --rv-y: 0px;
+}
+html.motion-ok [data-reveal="scale"] {
+  --rv-y: 0px;
+  --rv-s: 0.96;
+}
+html.motion-ok [data-reveal="start"] {
+  --rv-y: 0px;
+  --rv-x: calc(var(--reveal-distance) * -1);
+}
+html.motion-ok [data-reveal="end"] {
+  --rv-y: 0px;
+  --rv-x: var(--reveal-distance);
+}
+html.motion-ok[dir="rtl"] [data-reveal="start"] {
+  --rv-x: var(--reveal-distance);
+}
+html.motion-ok[dir="rtl"] [data-reveal="end"] {
+  --rv-x: calc(var(--reveal-distance) * -1);
+}
+
+html.motion-ok [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+html.motion-ok [data-reveal].is-revealed {
+  animation: reveal-in var(--reveal-duration) var(--ease-out-expo) var(--rv-delay, 0ms) backwards;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: var(--rv-x) var(--rv-y);
+    scale: var(--rv-s);
+  }
+}
+
+/* Heading accent: a short teal rule that draws in from the start edge just after its heading appears */
+.ui-heading__accent {
+  transform-origin: left center;
+}
+[dir="rtl"] .ui-heading__accent {
+  transform-origin: right center;
+}
+.ui-heading--center .ui-heading__accent {
+  transform-origin: center;
+}
+html.motion-ok [data-reveal]:not(.is-revealed) .ui-heading__accent {
+  transform: scaleX(0);
+}
+html.motion-ok [data-reveal].is-revealed .ui-heading__accent {
+  animation: accent-draw 900ms var(--ease-out-expo) calc(var(--rv-delay, 0ms) + 280ms) backwards;
+}
+@keyframes accent-draw {
+  from { transform: scaleX(0); }
+}
+
+/* ---------- Inner-page bands: the navy section that opens every inner page.
+   Brand depth (teal glow at the top end, warm glow at the bottom start, a faint ECG trace) and a short
+   CSS-only entrance on load. Scroll reveals are switched off inside, the band has its own entrance. */
+html.motion-ok main > section[class~="bg-navy"]:first-child [data-reveal] {
+  opacity: 1;
+  animation: none;
+}
+html.motion-ok main > section[class~="bg-navy"]:first-child [data-reveal] .ui-heading__accent {
+  transform: none;
+}
+
+main > section[class~="bg-navy"]:first-child {
+  position: relative;
+  isolation: isolate;
+}
+main > section[class~="bg-navy"]:first-child::before,
+main > section[class~="bg-navy"]:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+main > section[class~="bg-navy"]:first-child::before {
+  inset: 0;
+  background:
+    radial-gradient(56rem 26rem at 100% 0%, rgb(63 181 181 / 0.24), transparent 62%),
+    radial-gradient(40rem 20rem at 0% 115%, rgb(244 227 194 / 0.09), transparent 70%),
+    linear-gradient(160deg, #1a2e5a 0%, #142548 58%, #0f1c36 100%);
+}
+[dir="rtl"] main > section[class~="bg-navy"]:first-child::before {
+  transform: scaleX(-1);
+}
+main > section[class~="bg-navy"]:first-child::after {
+  inset-inline: 0;
+  bottom: 0;
+  height: 56px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 64'%3E%3Cpath d='M0 44H150q11-10 22 0H190l6 4 10-32 10 40 8-12H252q18-16 36 0H320' fill='none' stroke='%235FBDC0' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")
+    left bottom / 280px 56px repeat-x;
+  opacity: 0.4;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
+}
+[dir="rtl"] main > section[class~="bg-navy"]:first-child::after {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 90%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main > section[class~="bg-navy"]:first-child > * > :not(.ui-heading),
+  main > section[class~="bg-navy"]:first-child > * > .ui-heading > * {
+    animation: band-rise 800ms var(--ease-out-expo) var(--band-d, 0ms) backwards;
+  }
+  main > section[class~="bg-navy"]:first-child > * > :nth-child(2),
+  main > section[class~="bg-navy"]:first-child > * > .ui-heading > :nth-child(2) {
+    --band-d: 90ms;
+  }
+  main > section[class~="bg-navy"]:first-child > * > :nth-child(3),
+  main > section[class~="bg-navy"]:first-child > * > .ui-heading > :nth-child(3) {
+    --band-d: 180ms;
+  }
+  main > section[class~="bg-navy"]:first-child > * > :nth-child(4),
+  main > section[class~="bg-navy"]:first-child > * > .ui-heading > :nth-child(4) {
+    --band-d: 270ms;
+  }
+  main > section[class~="bg-navy"]:first-child > * > :nth-child(n + 5),
+  main > section[class~="bg-navy"]:first-child > * > .ui-heading > :nth-child(n + 5) {
+    --band-d: 360ms;
+  }
+  main > section[class~="bg-navy"]:first-child::before {
+    animation: band-glow 1400ms var(--ease-out-quint) backwards;
+  }
+  main > section[class~="bg-navy"]:first-child::after {
+    animation: band-glow 1600ms var(--ease-out-quint) 300ms backwards;
+  }
+}
+@keyframes band-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes band-glow {
+  from { opacity: 0; }
+}
+
+/* ---------- Safety nets: reduced motion and print always show everything, fully in place */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .ui-heading__accent {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .ui-heading__accent {
+    transform: none !important;
+  }
 }

@@ -22,10 +22,14 @@ const isActive = (href: string) => {
 
 const baseLink = orientation === 'vertical'
   ? 'block font-semibold text-lg transition-colors px-2 py-3.5 border-b border-surface-tint last:border-0'
-  : 'font-medium transition-colors px-3 py-2 rounded-lg';
+  : 'relative font-medium transition-colors duration-200 px-3 py-2 rounded-lg';
 const layoutClass = orientation === 'horizontal'
   ? 'hidden lg:flex items-center gap-1'
   : 'flex flex-col gap-1';
+// Horizontal bar only: the current page also gets a short teal rule under its label (same marker as section headings)
+const activeLink = orientation === 'vertical'
+  ? 'text-navy bg-navy/5 font-bold'
+  : 'text-navy bg-navy/5 font-bold after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-teal';
 ---
 <nav aria-label={t('nav.menu')}>
   <ul class:list={['list-none m-0 p-0', layoutClass]}>
@@ -33,7 +37,7 @@ const layoutClass = orientation === 'horizontal'
       <li>
         <a
           href={item.href}
-          class:list={[baseLink, isActive(item.href) ? 'text-navy bg-navy/5 font-bold' : 'text-ink hover:text-navy hover:bg-surface-tint']}
+          class:list={[baseLink, isActive(item.href) ? activeLink : 'text-ink hover:text-navy hover:bg-surface-tint']}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >
           {t(item.key)}
