@@ -72,6 +72,14 @@ const ecgPath = `M0 40${beat.repeat(9)}`;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
+  /*
+    RTL: mirror the whole trace so it reads right to left. The pulses then travel toward the call buttons
+    on the left and still pass through each beat in order (P wave, QRS, T wave). The mask and the centered
+    slice are symmetric, so the crop stays the same.
+  */
+  :global([dir='rtl']) .ecg {
+    transform: scaleX(-1);
+  }
   .ecg path {
     fill: none;
     stroke-linecap: round;
@@ -104,11 +112,6 @@ const ecgPath = `M0 40${beat.repeat(9)}`;
     .ecg-core {
       opacity: 0.95;
       animation: ecg-travel 6.4s linear infinite;
-    }
-    /* RTL: the buttons sit on the left, so the pulses run right to left (the trace itself stays medically correct) */
-    :global([dir='rtl']) .ecg-glow,
-    :global([dir='rtl']) .ecg-core {
-      animation-direction: reverse;
     }
     :global(html.motion-ok) .emergency-callout:not(.is-inview) .ecg-glow,
     :global(html.motion-ok) .emergency-callout:not(.is-inview) .ecg-core,
