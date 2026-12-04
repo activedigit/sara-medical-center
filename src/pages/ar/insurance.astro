@@ -1,50 +1,69 @@
 ---
 import PageLayout from '@layouts/PageLayout.astro';
 import Heading from '@components/ui/Heading.astro';
-import Card from '@components/ui/Card.astro';
-import Badge from '@components/ui/Badge.astro';
 import { useTranslations } from '@i18n/utils';
 
 const lang = 'ar';
 const t = useTranslations(lang);
+const base = import.meta.env.BASE_URL;
 
+// Official logos live in public/images/funds. width/height keep each SVG's intrinsic aspect ratio
+// (no layout shift); logoH is the display height in rem, balanced by visual area so the four
+// logos read at the same optical size. Small screens use 75% of it.
 const funds = [
-  { name: 'Meuhedet', native: 'מאוחדת', native2: 'مأوحيديت', primary: true, color: '#3FB5B5' },
-  { name: 'Clalit', native: 'כללית', native2: 'كلاليت', primary: false, color: '#1A2E5A' },
-  { name: 'Maccabi', native: 'מכבי', native2: 'مكابي', primary: false, color: '#1A2E5A' },
-  { name: 'Leumit', native: 'לאומית', native2: 'لئوميت', primary: false, color: '#1A2E5A' },
-];
+  { key: 'meuhedet', en: 'Meuhedet', he: 'מאוחדת', ar: 'مأوحيديت', primary: true, width: 172, height: 31, logoH: 1.92 },
+  { key: 'clalit', en: 'Clalit', he: 'כללית', ar: 'كلاليت', primary: false, width: 143, height: 40, logoH: 2.52 },
+  { key: 'maccabi', en: 'Maccabi', he: 'מכבי', ar: 'مكابي', primary: false, width: 131, height: 51, logoH: 3.21 },
+  { key: 'leumit', en: 'Leumit', he: 'לאומית', ar: 'لئوميت', primary: false, width: 146, height: 37, logoH: 2.3 },
+] as const;
 ---
 <PageLayout title={t('insurance.pageTitle')} description={t('insurance.pageSubtitle')}>
   <section class="bg-navy text-white">
     <div class="container max-w-[1280px] py-12 md:py-16">
-      <Heading level={1} size="xl" eyebrow={t('nav.insurance')} subtitle={t('insurance.pageSubtitle')} align="start">
+      <Heading level={1} size="xl" eyebrow={t('nav.insurance')} subtitle={t('insurance.pageSubtitle')} align="start" class="[&_h1]:text-white [&_.eyebrow]:text-teal-300 [&_h1+p]:text-white/80">
         {t('insurance.pageTitle')}
       </Heading>
     </div>
   </section>
   <section class="section">
     <div class="container max-w-[1280px]">
-      <p class="text-lg text-ink-muted leading-relaxed max-w-3xl mb-10">{t('insurance.description')}</p>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {funds.map((fund) => (
-          <Card variant={fund.primary ? 'elevated' : 'outline'} padding="lg" class="relative text-center">
-            {fund.primary && (
-              <span class="absolute -top-2 start-1/2 -translate-x-1/2 inline-flex">
-                <Badge variant="teal" class="bg-teal text-navy">{t('healthFunds.primary')}</Badge>
-              </span>
-            )}
-            <div
-              class="inline-flex items-center justify-center w-16 h-16 rounded-full mx-auto mb-3 text-white font-bold text-xl"
-              style={`background-color: ${fund.color}`}
-              aria-hidden="true"
-            >
-              {fund.name.charAt(0)}
-            </div>
-            <p class="font-bold text-navy">{fund.native2}</p>
-            <p class="text-sm text-ink-subtle">{fund.native} · {fund.name}</p>
-          </Card>
-        ))}
+      <p class="text-lg text-ink-muted leading-relaxed max-w-3xl mb-10" data-reveal>{t('insurance.description')}</p>
+      <div class="rounded-3xl bg-surface-alt p-3 sm:p-6">
+        <ul role="list" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5" data-reveal-stagger>
+          {funds.map((fund) => (
+            <li data-reveal>
+              <div
+                class:list={[
+                  'relative flex h-full flex-col items-center rounded-2xl border bg-white px-2 pt-8 pb-5 sm:px-5 text-center',
+                  'transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5',
+                  'after:pointer-events-none after:absolute after:inset-0 after:rounded-2xl after:shadow-card after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100',
+                  fund.primary ? 'border-teal shadow-card ring-4 ring-teal/15' : 'border-navy/10',
+                ]}
+              >
+                <div class="flex h-16 sm:h-20 w-full items-center justify-center">
+                  <img
+                    src={`${base}/images/funds/${fund.key}.svg`}
+                    alt={fund.ar}
+                    width={fund.width}
+                    height={fund.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-[calc(var(--logo-h)*0.75)] sm:h-[var(--logo-h)] w-auto min-w-0 max-w-full object-contain !bg-transparent"
+                    style={`--logo-h: ${fund.logoH}rem`}
+                  />
+                </div>
+                <p class="mt-4 text-sm font-semibold text-navy" aria-hidden="true">{fund.ar}</p>
+                {fund.primary && (
+                  <span class="absolute inset-x-0 -top-3 flex justify-center px-2">
+                    <span class="inline-flex max-w-full items-center rounded-full bg-teal px-2.5 py-1 text-center text-xs font-bold leading-tight text-navy shadow-sm text-balance">
+                      {t('healthFunds.primary')}
+                    </span>
+                  </span>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
