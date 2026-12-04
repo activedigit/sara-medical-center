@@ -2,14 +2,14 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '@layouts/PageLayout.astro';
 import Heading from '@components/ui/Heading.astro';
-import Card from '@components/ui/Card.astro';
-import Icon from '@components/ui/Icon.astro';
-import Badge from '@components/ui/Badge.astro';
+import ServiceCard from '@components/services/ServiceCard.astro';
+import { planServiceList, sortServices } from '@components/services/serviceVisuals';
 import { useTranslations } from '@i18n/utils';
 
 const lang = 'en';
 const t = useTranslations(lang);
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const services = sortServices(await getCollection('services'));
+const cells = planServiceList(services);
 ---
 <PageLayout title={t('nav.services')} description={t('services.sectionSubtitle')}>
   <section class="bg-navy text-white">
@@ -19,32 +19,21 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
       </Heading>
     </div>
   </section>
-  <section class="section">
+
+  <section class="section bg-surface-alt">
     <div class="container max-w-[1280px]">
-      <div class="grid gap-5 md:grid-cols-2">
-        {services.map((service) => (
-          <Card href={`${import.meta.env.BASE_URL}/${lang}/services/${service.data.slug}`} variant="outline" padding="lg" hoverable={true} class="group h-full flex flex-col">
-            <div class="flex items-start justify-between mb-4">
-              <span class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-navy/5 text-navy group-hover:bg-navy group-hover:text-teal transition-colors">
-                <Icon name={service.data.icon} size={28} />
-              </span>
-              {service.data.free && <Badge variant="success">{t('common.free')}</Badge>}
-            </div>
-            <h2 class="text-xl font-bold text-navy mb-2">{service.data.title[lang]}</h2>
-            <p class="text-ink-muted leading-relaxed flex-1">{service.data.shortDescription[lang]}</p>
-            {service.data.hours && (
-              <p class="mt-3 text-sm text-teal-700 font-semibold flex items-center gap-1.5">
-                <Icon name="clock" size={14} />
-                {service.data.hours[lang]}
-              </p>
-            )}
-            <div class="mt-4 inline-flex items-center gap-1.5 text-navy font-semibold group-hover:gap-2.5 transition-all">
-              <span>{t('services.viewService')}</span>
-              <Icon name="arrow-end" size={16} />
-            </div>
-          </Card>
+      <ul role="list" data-reveal-stagger class="grid gap-4 sm:gap-5 md:grid-cols-2">
+        {cells.map(({ service, variant, cellClass }) => (
+          <ServiceCard
+            service={service}
+            lang={lang}
+            variant={variant}
+            headingLevel={2}
+            class={cellClass}
+            data-reveal={variant === 'banner' ? 'scale' : 'up'}
+          />
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 </PageLayout>
