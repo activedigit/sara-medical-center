@@ -1,0 +1,357 @@
+---
+/**
+ * Service card, shared by the home bento grid and the services listing page.
+ * Renders a <li>: place it inside a <ul role="list">.
+ *
+ * Variants
+ *  - feature : large navy tile (home bento, 2x2 at lg) with the hours chip and a direct call button
+ *  - banner  : the same navy card laid out as a full-width row (services listing page)
+ *  - wide    : 2-column tile at lg (resting hue tint), icon beside the text, faint corner watermark of the glyph from xl
+ *  - compact : 1-column tile, icon beside the text on phones and stacked above it from sm
+ *  - detail  : listing card with the first features of the service
+ *
+ * Accessibility: each card is a single link. The link wraps the title, so its accessible name is
+ * just the service name, and its ::after pseudo-element stretches over the whole card so the entire
+ * surface is clickable. The featured card's call button is a sibling link layered above that
+ * overlay, so links are never nested.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type LanguageCode } from '@i18n/utils';
+import { SITE } from '~/config/site';
+import Icon from '@components/ui/Icon.astro';
+import Badge from '@components/ui/Badge.astro';
+import ServiceIcon from './ServiceIcon.astro';
+import { getServiceVisual, toneVars, type ServiceCardVariant } from './serviceVisuals';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  lang: LanguageCode;
+  variant?: ServiceCardVariant;
+  /** Card title level: 3 under a section h2 (home page), 2 under the page h1 (listing page). */
+  headingLevel?: 2 | 3;
+  /** Grid placement classes for the list item. */
+  class?: string;
+  /** Data attributes are passed through to the list item (e.g. data-reveal for the motion system). */
+  [key: `data-${string}`]: string | undefined;
+}
+
+const { service, lang, variant = 'compact', headingLevel = 3, class: className, ...attrs } = Astro.props;
+const t = useTranslations(lang);
+const data = service.data;
+const vars = toneVars(getServiceVisual(data.slug).tone);
+const href = `${import.meta.env.BASE_URL}/${lang}/services/${data.slug}`;
+const title = data.title[lang];
+const description = data.shortDescription[lang];
+const hours = data.hours?.[lang];
+const Title = `h${headingLevel}` as 'h2' | 'h3';
+
+const isFeatured = variant === 'feature' || variant === 'banner';
+const isBanner = variant === 'banner';
+
+// Icon beside the text whenever the card is roomy enough (phones read it like a list),
+// stacked when the card is a narrow grid column (compact/wide from sm, detail at md only).
+const layout: Record<string, string> = {
+  compact: 'flex-row items-start gap-4 p-5 sm:flex-col sm:gap-5 sm:p-6',
+  wide: 'flex-row items-start gap-4 p-5 sm:flex-col sm:gap-5 sm:p-6 lg:flex-row lg:items-center lg:gap-7 lg:p-8',
+  detail: 'flex-row items-start gap-4 p-5 sm:gap-6 sm:p-7 md:flex-col md:gap-5 lg:flex-row lg:gap-6',
+};
+const titleSize: Record<string, string> = {
+  compact: 'text-xl',
+  wide: 'text-xl lg:text-2xl',
+  detail: 'text-xl sm:text-2xl',
+};
+---
+<li class:list={['flex', className]} {...attrs}>
+  {isFeatured ? (
+    <div
+      class:list={[
+        'svc-card svc-card--feature relative isolate flex w-full flex-col border border-transparent p-6 text-white sm:p-8 lg:p-9',
+        isBanner && 'md:flex-row md:items-end md:justify-between md:gap-10',
+      ]}
+      style={vars}
+    >
+      <div class="svc-deco" aria-hidden="true">
+        <span class="svc-glow"></span>
+        <span class="svc-watermark absolute -bottom-10 -end-8 size-48 text-white/[0.07] sm:size-72">
+          <ServiceIcon slug={data.slug} variant="glyph" class="h-full w-full" />
+        </span>
+      </div>
+
+      <div class:list={['flex min-w-0 flex-col', !isBanner && 'flex-1']}>
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <span class="svc-icon-wrap">
+            <ServiceIcon slug={data.slug} size="feature" />
+          </span>
+          {(hours || data.free) && (
+            <div class="flex flex-wrap items-center gap-2">
+              {data.free && (
+                <span class="inline-flex items-center rounded-full bg-teal px-3 py-1 text-[0.9375rem] font-bold text-navy">{t('common.free')}</span>
+              )}
+              {hours && (
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[0.9375rem] font-semibold text-white ring-1 ring-inset ring-white/15">
+                  <Icon name="clock" size={16} class="text-teal-200" />
+                  {hours}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div class:list={[isBanner ? 'mt-6' : 'mt-auto pt-10']}>
+          <Title class="text-3xl font-bold text-balance sm:text-4xl">
+            <a href={href} class="svc-link">{title}</a>
+          </Title>
+          <p class="mt-3 max-w-xl text-lg leading-relaxed text-white/80 text-pretty">{description}</p>
+        </div>
+      </div>
+
+      <div class:list={['mt-7 flex flex-wrap items-center gap-x-6 gap-y-4', isBanner && 'md:mt-0 md:shrink-0 md:flex-col md:items-end md:gap-4']}>
+        <a href={SITE.phone.tel} class="svc-call relative z-[2] inline-flex items-center gap-3 whitespace-nowrap rounded-xl bg-white py-2.5 pe-5 ps-2.5 font-semibold text-navy">
+          <span class="svc-call-icon grid size-9 shrink-0 place-items-center rounded-lg text-white">
+            <Icon name="phone" size={18} />
+          </span>
+          <span class="sr-only sm:not-sr-only sm:whitespace-nowrap">{t('common.callNow')}</span>
+          <span dir="ltr" class="font-bold tabular-nums">{SITE.phone.display}</span>
+        </a>
+        <span class="svc-more inline-flex items-center gap-1.5 font-semibold text-teal-200" aria-hidden="true">
+          {t('services.viewService')}
+          <span class="svc-arrow inline-flex"><Icon name="arrow-end" size={18} /></span>
+        </span>
+      </div>
+    </div>
+  ) : (
+    <div
+      class:list={['svc-card svc-card--standard relative isolate flex w-full border border-surface-tint bg-white', layout[variant], `svc-card--${variant}`]}
+      style={vars}
+    >
+      <div class="svc-deco" aria-hidden="true">
+        <span class="svc-wash"></span>
+        {/*
+          Corner watermark, shown only from xl, where the text column can spare the room for it. Rotated, the glyph
+          reaches at most about 105px into the card from the inline-end edge; the card padding (32px) plus the
+          xl:pe-20 (80px) on the text column below keep every line of text clear of it, in LTR and RTL.
+        */}
+        {variant === 'wide' && (
+          <span class="svc-watermark svc-watermark--hue absolute -bottom-16 -end-12 hidden size-40 xl:block">
+            <ServiceIcon slug={data.slug} variant="glyph" class="h-full w-full" />
+          </span>
+        )}
+      </div>
+
+      <span class="svc-icon-wrap shrink-0">
+        <ServiceIcon slug={data.slug} size={variant === 'wide' ? 'card-wide' : 'card'} />
+      </span>
+
+      <div class:list={['flex min-w-0 flex-1 flex-col self-stretch', variant === 'wide' && 'lg:self-auto xl:pe-20']}>
+        {data.free && <Badge variant="teal" class="mb-2 self-start">{t('common.free')}</Badge>}
+        <Title class:list={['font-bold leading-snug text-navy text-balance', titleSize[variant]]}>
+          <a href={href} class="svc-link">{title}</a>
+        </Title>
+        <p class="mt-2 leading-relaxed text-ink-muted text-pretty">{description}</p>
+        {hours && (
+          <p class="mt-3 flex items-center gap-1.5 text-sm font-semibold text-teal-700">
+            <Icon name="clock" size={14} />
+            {hours}
+          </p>
+        )}
+        {variant === 'detail' && data.features.length > 0 && (
+          <ul role="list" class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {data.features.slice(0, 3).map((feature) => (
+              <li class="inline-flex items-center gap-2 text-[1rem] leading-6 text-ink">
+                <span class="grid size-5 shrink-0 place-items-center rounded-full bg-[color:var(--svc-soft)] text-[color:var(--svc-ink)]">
+                  <Icon name="check" size={12} />
+                </span>
+                {feature[lang]}
+              </li>
+            ))}
+          </ul>
+        )}
+        <span class="svc-more mt-auto inline-flex items-center gap-1.5 pt-4 text-[1rem] font-semibold text-teal-700" aria-hidden="true">
+          {t('services.viewService')}
+          <span class="svc-arrow inline-flex"><Icon name="arrow-end" size={16} /></span>
+        </span>
+      </div>
+    </div>
+  )}
+</li>
+
+<style>
+  .svc-card {
+    --svc-radius: 2rem;
+    --svc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --svc-wash-x: 0%;
+    border-radius: var(--svc-radius);
+    transition: transform 0.35s var(--svc-ease);
+  }
+  :global([dir='rtl']) .svc-card {
+    --svc-wash-x: 100%;
+  }
+
+  /* Hover shadow + hue ring live on a pseudo-element, so hovering only animates opacity. */
+  .svc-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s var(--svc-ease);
+  }
+  .svc-card:hover::before,
+  .svc-card:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Decorative layers (wash, glow, watermark) are clipped here, so the card itself never clips its focus ring. */
+  .svc-deco {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* ---------- Standard cards (white, navy text, teal link) ---------- */
+  .svc-card--standard {
+    box-shadow:
+      0 1px 2px rgb(26 46 90 / 0.04),
+      0 12px 32px -22px rgb(26 46 90 / 0.24);
+  }
+  .svc-card--standard::before {
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--svc-glow) / 0.32),
+      0 2px 6px rgb(26 46 90 / 0.05),
+      0 28px 48px -26px rgb(26 46 90 / 0.3),
+      0 20px 40px -30px rgb(var(--svc-glow) / 0.6);
+  }
+  .svc-wash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 100% at var(--svc-wash-x) 0%, rgb(var(--svc-glow) / 0.15), rgb(var(--svc-glow) / 0) 62%);
+    opacity: 0;
+    transition: opacity 0.4s var(--svc-ease);
+  }
+  /* Wide tiles keep a hint of their hue at rest, so the bento is not white on white. They are only wide in the
+     lg bento; below lg they are ordinary single-column cards and rest plain white like their neighbours. */
+  @media (min-width: 1024px) {
+    .svc-card--wide .svc-wash {
+      opacity: 0.6;
+    }
+  }
+  .svc-watermark--hue {
+    color: rgb(var(--svc-glow) / 0.13);
+  }
+  .svc-card:hover .svc-wash,
+  .svc-card:focus-within .svc-wash {
+    opacity: 1;
+  }
+
+  /* ---------- Featured card (deep navy with a soft glow of the service hue) ---------- */
+  .svc-card--feature {
+    background: linear-gradient(155deg, #223a6c 0%, #1a2e5a 42%, #0f1c36 100%);
+    box-shadow:
+      0 2px 6px rgb(15 28 54 / 0.12),
+      0 28px 56px -30px rgb(15 28 54 / 0.6);
+  }
+  .svc-card--feature::before {
+    box-shadow:
+      0 36px 64px -30px rgb(15 28 54 / 0.65),
+      0 24px 56px -36px rgb(var(--svc-glow) / 0.6);
+  }
+  .svc-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(65% 55% at var(--svc-wash-x) 0%, rgb(var(--svc-glow) / 0.34), rgb(var(--svc-glow) / 0) 72%),
+      radial-gradient(55% 50% at calc(100% - var(--svc-wash-x)) 100%, rgb(63 181 181 / 0.18), rgb(63 181 181 / 0) 70%);
+    opacity: 0.85;
+    transition: opacity 0.45s var(--svc-ease);
+  }
+  .svc-card:hover .svc-glow,
+  .svc-card:focus-within .svc-glow {
+    opacity: 1;
+  }
+  .svc-call-icon {
+    background: linear-gradient(145deg, var(--svc-from), var(--svc-to));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .svc-call {
+    box-shadow: 0 10px 24px -12px rgb(4 8 18 / 0.55);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s var(--svc-ease);
+  }
+  .svc-call:hover {
+    background-color: #fbf6ed;
+  }
+  .svc-call:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Whole-card link ---------- */
+  .svc-link {
+    outline: none;
+  }
+  .svc-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--svc-radius);
+  }
+  .svc-link:focus-visible::after {
+    outline: 3px solid #1a2e5a;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Motion (transform only, and only when the user has not asked for reduced motion) ---------- */
+  .svc-icon-wrap,
+  .svc-arrow,
+  .svc-watermark {
+    transition: transform 0.45s var(--svc-ease);
+  }
+  .svc-icon-wrap {
+    display: inline-flex;
+    transition-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  .svc-watermark {
+    transform: rotate(-12deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .svc-card:has(.svc-link:focus-visible) {
+      transform: translateY(-4px);
+    }
+    .svc-card:has(.svc-link:active) {
+      transform: translateY(-1px) scale(0.985);
+      transition-duration: 0.12s;
+    }
+    .svc-call:active {
+      transform: scale(0.97);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .svc-card:hover {
+      transform: translateY(-4px);
+    }
+    .svc-card:hover .svc-icon-wrap {
+      transform: scale(1.07) rotate(-5deg);
+    }
+    :global([dir='rtl']) .svc-card:hover .svc-icon-wrap {
+      transform: scale(1.07) rotate(5deg);
+    }
+    .svc-card:hover .svc-arrow {
+      transform: translateX(4px);
+    }
+    :global([dir='rtl']) .svc-card:hover .svc-arrow {
+      transform: translateX(-4px);
+    }
+    .svc-card:hover .svc-watermark {
+      transform: rotate(-6deg) translateY(-6px);
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+/**
+ * Colorful service icon tile, rendered entirely at build time: the glyph's SVG markup is
+ * inlined into the HTML and nothing from the icon packages ships to the browser as JS.
+ *
+ * Icon source: Healthicons by Resolve to Save Lives (https://healthicons.org), read from
+ * @iconify-json/healthicons through @iconify/utils (getIconData + iconToSVG + iconToHTML).
+ * Healthicons began as a CC0 project; the installed icon set (v3.1.0) is published under the
+ * MIT license. Glyphs are never hand-drawn here, only real icon data is used.
+ * Which glyph and hue each service gets is defined once in ./serviceVisuals.ts.
+ */
+import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
+import { icons as healthicons } from '@iconify-json/healthicons';
+import type { IconifyJSON } from '@iconify-json/healthicons';
+import { getServiceVisual, toneVars } from './serviceVisuals';
+
+const ICON_SETS: Record<string, IconifyJSON> = { healthicons };
+
+// Tile sizes. The glyph is sized as a share of the tile, so every preset keeps the same proportions.
+const SIZES = {
+  sm: 'size-12 rounded-xl',
+  md: 'size-14 rounded-xl',
+  lg: 'size-[4.5rem] rounded-2xl',
+  xl: 'size-[5.5rem] rounded-2xl',
+  // Responsive presets (ServiceCard and the service page hero)
+  card: 'size-12 rounded-xl sm:size-14',
+  'card-wide': 'size-12 rounded-xl sm:size-14 lg:size-[4.5rem] lg:rounded-2xl',
+  feature: 'size-[4.5rem] rounded-2xl sm:size-[5.5rem]',
+  hero: 'size-[4.5rem] rounded-2xl md:size-[5.5rem]',
+} as const;
+
+interface Props {
+  /** Service slug; picks the glyph and hue from serviceVisuals.ts (with a fallback for unknown slugs). */
+  slug: string;
+  size?: keyof typeof SIZES;
+  /** "tile": gradient tile with a white glyph. "glyph": the bare glyph in currentColor (used for watermarks). */
+  variant?: 'tile' | 'glyph';
+  class?: string;
+}
+
+const { slug, size = 'md', variant = 'tile', class: className } = Astro.props;
+const { icon, tone } = getServiceVisual(slug);
+
+const [prefix, name] = icon.split(':');
+const iconSet = ICON_SETS[prefix];
+const data = iconSet ? getIconData(iconSet, name) : null;
+if (!data) {
+  throw new Error(`[ServiceIcon] Unknown icon "${icon}" for service "${slug}". Check serviceVisuals.ts.`);
+}
+const { attributes, body } = iconToSVG(data);
+const svg = iconToHTML(body.includes('id=') ? replaceIDs(body, `svc-${name}-`) : body, {
+  viewBox: attributes.viewBox,
+  width: '28',
+  height: '28',
+  class: variant === 'tile' ? 'svc-glyph h-[56%] w-[56%]' : 'block h-full w-full',
+  'aria-hidden': 'true',
+  focusable: 'false',
+});
+---
+{variant === 'tile' ? (
+  <span
+    class:list={['svc-icon relative inline-grid shrink-0 place-items-center text-white', SIZES[size], className]}
+    style={toneVars(tone)}
+    aria-hidden="true"
+    set:html={svg}
+  />
+) : (
+  <span class:list={['inline-block', className]} aria-hidden="true" set:html={svg} />
+)}
+
+<style>
+  /* Soft gradient in the service hue, an inner top highlight and a shadow tinted with the same hue (never black). */
+  .svc-icon {
+    background:
+      radial-gradient(120% 90% at 28% 0%, rgb(255 255 255 / 0.36), rgb(255 255 255 / 0) 58%),
+      linear-gradient(145deg, var(--svc-from), var(--svc-to));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 12px 24px -12px rgb(var(--svc-glow) / 0.7),
+      0 4px 10px -4px rgb(var(--svc-glow) / 0.35);
+  }
+
+  /* A faint contact shadow in the deep hue keeps the white glyph crisp on the lighter tiles. */
+  .svc-icon :global(.svc-glyph) {
+    filter: drop-shadow(0 1px 1.5px rgb(var(--svc-shade) / 0.45));
+  }
+</style>
