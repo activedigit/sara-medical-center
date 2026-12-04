@@ -61,7 +61,7 @@ const loop = [...tips, ...tips, ...tips, ...tips];
     <div class="tips-track flex w-max" dir="ltr">
       {loop.map((tip, i) => (
         <article class="group shrink-0 w-[290px] mr-6 flex" dir={lang === 'en' ? 'ltr' : 'rtl'} aria-hidden={i >= tips.length ? 'true' : undefined}>
-          <a href={withBase(tip.href)} class="flex flex-col w-full bg-white rounded-3xl shadow-card overflow-hidden hover:shadow-cardHover transition-shadow focus-visible:outline-none" tabindex={i >= tips.length ? -1 : undefined}>
+          <a href={withBase(tip.href)} class="flex flex-col w-full bg-white rounded-3xl shadow-card overflow-hidden hover:shadow-cardHover transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt" tabindex={i >= tips.length ? -1 : undefined}>
             <div class="aspect-[4/3] relative bg-navy-700 overflow-hidden">
               <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
                 <img src={withBase(tip.img)} alt="" class="w-full h-full object-cover scale-125 blur-2xl opacity-50" />

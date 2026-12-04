@@ -23,10 +23,12 @@ const hours = [
   { label: t('hours.saturday'), value: '08:00 – 01:00' },
 ];
 ---
-<footer class="bg-navy text-white mt-auto">
+<footer class="relative bg-navy text-white mt-auto">
+  <!-- Teal hairline that fades out at both ends -->
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal/50 to-transparent" aria-hidden="true"></div>
   <div class="container max-w-[1280px] py-12 md:py-16">
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <div class="space-y-4">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+      <div class="space-y-4" data-reveal>
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-white p-1">
             <img src={`${import.meta.env.BASE_URL}/images/logo/sara-logo.jpg`} alt={SITE.name[lang]} class="w-full h-full object-contain rounded-md" />
@@ -39,7 +41,7 @@ const hours = [
         <p class="text-sm text-white/80 leading-relaxed">{t('about.missionText')}</p>
       </div>
 
-      <div>
+      <div data-reveal>
         <h3 class="font-bold mb-4 text-teal">{t('footer.quickLinks')}</h3>
         <ul class="space-y-2 text-sm">
           {quickLinks.map((link) => (
@@ -48,7 +50,7 @@ const hours = [
         </ul>
       </div>
 
-      <div>
+      <div data-reveal>
         <h3 class="font-bold mb-4 text-teal">{t('footer.contactInfo')}</h3>
         <ul class="space-y-3 text-sm">
           <li class="flex items-start gap-2">
@@ -71,14 +73,14 @@ const hours = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
-            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-teal hover:text-navy transition-colors"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-teal hover:text-navy active:scale-95 transition-[color,background-color,transform] duration-200 ease-out-quint"
           >
             <Icon name="facebook" size={20} />
           </a>
         </div>
       </div>
 
-      <div>
+      <div data-reveal>
         <h3 class="font-bold mb-4 text-teal">{t('footer.hours')}</h3>
         <ul class="space-y-2 text-sm">
           {hours.map((row) => (

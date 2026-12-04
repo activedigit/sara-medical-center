@@ -4,8 +4,10 @@ interface Props {
   variant?: 'default' | 'alt' | 'tint' | 'dark';
   padding?: 'default' | 'sm' | 'none';
   class?: string;
+  /** Any other attribute (data-reveal-stagger, aria-*...) is passed through to the section. */
+  [key: string]: any;
 }
-const { id, variant = 'default', padding = 'default', class: className = '' } = Astro.props;
+const { id, variant = 'default', padding = 'default', class: className = '', ...rest } = Astro.props;
 const variantClass = {
   default: 'bg-surface',
   alt: 'bg-surface-alt',
@@ -14,6 +16,6 @@ const variantClass = {
 }[variant];
 const paddingClass = padding === 'default' ? 'section' : padding === 'sm' ? 'section-sm' : '';
 ---
-<section id={id} class:list={[variantClass, paddingClass, className]}>
+<section id={id} class:list={[variantClass, paddingClass, className]} {...rest}>
   <slot />
 </section>

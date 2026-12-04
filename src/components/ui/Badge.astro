@@ -3,14 +3,17 @@ interface Props {
   variant?: 'default' | 'teal' | 'navy' | 'emergency' | 'success' | 'outline';
   size?: 'sm' | 'md';
   class?: string;
+  /** Any other attribute (data-*, aria-*...) is passed through to the badge. */
+  [key: string]: any;
 }
-const { variant = 'default', size = 'sm', class: className = '' } = Astro.props;
+const { variant = 'default', size = 'sm', class: className = '', ...rest } = Astro.props;
+// "success" keeps its light teal tint but uses teal-700 text: the bright teal text was about 2.4:1 (fails AA).
 const variants = {
   default: 'bg-surface-tint text-ink',
   teal: 'bg-teal/15 text-teal-700',
   navy: 'bg-navy/10 text-navy',
   emergency: 'bg-accent-emergency/10 text-accent-emergency',
-  success: 'bg-accent-success/10 text-accent-success',
+  success: 'bg-accent-success/10 text-teal-700',
   outline: 'bg-transparent text-ink-muted border border-current',
 };
 const sizes = {
@@ -18,6 +21,6 @@ const sizes = {
   md: 'px-3 py-1 text-sm',
 };
 ---
-<span class:list={['inline-flex items-center gap-1 font-semibold rounded-full', variants[variant], sizes[size], className]}>
+<span class:list={['inline-flex items-center gap-1 font-semibold rounded-full', variants[variant], sizes[size], className]} {...rest}>
   <slot />
 </span>

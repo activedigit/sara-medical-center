@@ -27,6 +27,26 @@ const htmlLang = getHtmlLang(lang);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      Motion gate: scroll-reveal hidden states only apply under html.motion-ok, which needs
+      IntersectionObserver and no reduced-motion preference. If the motion runtime has not booted by
+      DOMContentLoaded (blocked, failed, threw), drop the flag so content can never stay hidden.
+    -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        try {
+          if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            d.classList.add('motion-ok');
+            document.addEventListener('DOMContentLoaded', function () {
+              if (!d.classList.contains('motion-ready')) d.classList.remove('motion-ok');
+            });
+          }
+        } catch (e) {
+          d.classList.remove('motion-ok');
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#0B2545" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
     <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}/apple-touch-icon.png`} />
@@ -78,6 +98,11 @@ const htmlLang = getHtmlLang(lang);
           /* localStorage unavailable */
         }
       })();
+    </script>
+
+    <script>
+      // Scroll reveals + in-view play/pause for decorative loops (see src/scripts/motion.ts)
+      import '~/scripts/motion';
     </script>
   </body>
 </html>

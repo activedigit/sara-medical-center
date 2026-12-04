@@ -24,9 +24,9 @@ const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.
         {t('team.sectionTitle')}
       </Heading>
 
-      <div class="flex flex-wrap justify-center gap-5 mt-12">
+      <div class="flex flex-wrap justify-center gap-5 mt-12" data-reveal-stagger>
         {team.map((member) => (
-          <Card variant="default" padding="lg" class="text-center w-full sm:w-64">
+          <Card variant="default" padding="lg" class="text-center w-full sm:w-64" data-reveal="up">
             <DoctorAvatar
               name={member.data.name.en}
               photo={member.data.photo}

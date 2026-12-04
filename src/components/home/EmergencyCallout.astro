@@ -9,8 +9,13 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const waText = lang === 'ar' ? 'حالة طارئة - أحتاج معلومات' : lang === 'he' ? 'מקרה חירום - אני זקוק/ה למידע' : 'Emergency - I need information';
 const waLink = `${SITE.whatsapp.link}?text=${encodeURIComponent(waText)}`;
+
+// ECG trace for the bottom edge: one 300-unit heartbeat (P wave, QRS spike, T wave) repeated 9 times.
+// Drawn at 1:1 and sliced to the section width, so the line keeps the same weight on every screen.
+const beat = 'h70q12-10 24 0h20l6 5 9-35 9 42 7-12h28q18-15 36 0h91';
+const ecgPath = `M0 40${beat.repeat(9)}`;
 ---
-<section class="bg-gradient-to-br from-navy via-navy-600 to-navy-700 text-white relative overflow-hidden">
+<section class="emergency-callout bg-gradient-to-br from-navy via-navy-600 to-navy-700 text-white relative overflow-hidden" data-inview>
   <div class="absolute inset-0 opacity-20">
     <svg viewBox="0 0 1200 200" preserveAspectRatio="none" class="w-full h-full text-teal" aria-hidden="true">
       <circle cx="100" cy="100" r="80" fill="currentColor" />
@@ -18,23 +23,36 @@ const waLink = `${SITE.whatsapp.link}?text=${encodeURIComponent(waText)}`;
       <circle cx="600" cy="-30" r="100" fill="currentColor" />
     </svg>
   </div>
+  <svg
+    class="ecg pointer-events-none absolute inset-x-0 bottom-0 w-full h-14"
+    viewBox="0 0 2700 56"
+    preserveAspectRatio="xMidYMax slice"
+    fill="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path class="ecg-base" d={ecgPath} />
+    <path class="ecg-glow" d={ecgPath} />
+    <path class="ecg-core" d={ecgPath} />
+  </svg>
   <div class="container max-w-[1280px] relative py-10 md:py-12">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4 text-center md:text-start">
-        <span class="hidden sm:inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/15 flex-shrink-0">
-          <Icon name="siren" size={32} />
+      <div class="flex items-center gap-4 text-center md:text-start" data-reveal="start">
+        <span class="relative hidden sm:inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/15 flex-shrink-0">
+          <span class="siren-ring absolute inset-0 rounded-full bg-teal/30 opacity-0 motion-safe:animate-pulseSoft" aria-hidden="true"></span>
+          <Icon name="siren" size={32} class="relative" />
         </span>
         <div>
           <h2 class="text-2xl md:text-3xl font-bold">{t('emergencyCallout.title')}</h2>
           <p class="text-white/90 mt-1 max-w-xl">{t('emergencyCallout.description')}</p>
         </div>
       </div>
-      <div class="flex gap-3 flex-shrink-0">
+      <div class="flex gap-3 flex-shrink-0" data-reveal="end">
         <Button variant="emergency" size="lg" href={SITE.phone.tel}>
           <Icon name="phone" size={20} />
           <span dir="ltr">{SITE.phone.display}</span>
         </Button>
-        <Button variant="whatsapp" size="lg" href={waLink} target="_blank">
+        <Button variant="whatsapp" size="lg" href={waLink} target="_blank" ariaLabel={t('common.whatsapp')}>
           <Icon name="whatsapp" size={20} />
           <span class="hidden sm:inline">{t('common.whatsapp')}</span>
         </Button>
@@ -42,3 +60,65 @@ const waLink = `${SITE.whatsapp.link}?text=${encodeURIComponent(waText)}`;
     </div>
   </div>
 </section>
+
+<style>
+  /*
+    Living ECG line: a faint full trace with two traveling pulses (a soft halo plus a bright core) moving
+    toward the call buttons. It is a stroke-dashoffset loop: the dash period is 900 units and the offset
+    moves by exactly one period, so the loop is seamless. Static trace only under reduced motion, and the
+    loop pauses while the section is off screen (is-inview comes from src/scripts/motion.ts).
+  */
+  .ecg {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .ecg path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ecg-base {
+    stroke: #5fbdc0;
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+  }
+  .ecg-glow,
+  .ecg-core {
+    stroke-dasharray: 130 770;
+    opacity: 0;
+  }
+  .ecg-glow {
+    stroke: #92d3d5;
+    stroke-width: 6;
+  }
+  .ecg-core {
+    stroke: #e8f6f6;
+    stroke-width: 2;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ecg-glow {
+      opacity: 0.28;
+      animation: ecg-travel 6.4s linear infinite;
+    }
+    .ecg-core {
+      opacity: 0.95;
+      animation: ecg-travel 6.4s linear infinite;
+    }
+    /* RTL: the buttons sit on the left, so the pulses run right to left (the trace itself stays medically correct) */
+    :global([dir='rtl']) .ecg-glow,
+    :global([dir='rtl']) .ecg-core {
+      animation-direction: reverse;
+    }
+    :global(html.motion-ok) .emergency-callout:not(.is-inview) .ecg-glow,
+    :global(html.motion-ok) .emergency-callout:not(.is-inview) .ecg-core,
+    :global(html.motion-ok) .emergency-callout:not(.is-inview) .siren-ring {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes ecg-travel {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -900; }
+  }
+</style>

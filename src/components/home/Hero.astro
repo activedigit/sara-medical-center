@@ -17,27 +17,27 @@ const titleLines = t('hero.title').split('\n');
     alt={SITE.name[lang]}
     fetchpriority="high"
     decoding="async"
-    class="absolute inset-0 w-full h-full object-cover object-center"
+    class="hero-bg absolute inset-0 w-full h-full object-cover object-center"
   />
   <!-- Legibility scrim (neutral, not navy) -->
   <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/45" aria-hidden="true"></div>
 
   <!-- Overlaid content -->
   <div class="container max-w-[1280px] relative z-10 py-16 md:py-24">
-    <div class="text-center max-w-3xl mx-auto space-y-6 animate-fadeUp">
-      <span class="inline-flex items-center gap-1.5 bg-teal/30 backdrop-blur-sm text-white font-semibold rounded-full px-3 py-1 text-sm border border-teal/40">
+    <div class="text-center max-w-3xl mx-auto space-y-6">
+      <span class="hero-rise inline-flex items-center gap-1.5 bg-teal/30 backdrop-blur-sm text-white font-semibold rounded-full px-3 py-1 text-sm border border-teal/40" style="--hero-d: 0ms">
         <Icon name="star" size={14} />
         {t('hero.eyebrow')}
       </span>
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-balance !leading-[1.5] pb-1 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)]">
+      <h1 class="hero-rise text-4xl md:text-5xl lg:text-6xl font-bold text-balance !leading-[1.5] pb-1 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)]" style="--hero-d: 90ms">
         {titleLines.map((line, i) => (
           <Fragment>{i > 0 && <br />}{line}</Fragment>
         ))}
       </h1>
-      <p class="text-lg md:text-xl text-white max-w-2xl mx-auto text-balance leading-relaxed [text-shadow:0_1px_8px_rgb(0_0_0_/_60%)]">
+      <p class="hero-rise text-lg md:text-xl text-white max-w-2xl mx-auto text-balance leading-relaxed [text-shadow:0_1px_8px_rgb(0_0_0_/_60%)]" style="--hero-d: 200ms">
         {t('hero.subtitle')}
       </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <div class="hero-rise flex flex-wrap justify-center gap-3 pt-2" style="--hero-d: 310ms">
         <Button variant="emergency" size="lg" href={SITE.phone.tel}>
           <Icon name="phone" size={20} />
           <span class="flex flex-col items-start leading-tight">
@@ -50,7 +50,7 @@ const titleLines = t('hero.title').split('\n');
           {t('hero.ctaBook')}
         </Button>
       </div>
-      <div class="flex flex-wrap justify-center items-center gap-4 pt-2 text-sm text-white/90 [text-shadow:0_1px_6px_rgb(0_0_0_/_60%)]">
+      <div class="hero-rise flex flex-wrap justify-center items-center gap-4 pt-2 text-sm text-white/90 [text-shadow:0_1px_6px_rgb(0_0_0_/_60%)]" style="--hero-d: 420ms">
         <div class="flex items-center gap-2">
           <Icon name="map-pin" size={16} class="text-teal-200" />
           <span>{SITE.address.locality[lang]}</span>
@@ -69,3 +69,47 @@ const titleLines = t('hero.title').split('\n');
     </div>
   </div>
 </section>
+
+<style>
+  /*
+    Hero choreography, CSS only so it plays without waiting for any script:
+    - the photo settles from a slight zoom (Ken Burns, once, about 10s);
+    - the copy rises in a short cascade: pill, title, subtitle, actions, trust strip;
+    - where scroll-driven animations exist, the photo drifts a little slower than the page (parallax).
+    The photo's opacity is never animated: it is the page's largest paint. Nothing here runs under reduced motion.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-bg {
+      animation: hero-kenburns 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+    }
+    .hero-rise {
+      animation: hero-rise 850ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-d, 0ms) backwards;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .hero-bg {
+        animation:
+          hero-kenburns 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards,
+          hero-drift 1ms linear both;
+        /* Must follow the shorthand, which resets the timeline */
+        animation-timeline: auto, scroll(root block);
+        animation-range: normal, 0 90vh;
+      }
+    }
+  }
+
+  @keyframes hero-kenburns {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  @keyframes hero-drift {
+    from { translate: 0 0; }
+    to { translate: 0 9%; }
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 22px;
+    }
+  }
+</style>
