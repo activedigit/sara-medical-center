@@ -6,7 +6,9 @@ import Icon from '@components/ui/Icon.astro';
 interface Props { lang: LanguageCode; pathname: string; }
 const { lang, pathname } = Astro.props;
 const t = useTranslations(lang);
-const pathWithoutLocale = stripBase(pathname).replace(/^\/(ar|he|en)\/?/, '/');
+const strippedPath = stripBase(pathname).replace(/^\/(ar|he|en)\/?/, '/');
+// The 404 page has no per-language versions: point each language at its home page instead.
+const pathWithoutLocale = /^\/404(\.html)?\/?$/.test(strippedPath) ? '/' : strippedPath;
 ---
 <div class="relative" data-lang-switcher>
   <button
