@@ -1,49 +1,59 @@
 ---
 import { useTranslations, type LanguageCode } from '@i18n/utils';
-import Heading from '@components/ui/Heading.astro';
-import Badge from '@components/ui/Badge.astro';
 
 interface Props { lang: LanguageCode; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const base = import.meta.env.BASE_URL;
 
+// Official logos live in public/images/funds. width/height keep each SVG's intrinsic aspect ratio
+// (no layout shift); logoH is the display height in rem, balanced by visual area so the four
+// logos read at the same optical size. Small screens use 75% of it.
 const funds = [
-  { name: 'Meuhedet', native: 'מאוחדת', native2: 'مأوحيديت', primary: true, color: '#3FB5B5' },
-  { name: 'Clalit', native: 'כללית', native2: 'كلاليت', primary: false, color: '#1A2E5A' },
-  { name: 'Maccabi', native: 'מכבי', native2: 'مكابي', primary: false, color: '#1A2E5A' },
-  { name: 'Leumit', native: 'לאומית', native2: 'لئوميت', primary: false, color: '#1A2E5A' },
-];
+  { key: 'meuhedet', en: 'Meuhedet', he: 'מאוחדת', ar: 'مأوحيديت', primary: true, width: 172, height: 31, logoH: 1.92 },
+  { key: 'clalit', en: 'Clalit', he: 'כללית', ar: 'كلاليت', primary: false, width: 143, height: 40, logoH: 2.52 },
+  { key: 'maccabi', en: 'Maccabi', he: 'מכבי', ar: 'مكابي', primary: false, width: 131, height: 51, logoH: 3.21 },
+  { key: 'leumit', en: 'Leumit', he: 'לאומית', ar: 'لئوميت', primary: false, width: 146, height: 37, logoH: 2.3 },
+] as const;
 ---
 <section class="section-sm bg-white border-y border-surface-tint">
   <div class="container max-w-[1280px]">
-    <div class="text-center mb-8">
+    <div class="text-center mb-8 md:mb-10" data-reveal>
       <p class="eyebrow">{t('healthFunds.sectionSubtitle')}</p>
       <h2 class="text-2xl md:text-3xl font-bold text-navy mt-2">{t('healthFunds.sectionTitle')}</h2>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <ul role="list" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5" data-reveal-stagger>
       {funds.map((fund) => (
-        <div class:list={['relative rounded-2xl p-5 text-center transition-all', fund.primary ? 'bg-navy text-white shadow-card' : 'bg-surface-alt hover:bg-surface-tint']}>
-          {fund.primary && (
-            <span class="absolute -top-2 start-1/2 -translate-x-1/2 inline-flex">
-              <Badge variant="teal" size="sm" class="bg-teal text-navy">{t('healthFunds.primary')}</Badge>
-            </span>
-          )}
+        <li data-reveal>
           <div
-            class="inline-flex items-center justify-center w-14 h-14 rounded-full mx-auto mb-3 text-white font-bold text-lg"
-            style={`background-color: ${fund.color}`}
-            aria-hidden="true"
+            class:list={[
+              'relative flex h-24 sm:h-28 items-center justify-center rounded-2xl border bg-white px-3 sm:px-5',
+              'transition-transform duration-300 ease-out motion-safe:hover:-translate-y-0.5',
+              'after:pointer-events-none after:absolute after:inset-0 after:rounded-2xl after:shadow-card after:opacity-0 after:transition-opacity after:duration-300 hover:after:opacity-100',
+              fund.primary ? 'border-teal shadow-card ring-4 ring-teal/15' : 'border-navy/10',
+            ]}
           >
-            {fund.name.charAt(0)}
+            <img
+              src={`${base}/images/funds/${fund.key}.svg`}
+              alt={fund[lang]}
+              width={fund.width}
+              height={fund.height}
+              loading="lazy"
+              decoding="async"
+              class="h-[calc(var(--logo-h)*0.75)] sm:h-[var(--logo-h)] w-auto min-w-0 max-w-full object-contain !bg-transparent"
+              style={`--logo-h: ${fund.logoH}rem`}
+            />
+            {fund.primary && (
+              <span class="absolute inset-x-0 -top-2.5 flex justify-center px-2">
+                <span class="inline-flex items-center rounded-full bg-teal px-2.5 py-0.5 text-xs font-bold text-navy shadow-sm whitespace-nowrap">
+                  {t('healthFunds.primary')}
+                </span>
+              </span>
+            )}
           </div>
-          <p class:list={['font-bold text-base', fund.primary ? 'text-teal' : 'text-navy']}>
-            {lang === 'he' ? fund.native : lang === 'ar' ? fund.native2 : fund.name}
-          </p>
-          <p class:list={['text-xs mt-0.5', fund.primary ? 'text-white/70' : 'text-ink-subtle']}>
-            {fund.name}
-          </p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
