@@ -9,7 +9,7 @@ const t = useTranslations(lang);
 const wazeLink = `https://www.waze.com/ul?ll=${SITE.geo.latitude},${SITE.geo.longitude}&navigate=yes`;
 const wazeLabel = lang === 'ar' ? 'الوصول عبر Waze' : lang === 'he' ? 'ניווט ב-Waze' : 'Navigate with Waze';
 ---
-<div class="hidden md:flex fixed bottom-6 end-6 z-40 flex-col gap-3" aria-label="Quick contact">
+<div class="hidden md:flex fixed bottom-6 end-6 z-40 flex-col gap-3" role="group" aria-label={t('nav.quickContact')}>
   <a
     href={wazeLink}
     target="_blank"

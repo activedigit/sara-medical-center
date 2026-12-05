@@ -10,6 +10,8 @@
     scroll-behavior: smooth;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
+    /* Keep anchor jumps and keyboard focus clear of the sticky header (its height is measured in Header.astro) */
+    scroll-padding-top: calc(var(--header-h, 8rem) + 1rem);
   }
 
   html[lang^="ar"] body {
@@ -28,9 +30,10 @@
     font-feature-settings: "ss01", "ss02";
   }
 
-  /* RTL — flip arrows and directional icons */
+  /* RTL: mirror arrows and directional icons. The individual scale property composes with a transform
+     utility on the same icon (rotate-180 for "back" arrows), where transform: scaleX(-1) would replace it. */
   [dir="rtl"] .icon-flip-rtl {
-    transform: scaleX(-1);
+    scale: -1 1;
   }
 
   /* Improved focus rings for accessibility (solid style, so every browser draws the same 2px ring) */

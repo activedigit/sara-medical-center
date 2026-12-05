@@ -28,7 +28,9 @@
     "booking": "Book Now",
     "menu": "Menu",
     "close": "Close",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "breadcrumb": "Breadcrumb",
+    "quickContact": "Quick contact"
   },
   "hero": {
     "eyebrow": "Certified Medical Center",
@@ -54,13 +56,13 @@
     },
     "pediatrics": {
       "title": "Pediatrics",
-      "short": "Comprehensive pediatric clinic led by Dr. Mohammad Kabaha — Pediatrics specialist.",
-      "long": "Specialized pediatric clinic directed by Dr. Mohammad Kabaha — Director of Pediatric Medicine at Meuhedet North. We offer comprehensive care from infancy through adolescence, vaccinations, treatment of common conditions, and growth/development monitoring."
+      "short": "Comprehensive pediatric clinic led by Dr. Mohammad Kabaha, a pediatrics specialist.",
+      "long": "Specialized pediatric clinic directed by Dr. Mohammad Kabaha, Director of Pediatric Medicine at Meuhedet North. We offer comprehensive care from infancy through adolescence, vaccinations, treatment of common conditions, and growth/development monitoring."
     },
     "womensHealth": {
-      "title": "English Clinic — Pregnancy & Women's Health",
-      "short": "Comprehensive women's services — free for all women, every Thursday.",
-      "long": "In partnership with the English Hospital in Nazareth, we provide pregnancy monitoring, high-risk pregnancy care, gestational diabetes management, childbirth preparation courses, lactation consulting, and nutrition/exercise guidance — free of charge for all women, regardless of insurance.",
+      "title": "English Clinic: Pregnancy & Women's Health",
+      "short": "Comprehensive women's services, free for all women every Thursday.",
+      "long": "In partnership with the English Hospital in Nazareth, we provide pregnancy monitoring, high-risk pregnancy care, gestational diabetes management, childbirth preparation courses, lactation consulting, and nutrition/exercise guidance, free of charge for all women regardless of insurance.",
       "schedule": "Thursdays 12:30 - 15:30"
     },
     "general": {
@@ -153,7 +155,7 @@
   },
   "booking": {
     "pageTitle": "Book an Appointment",
-    "pageSubtitle": "Easily book your appointment via the form — we'll contact you to confirm.",
+    "pageSubtitle": "Easily book your appointment via the form, and we'll contact you to confirm.",
     "instructionsTitle": "Before booking",
     "instructions": [
       "Booking does not guarantee the appointment until confirmed by our staff.",
@@ -165,7 +167,7 @@
     "pageTitle": "About Sarah Medical Center",
     "pageSubtitle": "Comprehensive medical care at international standards in the heart of Umm al-Fahm",
     "missionTitle": "Our Mission",
-    "missionText": "We strive to provide excellent medical services to the highest professional and human standards — including emergency and specialized care for all members of the Arab community in Umm al-Fahm and the region.",
+    "missionText": "We strive to provide excellent medical services to the highest professional and human standards, including emergency and specialized care for all members of the Arab community in Umm al-Fahm and the region.",
     "visionTitle": "Our Vision",
     "visionText": "To be the leading medical center trusted by residents in the area, reaching every home through our diverse services and specialized team.",
     "valuesTitle": "Our Values",

@@ -11,12 +11,13 @@ const strippedPath = stripBase(pathname).replace(/^\/(ar|he|en)\/?/, '/');
 const pathWithoutLocale = /^\/404(\.html)?\/?$/.test(strippedPath) ? '/' : strippedPath;
 ---
 <div class="relative" data-lang-switcher>
+  <!-- Disclosure pattern: a button that shows a plain list of links (no ARIA menu, so no arrow-key contract) -->
   <button
     type="button"
     class="flex items-center gap-1.5 text-sm font-medium text-ink hover:text-navy px-3 py-2 rounded-lg hover:bg-surface-tint transition-colors"
-    aria-haspopup="true"
     aria-expanded="false"
-    aria-label={t('nav.languageLabel')}
+    aria-controls="lang-menu"
+    aria-label={`${t('nav.languageLabel')}: ${languages[lang].nativeName}`}
     data-lang-toggle
   >
     <Icon name="globe" size={18} />
@@ -24,19 +25,18 @@ const pathWithoutLocale = /^\/404(\.html)?\/?$/.test(strippedPath) ? '/' : strip
     <Icon name="chevron-down" size={14} />
   </button>
   <ul
+    id="lang-menu"
     class="absolute end-0 top-full mt-1 min-w-[140px] bg-white shadow-floating rounded-xl py-2 z-50 hidden"
     data-lang-menu
-    role="menu"
   >
     {locales.map((code) => {
       const targetPath = withBase(`/${code}${pathWithoutLocale === '/' ? '/' : pathWithoutLocale}`.replace(/\/\//g, '/'));
       const isCurrent = code === lang;
       return (
-        <li role="none">
+        <li>
           <a
             href={targetPath}
             class:list={['flex items-center justify-between gap-3 px-4 py-2 text-sm hover:bg-surface-alt', isCurrent && 'font-bold text-navy']}
-            role="menuitem"
             data-lang-link={code}
             aria-current={isCurrent ? 'true' : undefined}
             lang={languages[code].htmlLang}
@@ -56,17 +56,26 @@ const pathWithoutLocale = /^\/404(\.html)?\/?$/.test(strippedPath) ? '/' : strip
     const toggle = root.querySelector<HTMLButtonElement>('[data-lang-toggle]');
     const menu = root.querySelector<HTMLUListElement>('[data-lang-menu]');
     if (!toggle || !menu) return;
+    const isOpen = () => !menu.classList.contains('hidden');
     const close = () => { menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', 'false'); };
     const open = () => { menu.classList.remove('hidden'); toggle.setAttribute('aria-expanded', 'true'); };
     toggle.addEventListener('click', (e) => {
       e.stopPropagation();
-      menu.classList.contains('hidden') ? open() : close();
+      isOpen() ? close() : open();
     });
     document.addEventListener('click', (e) => {
       if (!root.contains(e.target as Node)) close();
     });
+    // Keyboard users tabbing past the last language link leave the switcher: close the list behind them.
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget;
+      if (next instanceof Node && !root.contains(next)) close();
+    });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
+      if (e.key !== 'Escape' || !isOpen()) return;
+      const focusWasInside = root.contains(document.activeElement);
+      close();
+      if (focusWasInside) toggle.focus();
     });
     root.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
       link.addEventListener('click', () => {

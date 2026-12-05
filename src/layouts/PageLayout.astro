@@ -23,7 +23,7 @@ const pathname = Astro.url.pathname;
 ---
 <BaseLayout {...props}>
   <Header lang={lang} pathname={pathname} />
-  <main id="main" class="flex-1 pb-20 md:pb-0">
+  <main id="main" class="flex-1">
     <slot />
   </main>
   <Footer lang={lang} />

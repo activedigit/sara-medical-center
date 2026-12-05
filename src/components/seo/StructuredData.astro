@@ -18,7 +18,8 @@ const organizationJsonLd = {
   alternateName: [SITE.name.ar, SITE.name.he, SITE.name.en],
   url: SITE.url,
   logo: `${SITE.url}/images/logo/sara-logo.jpg`,
-  image: `${SITE.url}${SITE.defaultOgImage}`,
+  // defaultOgImage already includes the base path, so resolve it against the origin rather than appending
+  image: new URL(SITE.defaultOgImage, SITE.url).toString(),
   telephone: SITE.phone.intl,
   email: SITE.email,
   address: {

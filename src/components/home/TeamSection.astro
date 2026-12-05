@@ -30,7 +30,7 @@ const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.
             <DoctorAvatar
               name={member.data.name.en}
               photo={member.data.photo}
-              alt={member.data.photoAlt ?? member.data.name[lang]}
+              alt={member.data.photoAlt?.[lang] ?? member.data.name[lang]}
               size="sm"
               badgeIcon="user"
               class="mx-auto mb-4"

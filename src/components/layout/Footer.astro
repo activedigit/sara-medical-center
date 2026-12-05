@@ -96,7 +96,8 @@ const hours = [
   </div>
 
   <div class="border-t border-white/10">
-    <div class="container max-w-[1280px] py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-white/60">
+    <!-- Below md the fixed StickyMobileBar covers the bottom of the page: extra padding keeps these links above it -->
+    <div class="container max-w-[1280px] pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-white/60">
       <p>© {year} {SITE.name[lang]}. {t('footer.rights')}.</p>
       <ul class="flex gap-4">
         <li><a href={`${import.meta.env.BASE_URL}/${lang}/privacy`} class="hover:text-teal">{t('footer.privacyPolicy')}</a></li>

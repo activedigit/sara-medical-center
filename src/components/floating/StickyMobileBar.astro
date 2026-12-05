@@ -15,7 +15,9 @@ const waLink = `${SITE.whatsapp.link}?text=${encodeURIComponent(waText)}`;
 const wazeLink = `https://www.waze.com/ul?ll=${SITE.geo.latitude},${SITE.geo.longitude}&navigate=yes`;
 const wazeLabel = lang === 'ar' ? 'ويز' : lang === 'he' ? 'וייז' : 'Waze';
 ---
-<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-surface-tint shadow-[0_-4px_20px_rgba(11,37,69,0.08)]" style="padding-bottom: env(safe-area-inset-bottom)">
+<!-- Focus rings are drawn inside each cell: the bar sits on the screen edge and on top of the navy footer,
+     where the default outside ring would be cut off or invisible. -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-surface-tint shadow-[0_-4px_20px_rgba(11,37,69,0.08)] [&_a:focus-visible]:[outline-offset:-4px]" style="padding-bottom: env(safe-area-inset-bottom)">
   <div class="grid grid-cols-3">
     <a
       href={SITE.phone.tel}

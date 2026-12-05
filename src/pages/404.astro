@@ -7,7 +7,7 @@ import { useTranslations } from '@i18n/utils';
 const lang = 'ar';
 const t = useTranslations(lang);
 ---
-<PageLayout title="404" description="Page not found" noindex={true}>
+<PageLayout title="404" description={t('errors.notFound')} noindex={true}>
   <section class="section">
     <div class="container max-w-2xl text-center">
       <p class="text-7xl md:text-9xl font-bold text-navy/10">404</p>

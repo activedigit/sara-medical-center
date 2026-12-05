@@ -9,7 +9,6 @@ import Badge from '@components/ui/Badge.astro';
 import DoctorAvatar from '@components/doctors/DoctorAvatar.astro';
 import { useTranslations } from '@i18n/utils';
 import { SITE } from '~/config/site';
-import { languages } from '@i18n/languages';
 
 export async function getStaticPaths() {
   const doctors = await getCollection('doctors');
@@ -21,6 +20,7 @@ export async function getStaticPaths() {
 
 const lang = 'ar';
 const t = useTranslations(lang);
+const languageNames: Record<string, string> = { ar: 'العربية', he: 'العبرية', en: 'الإنجليزية' };
 const { doctor } = Astro.props;
 const data = doctor.data;
 
@@ -44,13 +44,13 @@ const physicianJsonLd = {
 <PageLayout title={data.name[lang]} description={data.shortBio[lang]} jsonLdData={physicianJsonLd}>
   <section class="bg-navy text-white">
     <div class="container max-w-[1280px] py-12 md:py-16">
-      <nav aria-label="breadcrumb" class="text-sm text-white/60 mb-6">
+      <nav aria-label={t('nav.breadcrumb')} class="text-sm text-white/60 mb-6">
         <a href={`${import.meta.env.BASE_URL}/${lang}/`} class="hover:text-teal">{t('nav.home')}</a>
         <span class="mx-2">/</span>
         <a href={`${import.meta.env.BASE_URL}/${lang}/doctors/`} class="hover:text-teal">{t('nav.doctors')}</a>
       </nav>
       <div class="flex flex-col md:flex-row items-start gap-6">
-        <DoctorAvatar name={data.name.en} photo={data.photo} alt={data.portraitAlt ?? data.name[lang]} size="lg" />
+        <DoctorAvatar name={data.name.en} photo={data.photo} alt={data.portraitAlt?.[lang] ?? data.name[lang]} size="lg" />
         <div>
           <h1 class="text-3xl md:text-4xl font-bold mb-2">{data.name[lang]}</h1>
           <p class="text-teal text-lg font-semibold">{data.specialty[lang]}</p>
@@ -75,7 +75,7 @@ const physicianJsonLd = {
               {data.credentials.map((cred) => (
                 <li class="flex items-center gap-2 text-ink">
                   <Icon name="check" size={16} class="text-accent-success" />
-                  <span>{cred}</span>
+                  <span>{cred[lang]}</span>
                 </li>
               ))}
             </ul>
@@ -118,7 +118,7 @@ const physicianJsonLd = {
           <div class="flex flex-wrap gap-2">
             {data.languages.map((langCode) => (
               <Badge variant="default" size="md">
-                {languages[langCode as keyof typeof languages]?.nativeName ?? langCode}
+                {languageNames[langCode] ?? langCode}
               </Badge>
             ))}
           </div>

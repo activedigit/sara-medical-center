@@ -24,21 +24,30 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-<!-- Hreflang -->
-{alternates.map(({ lang: altLang, url }) => (
-  <link rel="alternate" hreflang={getHtmlLang(altLang)} href={url} />
-))}
-<link rel="alternate" hreflang="x-default" href={`${SITE.url}/ar${stripBase(Astro.url.pathname).replace(/^\/(ar|he|en)/, '')}`} />
+<!-- Canonical + hreflang only for indexable pages (the 404 page has no per-language twins to point at) -->
+{!noindex && (
+  <>
+    <link rel="canonical" href={canonical} />
+    {alternates.map(({ lang: altLang, url }) => (
+      <link rel="alternate" hreflang={getHtmlLang(altLang)} href={url} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE.url}/ar${stripBase(Astro.url.pathname).replace(/^\/(ar|he|en)/, '')}`} />
+  </>
+)}
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
+{!image && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </>
+)}
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content={languages[lang].htmlLang.replace('-', '_')} />

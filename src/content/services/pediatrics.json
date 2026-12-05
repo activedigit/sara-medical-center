@@ -9,14 +9,14 @@
     "en": "Pediatrics"
   },
   "shortDescription": {
-    "ar": "عيادة أطفال متكاملة بإدارة د. محمد كبها — مختص أطفال.",
-    "he": "מרפאת ילדים מקיפה בניהול ד״ר מוחמד קבהא — מומחה ברפואת ילדים.",
-    "en": "Comprehensive pediatric clinic led by Dr. Mohammad Kabaha — Pediatrics specialist."
+    "ar": "عيادة أطفال متكاملة بإدارة د. محمد كبها، مختص أطفال.",
+    "he": "מרפאת ילדים מקיפה בניהול ד״ר מוחמד קבהא, מומחה ברפואת ילדים.",
+    "en": "Comprehensive pediatric clinic led by Dr. Mohammad Kabaha, a pediatrics specialist."
   },
   "longDescription": {
-    "ar": "عيادة أطفال متخصصة بإدارة د. محمد كبها — مدير الطب الأطفالي في מאוחדת الشمال. نقدم رعاية شاملة من الرضاعة حتى المراهقة، تطعيمات، علاج الأمراض الشائعة، ومتابعة النمو والتطور.",
-    "he": "מרפאת ילדים מומחית בניהול ד״ר מוחמד קבהא — מנהל הרפואה הילדית במאוחדת צפון. אנו מספקים טיפול מקיף משלב התינוקות ועד גיל ההתבגרות, חיסונים, טיפול במחלות נפוצות ומעקב גדילה והתפתחות.",
-    "en": "Specialized pediatric clinic directed by Dr. Mohammad Kabaha — Director of Pediatric Medicine at Meuhedet North. We offer comprehensive care from infancy through adolescence, vaccinations, treatment of common conditions, and growth/development monitoring."
+    "ar": "عيادة أطفال متخصصة بإدارة د. محمد كبها، مدير الطب الأطفالي في مأوحيديت الشمال. نقدم رعاية شاملة من الرضاعة حتى المراهقة، تطعيمات، علاج الأمراض الشائعة، ومتابعة النمو والتطور.",
+    "he": "מרפאת ילדים מומחית בניהול ד״ר מוחמד קבהא, מנהל הרפואה הילדית במאוחדת צפון. אנו מספקים טיפול מקיף משלב התינוקות ועד גיל ההתבגרות, חיסונים, טיפול במחלות נפוצות ומעקב גדילה והתפתחות.",
+    "en": "Specialized pediatric clinic directed by Dr. Mohammad Kabaha, Director of Pediatric Medicine at Meuhedet North. We offer comprehensive care from infancy through adolescence, vaccinations, treatment of common conditions, and growth/development monitoring."
   },
   "features": [
     { "ar": "متابعة نمو الرضع والأطفال", "he": "מעקב התפתחות ילדים", "en": "Infant & child growth monitoring" },
