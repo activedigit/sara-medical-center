@@ -1,21 +1,20 @@
 ---
 /**
- * "Where does it hurt?" section: an interactive holographic 3D body (three.js, lazy-loaded)
- * next to a body-area picker that maps each area to the center's relevant services.
- * Works without WebGL: the area buttons and detail panel are plain HTML.
+ * "Explore the human body" section: an interactive holographic 3D body (three.js, lazy-loaded) in
+ * which the heart beats, blood runs through the arteries and veins and the lungs breathe, next to a
+ * picker of six body systems (src/data/bodySystems.ts) with a short explanation and quick facts.
+ * Browsers that cannot run the live WebGL scene get the same body pre-rendered as a turntable
+ * (scripts/body-explorer/turntable.ts); the system buttons and detail panel are plain HTML either way.
  */
-import { getCollection } from 'astro:content';
 import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
 import healthicons from '@iconify-json/healthicons/icons.json';
 import phosphor from '@iconify-json/ph/icons.json';
 import type { IconifyJSON } from '@iconify/types';
 import type { LanguageCode } from '@i18n/utils';
-import ServiceIcon from '@components/services/ServiceIcon.astro';
-import { BODY_REGIONS, BODY_UI } from '~/data/bodyRegions';
+import { BODY_SYSTEMS, BODY_UI } from '~/data/bodySystems';
 
 interface Props { lang: LanguageCode; }
 const { lang } = Astro.props;
-const base = import.meta.env.BASE_URL;
 
 function svg(set: IconifyJSON, name: string, cls = ''): string {
   const data = getIconData(set, name);
@@ -24,15 +23,9 @@ function svg(set: IconifyJSON, name: string, cls = ''): string {
   return iconToHTML(replaceIDs(rendered.body), { ...rendered.attributes, class: cls, 'aria-hidden': 'true', focusable: 'false' });
 }
 
-const REGION_ICONS = ['head-outline', 'heart-organ-outline', 'stomach-outline', 'arm-outline', 'leg-outline'];
-const regionIcon = (i: number, cls = '') => svg(healthicons as IconifyJSON, REGION_ICONS[i], cls);
+const systemIcon = (name: string, cls = '') => svg(healthicons as IconifyJSON, name, cls);
 const ph = (name: string, cls = '') => svg(phosphor as IconifyJSON, name, cls);
-
-const services = await getCollection('services');
-const serviceBySlug = new Map(services.map((s) => [s.data.slug, s.data]));
-// Service glyphs and hues come from serviceVisuals.ts (via ServiceIcon), so a service looks the same everywhere.
 const ui = (key: keyof typeof BODY_UI) => BODY_UI[key][lang];
-const pediatrics = serviceBySlug.get('pediatrics');
 ---
 <section class="section bg-surface-alt overflow-hidden" aria-labelledby="bx-title" id="body-explorer">
   <div class="container max-w-[1280px]">
@@ -48,11 +41,11 @@ const pediatrics = serviceBySlug.get('pediatrics');
         <div class="bx-canvas" data-bx-canvas aria-hidden="true"></div>
 
         <div class="bx-hotspots" aria-hidden="true">
-          {BODY_REGIONS.map((region, i) => (
-            <button type="button" tabindex="-1" class="bx-hotspot" data-hotspot data-region={i} data-hidden>
+          {BODY_SYSTEMS.map((system, i) => (
+            <button type="button" tabindex="-1" class="bx-hotspot" data-hotspot data-system={i} data-hidden>
               <span class="bx-hotspot-ring"></span>
               <span class="bx-hotspot-dot"></span>
-              <span class="bx-hotspot-label">{region.label[lang]}</span>
+              <span class="bx-hotspot-label">{system.label[lang]}</span>
             </button>
           ))}
         </div>
@@ -87,12 +80,12 @@ const pediatrics = serviceBySlug.get('pediatrics');
 
       <!-- Picker + details -->
       <div class="bx-panel">
-        <p class="text-sm font-semibold text-navy/70 mb-3" id="bx-regions-label">{ui('regionsLabel')}</p>
-        <div class="flex flex-wrap gap-2" role="group" aria-labelledby="bx-regions-label" data-reveal-stagger>
-          {BODY_REGIONS.map((region, i) => (
-            <button type="button" class="bx-region" data-region-btn data-region={i} aria-pressed="false" aria-controls="bx-detail" data-reveal="up">
-              <Fragment set:html={regionIcon(i, 'w-6 h-6 shrink-0')} />
-              <span>{region.label[lang]}</span>
+        <p class="text-sm font-semibold text-navy/70 mb-3" id="bx-systems-label">{ui('systemsLabel')}</p>
+        <div class="bx-systems" role="group" aria-labelledby="bx-systems-label" data-reveal-stagger>
+          {BODY_SYSTEMS.map((system, i) => (
+            <button type="button" class="bx-system" data-system-btn data-system={i} aria-pressed="false" aria-controls="bx-detail" data-reveal="up">
+              <Fragment set:html={systemIcon(system.icon, 'w-8 h-8 shrink-0')} />
+              <span>{system.label[lang]}</span>
             </button>
           ))}
         </div>
@@ -108,39 +101,36 @@ const pediatrics = serviceBySlug.get('pediatrics');
             </div>
           </div>
 
-          {BODY_REGIONS.map((region, i) => (
+          {BODY_SYSTEMS.map((system, i) => (
             <div data-detail={i} hidden>
               <div class="flex items-center gap-3.5">
                 <span class="bx-detail-icon" aria-hidden="true">
-                  <Fragment set:html={regionIcon(i, 'w-8 h-8')} />
+                  <Fragment set:html={systemIcon(system.icon, 'w-8 h-8')} />
                 </span>
-                <h3 class="text-2xl font-bold text-navy">{region.label[lang]}</h3>
+                <h3 class="text-2xl font-bold text-navy">{system.label[lang]}</h3>
               </div>
-              <p class="mt-4 text-ink-muted leading-relaxed">{region.description[lang]}</p>
+              <p class="mt-4 text-ink-muted leading-relaxed">{system.description[lang]}</p>
 
-              <p class="mt-6 text-sm font-semibold text-navy">{ui('servicesLabel')}</p>
-              <ul class="mt-2.5 flex flex-wrap gap-2 list-none p-0 m-0">
-                {region.services.map((slug) => {
-                  const service = serviceBySlug.get(slug);
-                  if (!service) return null;
-                  return (
+              {system.legend && (
+                <ul class="bx-legend" role="list">
+                  {system.legend.map((item) => (
                     <li>
-                      <a href={`${base}/${lang}/services/${slug}`} class="bx-service">
-                        <ServiceIcon slug={slug} size="chip" />
-                        <span>{service.title[lang]}</span>
-                      </a>
+                      <span class="bx-swatch" style={`--swatch: ${item.color}`} aria-hidden="true"></span>
+                      <span>{item.label[lang]}</span>
                     </li>
-                  );
-                })}
-              </ul>
-
-              {pediatrics && (
-                <a href={`${base}/${lang}/services/pediatrics`} class="bx-kids">
-                  <ServiceIcon slug="pediatrics" variant="glyph" class="w-5 h-5 shrink-0" />
-                  <span>{ui('kidsNote')}</span>
-                  <Fragment set:html={ph('arrow-right', 'w-4 h-4 shrink-0 icon-flip-rtl')} />
-                </a>
+                  ))}
+                </ul>
               )}
+
+              <p class="mt-6 text-sm font-semibold text-navy/70">{ui('factsLabel')}</p>
+              <ul class="bx-facts" role="list">
+                {system.facts.map((fact) => (
+                  <li>
+                    <strong class="bx-fact-value">{fact.value[lang]}</strong>
+                    <span class="text-sm text-ink-muted leading-snug">{fact.label[lang]}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -283,8 +273,12 @@ const pediatrics = serviceBySlug.get('pediatrics');
     border-radius: 9999px;
     border: 1.5px solid rgb(146 211 213 / 0.85);
     animation: bx-ping 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    /* It grows past the button while it pings: keep it out of the way of taps on a neighbouring point. */
+    pointer-events: none;
   }
-  .bx-hotspot:hover .bx-hotspot-dot,
+  /* Lit by .is-hover rather than :hover: the script hovers the point nearest the pointer, which in an
+     overlap is not always the button on top, and touch screens would keep :hover after a tap. */
+  .bx-hotspot.is-hover .bx-hotspot-dot,
   .bx-hotspot.is-active .bx-hotspot-dot { transform: scale(1.25); background: #fff; }
   .bx-hotspot-label {
     position: absolute;
@@ -304,7 +298,7 @@ const pediatrics = serviceBySlug.get('pediatrics');
     pointer-events: none;
   }
   .bx-hotspot.is-flip .bx-hotspot-label { left: auto; right: calc(100% - 6px); transform: translateX(4px); }
-  .bx-hotspot:hover .bx-hotspot-label { opacity: 1; transform: none; }
+  .bx-hotspot.is-hover .bx-hotspot-label { opacity: 1; transform: none; }
 
   /* top bar chips */
   .bx-topbar {
@@ -366,37 +360,50 @@ const pediatrics = serviceBySlug.get('pediatrics');
     visibility: hidden;
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
   }
+  .bx-jump:focus-visible { outline: 2px solid #92d3d5; outline-offset: 2px; }
   .bx-stage.has-selection .bx-jump { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   @media (min-width: 1024px) {
     .bx-jump { display: none; }
   }
 
   /* ---------------- panel ---------------- */
-  .bx-region {
-    display: inline-flex;
+  .bx-systems {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (min-width: 360px) {
+    .bx-systems { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .bx-system {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 44px;
-    padding-block: 0.5rem;
-    padding-inline: 0.85rem 1rem;
-    border-radius: 9999px;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 5.75rem;
+    padding: 0.85rem 0.5rem;
+    border-radius: 1rem;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    text-align: center;
     color: #1a2e5a;
     background: #fff;
     border: 1px solid rgb(26 46 90 / 0.12);
     box-shadow: 0 1px 2px rgb(26 46 90 / 0.06);
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
   }
-  .bx-region :global(svg) { color: #2e9495; transition: color 0.2s ease; }
-  .bx-region:hover,
-  .bx-region.is-hover { border-color: rgb(63 181 181 / 0.6); background: #e8f6f6; }
-  .bx-region:active { transform: scale(0.97); }
-  .bx-region:focus-visible { outline: 2px solid #3fb5b5; outline-offset: 2px; }
-  .bx-region[aria-pressed='true'] { background: #1a2e5a; border-color: #1a2e5a; color: #fff; }
-  .bx-region[aria-pressed='true'] :global(svg) { color: #5fbdc0; }
+  .bx-system :global(svg) { color: #2e9495; transition: color 0.2s ease; }
+  .bx-system:hover,
+  .bx-system.is-hover { border-color: rgb(63 181 181 / 0.6); background: #e8f6f6; }
+  .bx-system:active { transform: scale(0.97); }
+  .bx-system:focus-visible { outline: 2px solid #3fb5b5; outline-offset: 2px; }
+  .bx-system[aria-pressed='true'] { background: #1a2e5a; border-color: #1a2e5a; color: #fff; }
+  .bx-system[aria-pressed='true'] :global(svg) { color: #5fbdc0; }
 
   .bx-detail {
+    container-type: inline-size;
     margin-top: 1.25rem;
     padding: 1.5rem;
     border-radius: 1.5rem;
@@ -423,37 +430,77 @@ const pediatrics = serviceBySlug.get('pediatrics');
     color: #206f70;
     background: #e8f6f6;
   }
-  .bx-service {
+
+  /* colour key of the hologram (blood circulation): a small glowing vessel on the stage colour */
+  .bx-legend {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+  .bx-legend li {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    min-height: 40px;
-    padding-block: 0.3rem;
-    padding-inline: 0.3rem 0.95rem;
-    border-radius: 9999px;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: #1a2e5a;
-    background: #fbf6ed;
-    border: 1px solid #e8dfd0;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
-  /* The service tile is a rounded square; inside a pill chip it reads better as a circle. */
-  .bx-service :global(.svc-icon) { border-radius: 9999px; }
-  .bx-service:hover { background: #1a2e5a; border-color: #1a2e5a; color: #fff; }
-  .bx-service:focus-visible,
-  .bx-kids:focus-visible { outline: 2px solid #3fb5b5; outline-offset: 2px; }
-  .bx-kids {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid #f2ebe0;
+  .bx-swatch {
+    position: relative;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 0.875rem;
+    border-radius: 9999px;
+    background: #0f1c36;
+  }
+  .bx-swatch::after {
+    content: '';
+    position: absolute;
+    inset: 0.3rem 0.35rem;
+    border-radius: 9999px;
+    background: var(--swatch);
+    box-shadow: 0 0 6px 1px var(--swatch);
+  }
+
+  /* quick facts: stacked rows, three columns when the panel is wide enough */
+  .bx-facts {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .bx-facts li {
     display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-weight: 600;
-    color: #206f70;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e8ebf2;
   }
-  .bx-kids:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .bx-fact-value {
+    flex-shrink: 0;
+    min-width: 6.5rem;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #1a2e5a;
+    font-variant-numeric: tabular-nums;
+  }
+  @container (min-width: 420px) {
+    .bx-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .bx-facts li {
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-top: 0;
+      padding-inline-start: 0.9rem;
+      border-top: 0;
+      border-inline-start: 2px solid #c5e9ea;
+    }
+    .bx-fact-value { min-width: 0; font-size: 1.375rem; }
+  }
 
   @keyframes bx-spin { to { transform: rotate(360deg); } }
   @keyframes bx-ping {
@@ -473,14 +520,29 @@ const pediatrics = serviceBySlug.get('pediatrics');
 </style>
 
 <script>
-  import type { BodyScene } from '../../scripts/body-explorer/scene';
+  import type { BodyScene, BodySceneOptions } from '../../scripts/body-explorer/scene';
+
+  /**
+   * Whether the live scene can run: three.js needs WebGL 2, and a software-only WebGL (graphics
+   * acceleration off) would crawl. Checked before downloading three.js, which those visitors never need.
+   */
+  function canRunLiveScene(): boolean {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+      if (!gl) return false;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   function initBodyExplorer(root: HTMLElement) {
     const stage = root.querySelector<HTMLElement>('[data-bx-stage]');
     const canvasHost = root.querySelector<HTMLElement>('[data-bx-canvas]');
     if (!stage || !canvasHost) return;
 
-    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-region-btn]'));
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-system-btn]'));
     const hotspots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hotspot]'));
     const details = Array.from(root.querySelectorAll<HTMLElement>('[data-detail]'));
     const reset = root.querySelector<HTMLButtonElement>('[data-bx-reset]');
@@ -492,63 +554,167 @@ const pediatrics = serviceBySlug.get('pediatrics');
     let current: number | null = null;
     let scene: BodyScene | null = null;
 
-    function setRegion(region: number | null) {
-      current = region;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.region) === region)));
-      hotspots.forEach((h) => h.classList.toggle('is-active', Number(h.dataset.region) === region));
+    function setSystem(system: number | null) {
+      current = system;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.system) === system)));
+      hotspots.forEach((h) => h.classList.toggle('is-active', Number(h.dataset.system) === system));
       details.forEach((d) => {
-        d.hidden = d.dataset.detail !== (region === null ? 'none' : String(region));
+        d.hidden = d.dataset.detail !== (system === null ? 'none' : String(system));
       });
-      stage!.classList.toggle('has-selection', region !== null);
-      if (jumpLabel) jumpLabel.textContent = region === null ? '' : labels[region] ?? '';
-      scene?.select(region);
+      stage!.classList.toggle('has-selection', system !== null);
+      if (jumpLabel) jumpLabel.textContent = system === null ? '' : labels[system] ?? '';
+      scene?.select(system);
     }
 
-    function highlight(region: number | null) {
-      buttons.forEach((b) => b.classList.toggle('is-hover', Number(b.dataset.region) === region));
+    function highlight(system: number | null) {
+      buttons.forEach((b) => b.classList.toggle('is-hover', Number(b.dataset.system) === system));
+    }
+
+    // What the body highlights without a choice: the point under the pointer, else the list button under
+    // the pointer or with focus. Kept apart, so that the list button losing focus when a point is pressed
+    // cannot take the highlight (and with it the point, see separateHotspots) away mid-click.
+    let pointHover: number | null = null;
+    let listHover: number | null = null;
+    const applyHover = () => scene?.setHover(pointHover ?? listHover);
+
+    // The points' round buttons may overlap a little and the later one is on top, so a pointer on them
+    // answers for the visible point whose centre is nearest: the name shown and the system chosen are
+    // always those of the point under the finger.
+    function nearestHotspot(x: number, y: number): number | null {
+      let best: number | null = null;
+      let bestDistance = Infinity;
+      for (const h of hotspots) {
+        if (h.hasAttribute('data-hidden')) continue;
+        const r = h.getBoundingClientRect();
+        const d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+        if (d < bestDistance) {
+          best = Number(h.dataset.system);
+          bestDistance = d;
+        }
+      }
+      return best;
+    }
+    function setPointHover(system: number | null) {
+      if (system === pointHover) return;
+      pointHover = system;
+      highlight(system);
+      applyHover();
     }
 
     buttons.forEach((button) => {
-      const region = Number(button.dataset.region);
-      button.addEventListener('click', () => setRegion(current === region ? null : region));
-      button.addEventListener('pointerenter', () => scene?.setHover(region));
-      button.addEventListener('pointerleave', () => scene?.setHover(null));
-      button.addEventListener('focus', () => scene?.setHover(region));
-      button.addEventListener('blur', () => scene?.setHover(null));
+      const system = Number(button.dataset.system);
+      button.addEventListener('click', () => setSystem(current === system ? null : system));
+      const listOn = () => {
+        listHover = system;
+        applyHover();
+      };
+      const listOff = () => {
+        listHover = null;
+        applyHover();
+      };
+      button.addEventListener('pointerenter', listOn);
+      button.addEventListener('pointerleave', listOff);
+      button.addEventListener('focus', listOn);
+      button.addEventListener('blur', listOff);
     });
+    // A point is chosen when the finger or button is released on it, while it is still there: after a
+    // touch, its hover ends before the click event arrives, and the focus moves only then, so by the click
+    // the point may have made way for a neighbour (see separateHotspots).
+    let pressedHotspot: HTMLElement | null = null;
+    const endPress = () => {
+      pressedHotspot = null;
+    };
+    window.addEventListener('pointerup', endPress);
+    window.addEventListener('pointercancel', endPress);
+    // A touch that stops the page while it still glides after a swipe is not a tap: the browser sends no
+    // click for it, but it does send pointerup, on which a point (above) or the body (onPick) is chosen.
+    // Such a touch lands while the page is still scrolling, so it is told by a scroll event just before it.
+    let lastScroll = -Infinity;
+    window.addEventListener(
+      'scroll',
+      (e) => {
+        lastScroll = e.timeStamp;
+      },
+      { passive: true },
+    );
+    let pressStopsScroll = false;
+    stage.addEventListener(
+      'pointerdown',
+      (e) => {
+        pressStopsScroll = e.pointerType === 'touch' && e.timeStamp - lastScroll < 150;
+      },
+      true,
+    );
     hotspots.forEach((hotspot) => {
-      const region = Number(hotspot.dataset.region);
-      hotspot.addEventListener('click', () => setRegion(region));
-      hotspot.addEventListener('pointerenter', () => {
-        scene?.setHover(region);
-        highlight(region);
+      const system = Number(hotspot.dataset.system);
+      const track = (e: PointerEvent) => setPointHover(nearestHotspot(e.clientX, e.clientY) ?? system);
+      hotspot.addEventListener('pointerenter', track);
+      hotspot.addEventListener('pointermove', track);
+      hotspot.addEventListener('pointerleave', (e) => {
+        // Straight onto a neighbouring point: its own pointerenter takes over.
+        if (e.relatedTarget instanceof Element && e.relatedTarget.closest('[data-hotspot]')) return;
+        setPointHover(null);
       });
-      hotspot.addEventListener('pointerleave', () => {
-        scene?.setHover(null);
-        highlight(null);
+      hotspot.addEventListener('pointerdown', (e) => {
+        pressedHotspot = e.button === 0 ? hotspot : null;
+      });
+      hotspot.addEventListener('pointerup', (e) => {
+        if (pressedHotspot === hotspot && !pressStopsScroll) setSystem(nearestHotspot(e.clientX, e.clientY) ?? system);
+      });
+      // A click with no pointer behind it (a script, or Space on the focused point) chooses this point.
+      hotspot.addEventListener('click', (e) => {
+        if (!e.detail) setSystem(system);
       });
     });
-    reset?.addEventListener('click', () => setRegion(null));
+    reset?.addEventListener('click', () => setSystem(null));
+
+    const sceneOptions: BodySceneOptions = {
+      stage,
+      canvasHost,
+      hotspots,
+      reducedMotion,
+      // A click on a system selects it (again: re-frames it); a click beside the body clears the selection.
+      onPick: (system) => {
+        if (pressStopsScroll || (system === null && current === null)) return;
+        setSystem(system);
+      },
+      onHover: highlight,
+      onFirstDrag: () => stage.classList.add('has-dragged'),
+    };
+
+    function ready(created: BodyScene, turntable: boolean) {
+      scene = created;
+      stage!.classList.add('is-ready');
+      stage!.classList.toggle('is-turntable', turntable);
+      if (current !== null) created.select(current);
+    }
 
     async function load() {
+      // Live WebGL hologram when the browser can run it. Otherwise (and with ?bx-turntable, to preview
+      // it) the same body pre-rendered as a turntable: it still turns, zooms and answers taps.
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.has('bx-turntable');
+      // Dev only: the capture tool (scripts/capture-body-turntable.mjs) renders the live scene with
+      // software WebGL, which canRunLiveScene() turns away; scene.ts lets it through as well.
+      const capture = import.meta.env.DEV && params.has('bx-capture');
+      let liveError: unknown = forced ? '?bx-turntable' : capture || canRunLiveScene() ? null : 'no hardware-accelerated WebGL 2';
+      if (liveError === null) {
+        try {
+          const { createBodyScene } = await import('../../scripts/body-explorer/scene');
+          ready(await createBodyScene(sceneOptions), false);
+          return;
+        } catch (error) {
+          liveError = error;
+        }
+      }
       try {
-        const { createBodyScene } = await import('../../scripts/body-explorer/scene');
-        scene = await createBodyScene({
-          stage: stage!,
-          canvasHost: canvasHost!,
-          hotspots,
-          reducedMotion,
-          onPick: (region) => {
-            if (region === null && current === null) return;
-            setRegion(region);
-          },
-          onHover: highlight,
-          onFirstDrag: () => stage!.classList.add('has-dragged'),
-        });
-        stage!.classList.add('is-ready');
-        if (current !== null) scene.select(current);
+        canvasHost!.replaceChildren();
+        // Loaded only by the visitors who need it, like the live scene.
+        const { createTurntable } = await import('../../scripts/body-explorer/turntable');
+        ready(await createTurntable(sceneOptions), true);
+        console.info('[body-explorer] Showing the pre-rendered body; live 3D unavailable:', liveError);
       } catch (error) {
-        console.warn('[body-explorer] 3D view unavailable:', error);
+        console.warn('[body-explorer] 3D view unavailable:', liveError, error);
         stage!.classList.add('is-unsupported');
         if (unsupported) unsupported.hidden = false;
       }

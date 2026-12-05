@@ -21,7 +21,6 @@ export function meshBuffers(meshes: BodyMeshes): ArrayBuffer[] {
   return Object.values(meshes).flatMap((m: BodyMeshData) => [
     m.positions.buffer as ArrayBuffer,
     m.normals.buffer as ArrayBuffer,
-    m.regions.buffer as ArrayBuffer,
     m.indices.buffer as ArrayBuffer,
   ]);
 }

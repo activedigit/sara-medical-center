@@ -2,7 +2,7 @@
  * Signed distance fields for the skull and the brain, meshed with the same Surface Nets
  * mesher as the skin. Same coordinate system as sdf.ts; both sit inside the head of the skin.
  */
-import { HEAD, meshField, type BodyMeshData } from './sdf';
+import { meshField, type BodyMeshData } from './sdf';
 
 function ellipsoid(px: number, py: number, pz: number, cx: number, cy: number, cz: number, rx: number, ry: number, rz: number): number {
   const qx = (px - cx) / rx;
@@ -73,9 +73,9 @@ export function brainSDF(x: number, y: number, z: number): number {
 }
 
 export function buildSkullMesh(step = 0.0028): BodyMeshData {
-  return meshField(skullSDF, { x0: -0.08, x1: 0.08, y0: 1.52, y1: 1.75, z0: -0.1, z1: 0.1 }, step, HEAD);
+  return meshField(skullSDF, { x0: -0.08, x1: 0.08, y0: 1.52, y1: 1.75, z0: -0.1, z1: 0.1 }, step);
 }
 
 export function buildBrainMesh(step = 0.0024): BodyMeshData {
-  return meshField(brainSDF, { x0: -0.07, x1: 0.07, y0: 1.57, y1: 1.735, z0: -0.09, z1: 0.07 }, step, HEAD, 0.0006);
+  return meshField(brainSDF, { x0: -0.07, x1: 0.07, y0: 1.57, y1: 1.735, z0: -0.09, z1: 0.07 }, step, 0.0006);
 }

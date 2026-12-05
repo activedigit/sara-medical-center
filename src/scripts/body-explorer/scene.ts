@@ -1,10 +1,15 @@
 /**
- * Interactive holographic human body for the home page "Where does it hurt?" section.
+ * Interactive holographic human body for the home page "Explore the human body" section.
  *
- * Loaded lazily by BodyExplorer.astro when the section approaches the viewport.
- * The skin is meshed from a signed distance field in a Web Worker; skeleton and organs are
- * procedural three.js geometry. Everything is drawn with one additive "hologram" shader
- * whose per-region brightness (head, chest, abdomen, arms, legs) is animated on the CPU.
+ * Loaded lazily by BodyExplorer.astro when the section approaches the viewport. The skin, skull and
+ * brain are meshed from signed distance fields in a Web Worker; the skeleton, organs, blood vessels
+ * and nerves are procedural three.js geometry (anatomy.ts, vessels.ts). Everything is drawn with one
+ * additive "hologram" shader. Each body system (systems.ts) has its own brightness, animated on the
+ * CPU when a system is chosen or hovered; blood vessels, nerves and the gut also carry pulses of light
+ * that travel the way blood, nerve signals and food move. The heart beats and the lungs breathe.
+ *
+ * Clicks are resolved on the GPU: the body is drawn once more into a tiny 17 x 17 target around the
+ * pointer, each system in a flat id colour, and the nearest system to the pointer wins.
  *
  * Colours are passed to the shaders as raw sRGB values (no colour management), so they match
  * the site's Tailwind brand palette exactly.
@@ -20,7 +25,6 @@ import {
   Group,
   LinearSRGBColorSpace,
   MathUtils,
-  Matrix4,
   Mesh,
   PerspectiveCamera,
   PlaneGeometry,
@@ -30,37 +34,54 @@ import {
   Vector2,
   Vector3,
   WebGLRenderer,
+  WebGLRenderTarget,
   type IUniform,
-  type Side,
 } from 'three';
-import { buildOrgans, buildSkeleton, HEART_POSITION } from './anatomy';
+import { buildDigestive, buildHeart, buildKidneys, buildLungs, buildSkeleton, heartPoint, HEART_POSITION, lungSurface, LUNG_CENTER } from './anatomy';
 import { buildAllMeshes, type BodyMeshes } from './meshes';
-import { regionAt, REGION_COUNT, sdf, sdfNormal, surfacePoint, type BodyMeshData } from './sdf';
+import type { BodyMeshData } from './sdf';
+import {
+  breathing,
+  CIRCULATION,
+  DIGESTIVE,
+  GROUP_COUNT,
+  heartbeat,
+  HEART,
+  levelFor,
+  LUNGS,
+  NERVOUS,
+  NEUTRAL,
+  REST_LEVELS,
+  separateHotspots,
+  SKELETON,
+  SKIN,
+  SYSTEM_COUNT,
+  type HotspotSpot,
+} from './systems';
+import { buildArteries, buildNerves, buildVeins } from './vessels';
 
 export interface BodySceneOptions {
   /** The stage element; the scene sizes itself to it and watches its visibility. */
   stage: HTMLElement;
   /** Element the canvas is appended to. */
   canvasHost: HTMLElement;
-  /** Hotspot buttons, each with data-region="0..4". The scene only positions them. */
+  /** Hotspot buttons, each with data-system="0..5" (systems.ts). The scene only positions them. */
   hotspots: HTMLElement[];
   reducedMotion: boolean;
-  /** Called when the user clicks the body (region index) or empty space (null). */
-  onPick: (region: number | null) => void;
-  /** Called when the mouse hovers a different body region (or leaves the body). */
-  onHover?: (region: number | null) => void;
+  /** Called when the user clicks a body system (its index) or empty space (null). Clicks on the bare skin are ignored. */
+  onPick: (system: number | null) => void;
+  /** Called when the mouse hovers a different body system (or leaves them). */
+  onHover?: (system: number | null) => void;
   /** Called once, on the first drag. */
   onFirstDrag?: () => void;
 }
 
 export interface BodyScene {
-  select(region: number | null): void;
-  /** Highlight a region from outside the canvas (e.g. hovering a list button). */
-  setHover(region: number | null): void;
+  select(system: number | null): void;
+  /** Highlight a system from outside the canvas (e.g. hovering a list button). */
+  setHover(system: number | null): void;
   dispose(): void;
 }
-
-type V3 = [number, number, number];
 
 const hex = (h: number) => new Vector3(((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255);
 
@@ -68,12 +89,19 @@ const hex = (h: number) => new Vector3(((h >> 16) & 255) / 255, ((h >> 8) & 255)
 const COLOR = {
   navyTop: hex(0x0f1c36), // navy-700
   navyBottom: hex(0x091224), // navy-800
+  navyPale: hex(0xe8ebf2), // navy-50
   teal: hex(0x3fb5b5), // teal-500
+  tealMid: hex(0x5fbdc0), // teal-300
   tealLight: hex(0x92d3d5), // teal-200
   tealPale: hex(0xc5e9ea), // teal-100
+  tealWhite: hex(0xe8f6f6), // teal-50
+  creamWhite: hex(0xfbf6ed), // cream-50
+  creamLight: hex(0xf7eedb), // cream-100
   cream: hex(0xf4e3c2), // cream-200
+  sand: hex(0xefd5a4), // cream-300
   gold: hex(0xe8c586), // cream-400
   amber: hex(0xe0b468), // cream-500
+  white: hex(0xffffff),
 };
 
 interface View {
@@ -87,42 +115,56 @@ interface View {
 
 const FULL_VIEW: View = { target: new Vector3(0, 0.87, 0), h: 2.06, w: 1.05, yaw: 0 };
 
-/** Same order as BODY_REGIONS / the region constants in sdf.ts. */
-const REGION_VIEWS: View[] = [
-  { target: new Vector3(0, 1.6, 0.01), h: 0.56, w: 0.52, yaw: 0.45 }, // head
-  { target: new Vector3(0, 1.29, 0), h: 0.74, w: 0.72, yaw: 0.3 }, // chest
-  { target: new Vector3(0, 1.03, 0), h: 0.74, w: 0.72, yaw: -0.25 }, // abdomen
-  { target: new Vector3(0.21, 1.1, 0), h: 0.98, w: 0.74, yaw: -0.6 }, // arms (person's left arm)
-  { target: new Vector3(0, 0.48, 0), h: 1.12, w: 0.82, yaw: 0.35 }, // legs
+/** One view per body system, in the order of systems.ts. */
+const VIEWS: View[] = [
+  { target: new Vector3(0.016, 1.305, 0.03), h: 0.34, w: 0.34, yaw: -0.4 }, // heart, turned to show its left side
+  { target: new Vector3(0, 0.87, 0), h: 2.06, w: 1.05, yaw: 0 }, // blood circulation: the whole body
+  { target: new Vector3(0, 1.33, 0), h: 0.5, w: 0.46, yaw: 0.3 }, // lungs
+  { target: new Vector3(0, 1.38, -0.01), h: 0.98, w: 0.7, yaw: 0.6 }, // brain and nerves
+  { target: new Vector3(0, 0.87, 0), h: 2.06, w: 1.05, yaw: 0.45 }, // skeleton
+  { target: new Vector3(0, 1.16, 0.02), h: 0.76, w: 0.6, yaw: -0.3 }, // digestive system
 ];
 
-/** Rays (start inside the body, direction) whose exit point anchors each hotspot on the skin. */
-const HOTSPOT_RAYS: Array<{ start: V3; dir: V3 }> = [
-  { start: [0, 1.64, 0], dir: [0, 0.15, 1] },
-  { start: [0.04, 1.31, 0], dir: [0, 0, 1] },
-  { start: [0, 1.08, 0], dir: [0, 0, 1] },
-  { start: [0.28, 1.0, -0.005], dir: [0.4, 0, 1] },
-  { start: [-0.1, 0.45, 0], dir: [0, 0, 1] },
-];
-
-const BOX_MIN = new Vector3(-0.38, -0.02, -0.15);
-const BOX_MAX = new Vector3(0.38, 1.8, 0.18);
 const UP = new Vector3(0, 1, 0);
 const ROTATE_SPEED = 0.0085; // radians per dragged pixel
+const PICK_LAYER = 1;
+const PICK_SIZE = 17; // css pixels around the pointer drawn by the pick pass
+const PICK_RADIUS = 6; // a system this close to the pointer (css px) counts as hit
+const HOVER_INTERVAL = 50; // ms between hover picks
+
+/** Hotspot anchors (on or near the organ each system is known by) and the direction they face. */
+function hotspotAnchors(): Array<{ p: Vector3; n: Vector3 }> {
+  // On the heart's left flank, so the dot does not hide the beating heart in the full-body view. It
+  // faces forward, not along the flank (which points mostly up), so it shows from the front.
+  const heart = new Vector3(...heartPoint(0.1, 1.3, 1.02));
+  const lung = new Vector3(...lungSurface(-1, 0.35, 0.15, 0.92));
+  const list: Array<[Vector3, Vector3]> = [
+    [heart, new Vector3(0.5, 0, 1)],
+    [new Vector3(-0.08, 0.78, 0.042), new Vector3(0, 0, 1)], // femoral artery, right thigh
+    [lung, new Vector3(-0.25, 0.1, 1)],
+    [new Vector3(0.024, 1.706, 0.036), new Vector3(0.25, 0.55, 0.8)], // front of the brain
+    [new Vector3(0.1, 0.526, 0.046), new Vector3(0, 0, 1)], // left kneecap
+    [new Vector3(0.06, 1.12, 0.075), new Vector3(0.3, 0, 1)], // stomach
+  ];
+  return list.map(([p, n]) => ({ p, n: n.normalize() }));
+}
 
 /* ------------------------------------------------------------------ shaders */
 
 const HOLO_VERT = /* glsl */ `
-attribute float aRegion;
-uniform float uLevel[${REGION_COUNT}];
+#ifdef FLOW
+attribute float aFlow;
+varying float vFlow;
+#endif
 varying vec3 vNormalW;
 varying vec3 vPosW;
-varying float vLevel;
 void main() {
   vec4 wp = modelMatrix * vec4(position, 1.0);
   vPosW = wp.xyz;
   vNormalW = normalize(mat3(modelMatrix) * normal);
-  vLevel = uLevel[int(aRegion + 0.5)];
+  #ifdef FLOW
+  vFlow = aFlow;
+  #endif
   gl_Position = projectionMatrix * viewMatrix * wp;
 }`;
 
@@ -132,30 +174,53 @@ uniform vec3 uHighlight;
 uniform float uBase;
 uniform float uFresnelPow;
 uniform float uStrength;
-uniform float uLevelPow;
+uniform float uLevel;
+uniform float uPulse;
 uniform float uLines;
 uniform float uSelMix;
 uniform float uTime;
 uniform float uScanY;
 uniform float uIntro;
+#ifdef FLOW
+uniform float uFlowAmp;
+uniform float uFlowFreq;
+uniform float uFlowSpeed;
+uniform float uFlowSharp;
+varying float vFlow;
+#endif
 varying vec3 vNormalW;
 varying vec3 vPosW;
-varying float vLevel;
 void main() {
   vec3 n = normalize(vNormalW);
   vec3 v = normalize(cameraPosition - vPosW);
   float fres = pow(1.0 - abs(dot(n, v)), uFresnelPow);
-  float level = pow(max(vLevel, 0.0), uLevelPow);
-  float sel = clamp(vLevel - 1.0, 0.0, 1.0);
+  float sel = clamp(uLevel - 1.0, 0.0, 1.0);
   float lines = mix(1.0, 0.8 + 0.2 * sin(vPosW.y * 620.0 - uTime * 2.4), uLines);
   float band = exp(-pow((vPosW.y - uScanY) * 16.0, 2.0));
   float reveal = 1.0 - smoothstep(uIntro - 0.05, uIntro, vPosW.y);
   float edge = exp(-pow((vPosW.y - uIntro) * 42.0, 2.0));
-  vec3 col = mix(uColor, uHighlight, clamp(sel * uSelMix + band * 0.45, 0.0, 1.0));
-  float k = (uBase + fres) * lines * level + band * (0.07 + 0.45 * fres);
+  float flow = 0.0;
+  #ifdef FLOW
+  // A pulse with a sharp front and a fading tail, moving towards increasing aFlow.
+  float ph = fract(vFlow * uFlowFreq - uTime * uFlowSpeed);
+  flow = pow(ph, uFlowSharp) * (1.0 - smoothstep(0.96, 1.0, ph)) * uFlowAmp;
+  #endif
+  vec3 col = mix(uColor, uHighlight, clamp(sel * uSelMix + band * 0.45 + flow * 0.35, 0.0, 1.0));
+  float k = (uBase + fres) * lines * uLevel * uPulse * (1.0 + flow) + band * (0.07 + 0.45 * fres);
   vec3 outColor = col * k * uStrength * reveal + uHighlight * edge * 0.55 * uStrength;
   gl_FragColor = vec4(outColor, 1.0);
 }`;
+
+/** Pick pass: each system in a flat grey (28 * (id + 1)), thin parts inflated so they are easier to hit. */
+const PICK_VERT = /* glsl */ `
+uniform float uInflate;
+void main() {
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * uInflate, 1.0);
+}`;
+
+const PICK_FRAG = /* glsl */ `
+uniform float uId;
+void main() { gl_FragColor = vec4(uId * 28.0 / 255.0, 0.0, 0.0, 1.0); }`;
 
 const BG_VERT = /* glsl */ `
 varying vec2 vUv;
@@ -283,26 +348,6 @@ function scanHeight(t: number): number {
   return MathUtils.lerp(-0.25, 2.05, MathUtils.smootherstep(p, 0, 0.62));
 }
 
-/** Double-pulse "lub-dub" at about 69 beats per minute, 0..~1. */
-function heartbeat(t: number): number {
-  const p = (t * 1.15) % 1;
-  return Math.exp(-(((p - 0.08) / 0.045) ** 2)) + 0.55 * Math.exp(-(((p - 0.26) / 0.05) ** 2));
-}
-
-function rayBox(o: Vector3, d: Vector3, min: Vector3, max: Vector3): [number, number] {
-  let t0 = -Infinity;
-  let t1 = Infinity;
-  for (const axis of ['x', 'y', 'z'] as const) {
-    const inv = 1 / (d[axis] || 1e-9);
-    let a = (min[axis] - o[axis]) * inv;
-    let b = (max[axis] - o[axis]) * inv;
-    if (a > b) [a, b] = [b, a];
-    t0 = Math.max(t0, a);
-    t1 = Math.min(t1, b);
-  }
-  return [t0, t1];
-}
-
 function buildMeshes(step: number): Promise<BodyMeshes> {
   return new Promise((resolve) => {
     let done = false;
@@ -333,17 +378,39 @@ function buildMeshes(step: number): Promise<BodyMeshes> {
   });
 }
 
+interface Flow {
+  /** extra brightness at the front of a pulse */
+  amp: number;
+  /** pulses per metre of vessel */
+  freq: number;
+  /** pulses passing a point per second */
+  speed: number;
+  /** how sharp the front of a pulse is */
+  sharp: number;
+}
+
 interface HoloParams {
+  /** body system (systems.ts), NEUTRAL or SKIN: sets the brightness the material follows */
+  group: number;
   color: Vector3;
   highlight: Vector3;
   base: number;
   fresnelPow: number;
   strength: number;
-  levelPow: number;
-  lines: number;
-  /** how far a selected region shifts towards the highlight colour (0..1) */
-  selMix: number;
-  side?: Side;
+  /** horizontal scan lines (the skin only) */
+  lines?: number;
+  /** how far a selected system shifts towards the highlight colour (0..1) */
+  selMix?: number;
+  /** travelling pulses of light along the geometry's aFlow attribute */
+  flow?: Flow;
+}
+
+interface Part {
+  mesh: Mesh;
+  group: number;
+  holo: ShaderMaterial;
+  /** flat-colour material for the pick pass, or null if the part cannot be picked */
+  pick: ShaderMaterial | null;
 }
 
 /* ------------------------------------------------------------------ scene */
@@ -351,19 +418,31 @@ interface HoloParams {
 export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene> {
   const { stage, canvasHost, reducedMotion } = opts;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
-
-  // Start meshing the skin right away; everything else is built while the worker runs.
-  const meshesReady = buildMeshes(coarse ? 0.0095 : 0.0085);
+  // Dev only: `?bx-capture` on `astro dev` lets scripts/capture-body-turntable.mjs render the
+  // pre-rendered turntable (turntable.ts) from this exact scene. Always false in production builds.
+  const capture = import.meta.env.DEV && new URLSearchParams(window.location.search).has('bx-capture');
 
   const canvas = document.createElement('canvas');
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    // A software-only WebGL (no GPU) would crawl at a few frames per second; refusing it here sends
+    // the visitor to the smooth pre-rendered turntable instead. The capture tool renders in software.
+    renderer = new WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+      failIfMajorPerformanceCaveat: !capture,
+    });
   } catch (error) {
     throw new Error(`WebGL unavailable: ${String(error)}`);
   }
+
+  // Start meshing the skin now that WebGL is known to work; the rest is built while the worker runs.
+  const meshesReady = buildMeshes(coarse ? 0.0095 : 0.0085);
   renderer.outputColorSpace = LinearSRGBColorSpace;
-  const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
+  const pixelRatio = () => Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
+  const dpr = pixelRatio();
   renderer.setPixelRatio(dpr);
   canvasHost.appendChild(canvas);
 
@@ -371,51 +450,63 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   const camera = new PerspectiveCamera(30, 1, 0.05, 40);
 
   // Uniforms shared by every hologram material.
-  const levels = new Float32Array(REGION_COUNT).fill(1);
-  const levelTargets = new Float32Array(REGION_COUNT).fill(1);
-  const shared: Record<string, IUniform> = {
-    uLevel: { value: levels },
+  const shared: Record<'uTime' | 'uScanY' | 'uIntro', IUniform<number>> = {
     uTime: { value: 0 },
     uScanY: { value: -10 },
     uIntro: { value: reducedMotion ? 2.4 : -0.1 },
   };
+  // Brightness of each group (the body systems, the kidneys, the skin), shared by its materials.
+  const levels: Array<IUniform<number>> = REST_LEVELS.map((value) => ({ value }));
+  const levelTargets = REST_LEVELS.slice();
 
   const materials: ShaderMaterial[] = [];
   const geometries: BufferGeometry[] = [];
   const track = <T extends BufferGeometry>(g: T) => (geometries.push(g), g);
 
   const fromData = (data: BodyMeshData) => {
-    const g = track(new BufferGeometry());
+    const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(data.positions, 3));
     g.setAttribute('normal', new BufferAttribute(data.normals, 3));
-    g.setAttribute('aRegion', new BufferAttribute(data.regions, 1));
     g.setIndex(new BufferAttribute(data.indices, 1));
-    g.computeBoundingSphere();
     return g;
   };
 
+  const flowMaterials: Array<{ material: ShaderMaterial; amp: number }> = [];
   const holo = (p: HoloParams) => {
+    const uniforms: Record<string, IUniform> = {
+      ...shared,
+      uLevel: levels[p.group],
+      uPulse: { value: 1 },
+      uColor: { value: p.color },
+      uHighlight: { value: p.highlight },
+      uBase: { value: p.base },
+      uFresnelPow: { value: p.fresnelPow },
+      uStrength: { value: p.strength },
+      uLines: { value: p.lines ?? 0 },
+      uSelMix: { value: p.selMix ?? 0.4 },
+    };
+    if (p.flow) {
+      Object.assign(uniforms, {
+        // Nothing travels with reduced motion: the vessels are drawn evenly lit.
+        uFlowAmp: { value: reducedMotion ? 0 : p.flow.amp },
+        uFlowFreq: { value: p.flow.freq },
+        uFlowSpeed: { value: p.flow.speed },
+        uFlowSharp: { value: p.flow.sharp },
+      });
+    }
     const m = new ShaderMaterial({
-      uniforms: {
-        ...shared,
-        uColor: { value: p.color },
-        uHighlight: { value: p.highlight },
-        uBase: { value: p.base },
-        uFresnelPow: { value: p.fresnelPow },
-        uStrength: { value: p.strength },
-        uLevelPow: { value: p.levelPow },
-        uLines: { value: p.lines },
-        uSelMix: { value: p.selMix },
-      },
+      uniforms,
+      defines: p.flow ? { FLOW: '' } : {},
       vertexShader: HOLO_VERT,
       fragmentShader: HOLO_FRAG,
       transparent: true,
       depthWrite: false,
       depthTest: false,
       blending: AdditiveBlending,
-      side: p.side ?? FrontSide,
+      side: FrontSide,
     });
     materials.push(m);
+    if (p.flow) flowMaterials.push({ material: m, amp: p.flow.amp });
     return m;
   };
 
@@ -473,7 +564,8 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
     side: DoubleSide,
   });
   materials.push(beamMaterial);
-  scene.add(new Mesh(beamGeometry, beamMaterial));
+  const beam = new Mesh(beamGeometry, beamMaterial);
+  scene.add(beam);
 
   // Floating dust motes.
   const DUST = coarse ? 110 : 170;
@@ -504,38 +596,90 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   dust.frustumCulled = false;
   scene.add(dust);
 
-  // The body: skeleton + organs now, skin when the worker answers.
+  /* ---------------------------------------------------------------- the body */
+
+  const ARTERY_FLOW: Flow = { amp: 1.4, freq: 7, speed: 2.2, sharp: 3 };
+  const mat = {
+    skin: holo({ group: SKIN, color: COLOR.teal, highlight: COLOR.tealPale, base: 0.055, fresnelPow: 2.3, strength: 0.9, lines: 1, selMix: 0.75 }),
+    kidney: holo({ group: NEUTRAL, color: COLOR.cream, highlight: COLOR.creamWhite, base: 0.12, fresnelPow: 1.4, strength: 0.25 }),
+    bone: holo({ group: SKELETON, color: COLOR.navyPale, highlight: COLOR.white, base: 0.08, fresnelPow: 1.5, strength: 0.32 }),
+    heart: holo({ group: HEART, color: COLOR.amber, highlight: COLOR.gold, base: 0.2, fresnelPow: 1.3, strength: 0.46 }),
+    coronary: holo({ group: HEART, color: COLOR.gold, highlight: COLOR.creamLight, base: 0.6, fresnelPow: 1, strength: 0.42, flow: ARTERY_FLOW }),
+    artery: holo({ group: CIRCULATION, color: COLOR.amber, highlight: COLOR.gold, base: 0.5, fresnelPow: 1.3, strength: 0.34, flow: ARTERY_FLOW }),
+    vein: holo({ group: CIRCULATION, color: COLOR.tealMid, highlight: COLOR.tealLight, base: 0.5, fresnelPow: 1.3, strength: 0.32, flow: { amp: 1, freq: 6, speed: 1.1, sharp: 3 } }),
+    lung: holo({ group: LUNGS, color: COLOR.tealPale, highlight: COLOR.tealWhite, base: 0.03, fresnelPow: 2, strength: 0.3 }),
+    airway: holo({ group: LUNGS, color: COLOR.tealWhite, highlight: COLOR.white, base: 0.35, fresnelPow: 1.2, strength: 0.32 }),
+    brain: holo({ group: NERVOUS, color: COLOR.tealWhite, highlight: COLOR.white, base: 0.12, fresnelPow: 1.5, strength: 0.42 }),
+    nerve: holo({ group: NERVOUS, color: COLOR.tealWhite, highlight: COLOR.white, base: 0.4, fresnelPow: 1.2, strength: 0.3, flow: { amp: 2.5, freq: 1.6, speed: 2, sharp: 10 } }),
+    gut: holo({ group: DIGESTIVE, color: COLOR.sand, highlight: COLOR.cream, base: 0.12, fresnelPow: 1.4, strength: 0.27, flow: { amp: 0.35, freq: 10, speed: 0.35, sharp: 2 } }),
+    digestiveOrgan: holo({ group: DIGESTIVE, color: COLOR.sand, highlight: COLOR.cream, base: 0.1, fresnelPow: 1.4, strength: 0.26 }),
+  };
+
   const body = new Group();
   scene.add(body);
+  // The heart and the lungs sit in their own groups so they can beat and breathe in place.
+  const heartGroup = new Group();
+  heartGroup.position.set(...HEART_POSITION);
+  const lungGroup = new Group();
+  lungGroup.position.set(...LUNG_CENTER);
+  body.add(heartGroup, lungGroup);
 
-  const boneMaterial = holo({ color: COLOR.cream, highlight: hex(0xfff8ea), base: 0.1, fresnelPow: 1.5, strength: 0.4, levelPow: 1.25, lines: 0, selMix: 0.5 });
-  const organMaterial = holo({ color: COLOR.gold, highlight: hex(0xefd5a4), base: 0.15, fresnelPow: 1.4, strength: 0.32, levelPow: 1.3, lines: 0, selMix: 0.35 });
-  const lungMaterial = holo({ color: COLOR.tealLight, highlight: COLOR.tealPale, base: 0.04, fresnelPow: 2.2, strength: 0.26, levelPow: 1.3, lines: 0, selMix: 0.4 });
-  const heartMaterial = holo({ color: COLOR.amber, highlight: hex(0xefd5a4), base: 0.2, fresnelPow: 1.3, strength: 0.46, levelPow: 1.3, lines: 0, selMix: 0.3 });
-  const skinMaterial = holo({ color: COLOR.teal, highlight: COLOR.tealPale, base: 0.055, fresnelPow: 2.3, strength: 0.95, levelPow: 1, lines: 1, selMix: 0.75 });
+  const parts: Part[] = [];
+  /**
+   * Adds a mesh. `pickOrder` > 0 makes it pickable; where systems overlap on screen the one with the
+   * higher order wins (organs over vessels over bones over nerves), and `inflate` (metres) widens
+   * thin parts in the pick pass so they are easier to hit.
+   */
+  const add = (parent: Group, geometry: BufferGeometry, material: ShaderMaterial, group: number, pickOrder = 0, inflate = 0) => {
+    track(geometry);
+    geometry.computeBoundingSphere();
+    const mesh = new Mesh(geometry, material);
+    parent.add(mesh);
+    let pick: ShaderMaterial | null = null;
+    if (pickOrder > 0) {
+      pick = new ShaderMaterial({
+        uniforms: { uId: { value: group + 1 }, uInflate: { value: inflate } },
+        vertexShader: PICK_VERT,
+        fragmentShader: PICK_FRAG,
+        depthTest: false,
+        depthWrite: false,
+        side: DoubleSide,
+      });
+      materials.push(pick);
+      mesh.renderOrder = pickOrder; // harmless for the additive pass, decisive for the pick pass
+      mesh.layers.enable(PICK_LAYER);
+    }
+    parts.push({ mesh, group, holo: material, pick });
+    return mesh;
+  };
 
-  body.add(new Mesh(track(buildSkeleton()), boneMaterial));
-  const organs = buildOrgans();
-  body.add(new Mesh(track(organs.lungs), lungMaterial));
-  body.add(new Mesh(track(organs.abdomen), organMaterial));
-  const heart = new Mesh(track(organs.heart), heartMaterial);
-  heart.position.set(...HEART_POSITION);
-  body.add(heart);
+  add(body, buildSkeleton(), mat.bone, SKELETON, 3);
+  const heartParts = buildHeart();
+  add(heartGroup, heartParts.chambers, mat.heart, HEART, 9);
+  add(heartGroup, heartParts.coronaries, mat.coronary, HEART, 9, 0.002);
+  add(body, buildArteries(), mat.artery, CIRCULATION, 5, 0.005);
+  add(body, buildVeins(), mat.vein, CIRCULATION, 4, 0.005);
+  const lungParts = buildLungs();
+  add(lungGroup, lungParts.surfaces, mat.lung, LUNGS, 8);
+  add(lungGroup, lungParts.airways, mat.airway, LUNGS, 8, 0.002);
+  add(body, buildNerves(), mat.nerve, NERVOUS, 2, 0.004);
+  const digestive = buildDigestive();
+  add(body, digestive.tract, mat.gut, DIGESTIVE, 7, 0.002);
+  add(body, digestive.organs, mat.digestiveOrgan, DIGESTIVE, 7);
+  add(body, buildKidneys(), mat.kidney, NEUTRAL);
 
   const meshes = await meshesReady;
-  body.add(new Mesh(fromData(meshes.skull), boneMaterial));
-  body.add(new Mesh(fromData(meshes.brain), organMaterial));
-  body.add(new Mesh(fromData(meshes.skin), skinMaterial));
+  add(body, fromData(meshes.skull), mat.bone, SKELETON, 3);
+  add(body, fromData(meshes.brain), mat.brain, NERVOUS, 6);
+  add(body, fromData(meshes.skin), mat.skin, SKIN, 1);
 
-  // Hotspot anchors on the skin.
-  const anchors = HOTSPOT_RAYS.map(({ start, dir }) => {
-    const p = surfacePoint(start, dir);
-    const n = sdfNormal(p[0], p[1], p[2]);
-    return { p: new Vector3(...p).addScaledVector(new Vector3(...n), 0.004), n: new Vector3(...n) };
-  });
+  const anchors = hotspotAnchors();
   const hotspotEls = new Map<number, HTMLElement>();
-  opts.hotspots.forEach((el) => hotspotEls.set(Number(el.dataset.region), el));
-  const hotspotState = new Map<number, { hidden: boolean; flip: boolean }>();
+  opts.hotspots.forEach((el) => hotspotEls.set(Number(el.dataset.system), el));
+  const hotspotState = new Map<number, { transform: string; hidden: boolean; flip: boolean; hover: boolean }>();
+
+  const pickTarget = new WebGLRenderTarget(PICK_SIZE, PICK_SIZE);
+  const pickPixels = new Uint8Array(PICK_SIZE * PICK_SIZE * 4);
 
   /* ---------------------------------------------------------------- state */
 
@@ -556,6 +700,7 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   let lastX = 0;
   let lastMoveTime = 0;
   let pendingHover: { x: number; y: number } | null = null;
+  let lastHoverPick = 0;
   let time = 0;
   let animTime = 0;
   let lastInteraction = 0;
@@ -572,9 +717,6 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   const tmp = new Vector3();
   const tmpN = new Vector3();
   const toCam = new Vector3();
-  const rayO = new Vector3();
-  const rayD = new Vector3();
-  const inverse = new Matrix4();
 
   function fitDistance(h: number, w: number): number {
     const tanHalf = Math.tan(MathUtils.degToRad(camera.fov) / 2);
@@ -582,63 +724,90 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   }
 
   function updateLevelTargets() {
-    for (let i = 0; i < REGION_COUNT; i++) {
-      let t = selected === null ? 1 : i === selected ? 1.6 : 0.4;
-      if (i === canvasHover || i === externalHover) t += i === selected ? 0.1 : 0.35;
-      levelTargets[i] = t;
-    }
+    const hovered = canvasHover ?? externalHover;
+    for (let g = 0; g < GROUP_COUNT; g++) levelTargets[g] = levelFor(g, selected, hovered);
   }
 
+  /** Draws the pickable parts in their id colours into `target` and reads back w x h pixels. */
+  function renderIds(target: WebGLRenderTarget, pixels: Uint8Array, w: number, h: number) {
+    for (const p of parts) if (p.pick) p.mesh.material = p.pick;
+    camera.layers.set(PICK_LAYER);
+    renderer.setRenderTarget(target);
+    renderer.render(scene, camera);
+    renderer.readRenderTargetPixels(target, 0, 0, w, h, pixels);
+    renderer.setRenderTarget(null);
+    camera.layers.set(0);
+    for (const p of parts) p.mesh.material = p.holo;
+  }
+
+  /**
+   * The body system under a viewport point: the nearest one within PICK_RADIUS pixels, else SKIN if
+   * the pointer is on the body's outline, else null.
+   */
   function pick(clientX: number, clientY: number): number | null {
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
-    tmp.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1, 0.5);
-    camera.updateMatrixWorld();
-    body.updateMatrixWorld();
-    rayD.copy(tmp).unproject(camera).sub(camera.position).normalize();
-    inverse.copy(body.matrixWorld).invert();
-    rayO.copy(camera.position).applyMatrix4(inverse);
-    rayD.transformDirection(inverse);
-    const [t0, t1] = rayBox(rayO, rayD, BOX_MIN, BOX_MAX);
-    if (t1 < 0 || t0 > t1) return null;
-    let t = Math.max(t0, 0);
-    for (let i = 0; i < 180 && t <= t1; i++) {
-      const x = rayO.x + rayD.x * t;
-      const y = rayO.y + rayD.y * t;
-      const z = rayO.z + rayD.z * t;
-      const d = sdf(x, y, z);
-      if (d < 0.0012) return regionAt(x, y, z);
-      t += Math.max(d * 0.85, 0.0008);
+    const half = (PICK_SIZE - 1) / 2;
+    camera.setViewOffset(rect.width, rect.height, clientX - rect.left - half - 0.5, clientY - rect.top - half - 0.5, PICK_SIZE, PICK_SIZE);
+    renderIds(pickTarget, pickPixels, PICK_SIZE, PICK_SIZE);
+    camera.clearViewOffset();
+    let best: number | null = null;
+    let bestDistance = Infinity;
+    let onSkin = false;
+    for (let j = 0; j < PICK_SIZE; j++) {
+      for (let i = 0; i < PICK_SIZE; i++) {
+        const value = pickPixels[(j * PICK_SIZE + i) * 4];
+        if (!value) continue;
+        const id = Math.round(value / 28) - 1;
+        const d = Math.hypot(i - half, j - half);
+        if (id === SKIN) onSkin ||= d <= 2;
+        else if (id >= 0 && id < SYSTEM_COUNT && d <= PICK_RADIUS && d < bestDistance) {
+          best = id;
+          bestDistance = d;
+        }
+      }
     }
-    return null;
+    return best ?? (onSkin ? SKIN : null);
   }
 
-  function setCanvasHover(region: number | null) {
-    if (region === canvasHover) return;
-    canvasHover = region;
-    canvas.style.cursor = dragging ? 'grabbing' : region !== null ? 'pointer' : 'grab';
+  function setCanvasHover(system: number | null) {
+    if (system === canvasHover) return;
+    canvasHover = system;
+    canvas.style.cursor = dragging ? 'grabbing' : system !== null ? 'pointer' : 'grab';
     updateLevelTargets();
-    opts.onHover?.(region);
+    opts.onHover?.(system);
   }
 
   /* ---------------------------------------------------------------- loop */
+
+  // A plain requestAnimationFrame loop. (renderer.setAnimationLoop(null) called from inside its own
+  // callback leaves three.js asking for frames, and the next wake would then run the loop twice.)
+  let frameId = 0;
+  function frame() {
+    frameId = 0;
+    if (!running) return;
+    tick();
+    if (running && !frameId) frameId = requestAnimationFrame(frame);
+  }
 
   function wake() {
     if (running || disposed || !inView || document.hidden) return;
     running = true;
     lastFrame = performance.now();
-    renderer.setAnimationLoop(tick);
+    frameId = requestAnimationFrame(frame);
   }
 
   function sleep() {
     if (!running) return;
     running = false;
-    renderer.setAnimationLoop(null);
+    if (frameId) cancelAnimationFrame(frameId);
+    frameId = 0;
   }
 
   function updateHotspots() {
-    for (const [region, el] of hotspotEls) {
-      const anchor = anchors[region];
+    const spots: (HotspotSpot & { el: HTMLElement })[] = [];
+    for (const [system, el] of hotspotEls) {
+      const anchor = anchors[system];
       if (!anchor) continue;
       tmp.copy(anchor.p).applyMatrix4(body.matrixWorld);
       tmpN.copy(anchor.n).transformDirection(body.matrixWorld);
@@ -648,12 +817,21 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       const x = (tmp.x * 0.5 + 0.5) * width;
       const y = (-tmp.y * 0.5 + 0.5) * height;
       const hidden = !introDone || facing < 0.12 || tmp.z > 1 || x < 14 || x > width - 14 || y < 14 || y > height - 14;
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      spots.push({ system, el, x, y, facing, hidden });
+    }
+    separateHotspots(spots, selected, canvasHover ?? externalHover);
+    for (const { system, el, x, y, hidden } of spots) {
       const flip = x > width * 0.58;
-      const prev = hotspotState.get(region);
+      // Hovering a system (on the body or in the list) also enlarges its point and shows its name.
+      const hover = system === canvasHover || system === externalHover;
+      const transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      // Touch the page only when something changed.
+      const prev = hotspotState.get(system);
+      if (!prev || prev.transform !== transform) el.style.transform = transform;
       if (!prev || prev.hidden !== hidden) el.toggleAttribute('data-hidden', hidden);
       if (!prev || prev.flip !== flip) el.classList.toggle('is-flip', flip);
-      hotspotState.set(region, { hidden, flip });
+      if (!prev || prev.hover !== hover) el.classList.toggle('is-hover', hover);
+      hotspotState.set(system, { transform, hidden, flip, hover });
     }
   }
 
@@ -688,6 +866,16 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
     }
     body.rotation.y = yaw;
     body.position.y = reducedMotion ? 0 : Math.sin(animTime * 0.9) * 0.006;
+
+    // Heartbeat and breathing.
+    const beat = reducedMotion ? 0 : heartbeat(animTime);
+    const breath = reducedMotion ? 0 : breathing(animTime);
+    heartGroup.scale.setScalar(1 + beat * 0.07);
+    lungGroup.scale.set(1 + 0.03 * breath, 1 + 0.015 * breath, 1 + 0.03 * breath);
+    mat.heart.uniforms.uPulse.value = 1 + 0.35 * beat;
+    mat.coronary.uniforms.uPulse.value = 0.75 + 0.45 * beat;
+    mat.artery.uniforms.uPulse.value = 1 + 0.12 * beat;
+    mat.lung.uniforms.uPulse.value = 1 + 0.15 * breath;
     body.updateMatrixWorld();
 
     // Camera framing.
@@ -702,23 +890,25 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
     camera.lookAt(worldTarget);
     camera.updateMatrixWorld();
 
-    // Region brightness.
+    // Hover, picked with this frame's camera and before the brightness below follows it.
+    if (pendingHover && !dragging && now - lastHoverPick >= HOVER_INTERVAL) {
+      const hit = pick(pendingHover.x, pendingHover.y);
+      setCanvasHover(hit === SKIN ? null : hit);
+      pendingHover = null;
+      lastHoverPick = now;
+    }
+
+    // System brightness.
     const kl = damp(reducedMotion ? 60 : 6, dt);
     let levelsMoving = false;
-    for (let i = 0; i < REGION_COUNT; i++) {
-      const delta = levelTargets[i] - levels[i];
+    for (let g = 0; g < GROUP_COUNT; g++) {
+      const delta = levelTargets[g] - levels[g].value;
       if (Math.abs(delta) > 1e-3) levelsMoving = true;
-      levels[i] += delta * kl;
+      levels[g].value += delta * kl;
     }
 
     shared.uTime.value = animTime;
     shared.uScanY.value = reducedMotion ? -10 : scanHeight(animTime);
-    heart.scale.setScalar(1 + (reducedMotion ? 0 : heartbeat(animTime) * 0.07));
-
-    if (pendingHover && !dragging) {
-      setCanvasHover(pick(pendingHover.x, pendingHover.y));
-      pendingHover = null;
-    }
 
     updateHotspots();
     renderer.render(scene, camera);
@@ -739,6 +929,12 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   function resize() {
     width = Math.max(stage.clientWidth, 1);
     height = Math.max(stage.clientHeight, 1);
+    const ratio = pixelRatio();
+    if (ratio !== renderer.getPixelRatio()) {
+      renderer.setPixelRatio(ratio);
+      bgUniforms.uDpr.value = ratio;
+      dustMaterial.uniforms.uDpr.value = ratio;
+    }
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -803,7 +999,10 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       /* ignore */
     }
     canvas.style.cursor = canvasHover !== null ? 'pointer' : 'grab';
-    if (!dragMoved && !cancelled) opts.onPick(pick(e.clientX, e.clientY));
+    if (!dragMoved && !cancelled) {
+      const hit = pick(e.clientX, e.clientY);
+      if (hit !== SKIN) opts.onPick(hit);
+    }
     if (performance.now() - lastMoveTime > 90 || cancelled) yawVelocity = 0;
     yawVelocity = MathUtils.clamp(yawVelocity, -6, 6);
     lastInteraction = time;
@@ -815,6 +1014,7 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
     if (!dragging) {
       pendingHover = null;
       setCanvasHover(null);
+      wake(); // the loop may be asleep (reduced motion); let the glow fade
     }
   };
 
@@ -836,6 +1036,21 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(stage);
 
+  // Browser zoom or a move to another screen can change the pixel density without changing the
+  // stage's size, which the ResizeObserver does not report.
+  let densityQuery: MediaQueryList | null = null;
+  const onDensityChange = () => {
+    if (disposed) return;
+    watchDensity();
+    resize();
+  };
+  function watchDensity() {
+    densityQuery?.removeEventListener('change', onDensityChange);
+    densityQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    densityQuery.addEventListener('change', onDensityChange);
+  }
+  watchDensity();
+
   const visibilityObserver = new IntersectionObserver(
     (entries) => {
       inView = entries.some((entry) => entry.isIntersecting);
@@ -853,15 +1068,111 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
   updateLevelTargets();
   wake();
 
+  if (capture) {
+    // Freezes the hologram at rest (intro finished, no scan band, pulses, heartbeat or float) and
+    // renders it on black, framed exactly as tick() frames FULL_VIEW, so the frames can be added back
+    // over the stage background with 'lighter' blending. Positions are fractions of the frame size.
+    const projectNow = (p: Vector3): [number, number] => {
+      tmp.copy(p).project(camera);
+      return [tmp.x * 0.5 + 0.5, -tmp.y * 0.5 + 0.5];
+    };
+    let frozen = false;
+    const freeze = () => {
+      if (frozen) return;
+      frozen = true;
+      sleep();
+      disposed = true; // keep resize/visibility events from restarting the loop
+      resizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      renderer.setPixelRatio(1);
+      renderer.setClearColor(0x000000, 1);
+      background.visible = false;
+      dust.visible = false;
+      shared.uIntro.value = 2.4;
+      shared.uScanY.value = -10;
+      shared.uTime.value = 0;
+      flowMaterials.forEach(({ material }) => (material.uniforms.uFlowAmp.value = 0));
+      parts.forEach((p) => (p.holo.uniforms.uPulse.value = 1));
+      heartGroup.scale.setScalar(1);
+      lungGroup.scale.setScalar(1);
+      body.position.y = 0;
+    };
+    Object.assign(window, {
+      __bxCapture: {
+        meta: () => ({
+          fullView: { h: FULL_VIEW.h, w: FULL_VIEW.w },
+          views: VIEWS.map((v) => ({ h: v.h, w: v.w, yaw: v.yaw })),
+          restLevels: REST_LEVELS,
+        }),
+        /**
+         * One frame of w x h pixels at body rotation `yaw`: 'composite' is every system at its resting
+         * brightness with the skin; a number is that system alone at brightness 1; 'base' is the
+         * platform and beam; 'ids' is the pick pass as a string of system ids ('.' for none, '7' for
+         * the skin). `crop` ([x, y, width, height] in pixels of the frame) renders only that part.
+         */
+        frame(yaw: number, w: number, h: number, layer: 'composite' | 'base' | 'ids' | number, crop?: [number, number, number, number]) {
+          freeze();
+          const [cx, cy, cw, ch] = crop ?? [0, 0, w, h];
+          renderer.setSize(cw, ch, false);
+          camera.clearViewOffset();
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          const system = typeof layer === 'number' ? layer : null;
+          platform.visible = layer === 'base';
+          beam.visible = layer === 'base';
+          body.visible = layer !== 'base';
+          for (const p of parts) p.mesh.visible = system === null || p.group === system;
+          for (let g = 0; g < GROUP_COUNT; g++) levels[g].value = system === null ? REST_LEVELS[g] : 1;
+          body.rotation.y = yaw;
+          body.updateMatrixWorld();
+          const distance = fitDistance(FULL_VIEW.h, FULL_VIEW.w);
+          worldTarget.copy(FULL_VIEW.target).applyAxisAngle(UP, yaw);
+          camera.position.set(worldTarget.x, worldTarget.y + distance * 0.07, worldTarget.z + distance);
+          camera.lookAt(worldTarget);
+          camera.updateMatrixWorld();
+          if (layer === 'ids') {
+            // Without multisampling every pixel holds exactly one id (or none).
+            const target = new WebGLRenderTarget(w, h);
+            const pixels = new Uint8Array(w * h * 4);
+            renderIds(target, pixels, w, h);
+            target.dispose();
+            let mask = '';
+            for (let y = h - 1; y >= 0; y--) {
+              for (let x = 0; x < w; x++) {
+                const id = Math.round(pixels[(y * w + x) * 4] / 28) - 1;
+                mask += id < 0 ? '.' : String(id);
+              }
+            }
+            return { mask };
+          }
+          // Positions are fractions of the whole frame, so they are taken before any crop.
+          const hotspots = anchors.map((anchor) => {
+            tmp.copy(anchor.p).applyMatrix4(body.matrixWorld);
+            tmpN.copy(anchor.n).transformDirection(body.matrixWorld);
+            toCam.copy(camera.position).sub(tmp).normalize();
+            const facing = tmpN.dot(toCam);
+            return [...projectNow(tmp), facing];
+          });
+          const targets = VIEWS.map((v) => projectNow(v.target.clone().applyMatrix4(body.matrixWorld)));
+          if (crop) camera.setViewOffset(w, h, cx, cy, cw, ch);
+          renderer.render(scene, camera);
+          const png = canvas.toDataURL('image/png');
+          camera.clearViewOffset();
+          return { png, hotspots, targets };
+        },
+      },
+    });
+  }
+
   return {
-    select(region) {
-      if (region !== null && !REGION_VIEWS[region]) return;
-      selected = region;
-      const v = region === null ? FULL_VIEW : REGION_VIEWS[region];
+    select(system) {
+      if (system !== null && !VIEWS[system]) return;
+      selected = system;
+      const v = system === null ? FULL_VIEW : VIEWS[system];
       goal.target.copy(v.target);
       goal.h = v.h;
       goal.w = v.w;
-      if (region !== null) {
+      if (system !== null) {
         yawVelocity = 0;
         yawTarget = yaw + wrapPi(v.yaw - yaw);
       }
@@ -869,9 +1180,9 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       updateLevelTargets();
       wake();
     },
-    setHover(region) {
-      if (region === externalHover) return;
-      externalHover = region;
+    setHover(system) {
+      if (system === externalHover) return;
+      externalHover = system;
       updateLevelTargets();
       wake();
     },
@@ -879,6 +1190,7 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       disposed = true;
       sleep();
       resizeObserver.disconnect();
+      densityQuery?.removeEventListener('change', onDensityChange);
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       canvas.removeEventListener('pointerdown', onPointerDown);
@@ -890,6 +1202,7 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
+      pickTarget.dispose();
       renderer.dispose();
       canvas.remove();
     },
