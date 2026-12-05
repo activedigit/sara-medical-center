@@ -46,7 +46,10 @@ const STEP = TAU / data.count;
 const PICK_RADIUS = 6; // a system this close to the pointer (css px) counts as hit, as in scene.ts
 /** The heartbeat and pulses look smooth at 30 frames a second; no need to repaint more often. */
 const AMBIENT_INTERVAL = 1000 / 30;
-/** Turning and zooming repaint at up to about 60 frames a second, also on faster screens. */
+/**
+ * Turning and zooming repaint once 0.6 of this (10 ms) has passed since the last paint: on every display
+ * frame up to 90 Hz, on every 2nd or 3rd frame on faster screens, so 60 to 90 times a second.
+ */
 const MOTION_INTERVAL = 1000 / 60;
 /** System layers kept decoded at once (a full-body layer takes about 30 MB of memory). */
 const MAX_LAYERS = 4;
@@ -159,6 +162,8 @@ export async function createTurntable(opts: BodySceneOptions): Promise<BodyScene
   let selected: number | null = null;
   let canvasHover: number | null = null;
   let externalHover: number | null = null;
+  /** A hover change on the body that the points do not show yet (see setCanvasHover). */
+  let hotspotsStale = false;
   let dragging = false;
   let dragMoved = false;
   let draggedOnce = false;
@@ -502,6 +507,7 @@ export async function createTurntable(opts: BodySceneOptions): Promise<BodyScene
   }
 
   function updateHotspots() {
+    hotspotsStale = false;
     const { i0, i1, t } = framesAt(yaw);
     const box = frameBox();
     const v = view();
@@ -518,10 +524,12 @@ export async function createTurntable(opts: BodySceneOptions): Promise<BodyScene
       const hidden = !introDone || facing < 0.12 || x < 14 || x > width - 14 || y < 14 || y > height - 14;
       spots.push({ system, el, x, y, facing, hidden });
     }
-    separateHotspots(spots, selected, canvasHover ?? externalHover);
+    // One hovered system, as for the brightness: the body under the pointer first, else the point or the list.
+    const hovered = canvasHover ?? externalHover;
+    separateHotspots(spots, selected, hovered);
     for (const { system, el, x, y, hidden } of spots) {
       const flip = x > width * 0.58;
-      const hover = system === canvasHover || system === externalHover;
+      const hover = system === hovered;
       const transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       // Touch the page only when something changed, so a resting body costs no style work.
       const prev = hotspotState.get(system);
@@ -628,6 +636,8 @@ export async function createTurntable(opts: BodySceneOptions): Promise<BodyScene
     if ((settled && !stillValid) || now - lastPaint >= due) {
       render(settled);
       lastPaint = now;
+    } else if (hotspotsStale) {
+      updateHotspots();
     }
     if (settled && reducedMotion) {
       running = false;
@@ -701,6 +711,10 @@ export async function createTurntable(opts: BodySceneOptions): Promise<BodyScene
     ensureLayer(system);
     updateLevelTargets();
     opts.onHover?.(system);
+    // The points follow on the next frame, even one that paints nothing (with reduced motion the loop then
+    // stops). Not right here: a pointer moving from the body onto a point leaves the body before it enters
+    // the point, and in between the point would lose its hover rank and could make way for a neighbour.
+    hotspotsStale = true;
     wake();
   }
 

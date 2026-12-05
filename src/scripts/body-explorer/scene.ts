@@ -819,11 +819,13 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       const hidden = !introDone || facing < 0.12 || tmp.z > 1 || x < 14 || x > width - 14 || y < 14 || y > height - 14;
       spots.push({ system, el, x, y, facing, hidden });
     }
-    separateHotspots(spots, selected, canvasHover ?? externalHover);
+    // One hovered system, as for the brightness: the body under the pointer first, else the point or the list.
+    const hovered = canvasHover ?? externalHover;
+    separateHotspots(spots, selected, hovered);
     for (const { system, el, x, y, hidden } of spots) {
       const flip = x > width * 0.58;
-      // Hovering a system (on the body or in the list) also enlarges its point and shows its name.
-      const hover = system === canvasHover || system === externalHover;
+      // Hovering a system (on the body, on its point or in the list) also enlarges its point and shows its name.
+      const hover = system === hovered;
       const transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       // Touch the page only when something changed.
       const prev = hotspotState.get(system);
@@ -849,6 +851,11 @@ export async function createBodyScene(opts: BodySceneOptions): Promise<BodyScene
       shared.uIntro.value = MathUtils.lerp(-0.1, 2.4, 1 - (1 - p) ** 3);
       if (p > 0.7) introDone = true;
     }
+
+    // A hovered system (on the body, on its point or in the list) holds the idle spin: the hover is picked
+    // only when the mouse moves, so the part under a still mouse has to stay there, together with its glow,
+    // its name and the pointer cursor. The spin comes back 2.5 s after the hover ends.
+    if (canvasHover !== null || externalHover !== null) lastInteraction = time;
 
     // Rotation: drag, inertia, gentle idle spin.
     if (!dragging) {

@@ -570,12 +570,22 @@ const ui = (key: keyof typeof BODY_UI) => BODY_UI[key][lang];
       buttons.forEach((b) => b.classList.toggle('is-hover', Number(b.dataset.system) === system));
     }
 
-    // What the body highlights without a choice: the point under the pointer, else the list button under
-    // the pointer or with focus. Kept apart, so that the list button losing focus when a point is pressed
-    // cannot take the highlight (and with it the point, see separateHotspots) away mid-click.
+    // What the body highlights without a choice: the point under the pointer, else the list button under a
+    // mouse or pen, else the list button with keyboard focus. Kept apart, so that the list button losing
+    // focus when a point is pressed cannot take the highlight (and with it the point, see separateHotspots)
+    // away mid-click. A click or tap focuses its button too, but that focus marks nothing: after a tap it
+    // would keep the system lit until something else is tapped.
     let pointHover: number | null = null;
-    let listHover: number | null = null;
-    const applyHover = () => scene?.setHover(pointHover ?? listHover);
+    let listPointer: number | null = null;
+    let listFocus: number | null = null;
+    const applyHover = () => scene?.setHover(pointHover ?? listPointer ?? listFocus);
+    const keyboardFocus = (el: Element) => {
+      try {
+        return el.matches(':focus-visible');
+      } catch {
+        return true; // browsers without :focus-visible (older Safari) focus a button only from the keyboard
+      }
+    };
 
     // The points' round buttons may overlap a little and the later one is on top, so a pointer on them
     // answers for the visible point whose centre is nearest: the name shown and the system chosen are
@@ -604,18 +614,25 @@ const ui = (key: keyof typeof BODY_UI) => BODY_UI[key][lang];
     buttons.forEach((button) => {
       const system = Number(button.dataset.system);
       button.addEventListener('click', () => setSystem(current === system ? null : system));
-      const listOn = () => {
-        listHover = system;
+      // A finger passing over the list (to scroll, or to tap) marks nothing either.
+      button.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        listPointer = system;
         applyHover();
-      };
-      const listOff = () => {
-        listHover = null;
+      });
+      button.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
+        listPointer = null;
         applyHover();
-      };
-      button.addEventListener('pointerenter', listOn);
-      button.addEventListener('pointerleave', listOff);
-      button.addEventListener('focus', listOn);
-      button.addEventListener('blur', listOff);
+      });
+      button.addEventListener('focus', () => {
+        listFocus = keyboardFocus(button) ? system : null;
+        applyHover();
+      });
+      button.addEventListener('blur', () => {
+        listFocus = null;
+        applyHover();
+      });
     });
     // A point is chosen when the finger or button is released on it, while it is still there: after a
     // touch, its hover ends before the click event arrives, and the focus moves only then, so by the click
@@ -626,22 +643,22 @@ const ui = (key: keyof typeof BODY_UI) => BODY_UI[key][lang];
     };
     window.addEventListener('pointerup', endPress);
     window.addEventListener('pointercancel', endPress);
-    // A touch that stops the page while it still glides after a swipe is not a tap: the browser sends no
-    // click for it, but it does send pointerup, on which a point (above) or the body (onPick) is chosen.
-    // Such a touch lands while the page is still scrolling, so it is told by a scroll event just before it.
+    // A finger or pen that stops the page while it still glides after a swipe is not a tap: the browser
+    // sends no click for it, but it does send pointerup, on which a point (above) or the body (onPick) is
+    // chosen. Such a press lands while the page is still scrolling, so it is told by a scroll event just
+    // before it. A mouse cannot set the page gliding, and its clicks always count.
     let lastScroll = -Infinity;
-    window.addEventListener(
-      'scroll',
-      (e) => {
-        lastScroll = e.timeStamp;
-      },
-      { passive: true },
-    );
+    const noteScroll = (e: Event) => {
+      lastScroll = e.timeStamp;
+    };
+    window.addEventListener('scroll', noteScroll, { passive: true });
+    // Zoomed in with two fingers, a glide may move only the visual viewport, which the window does not hear.
+    window.visualViewport?.addEventListener('scroll', noteScroll, { passive: true });
     let pressStopsScroll = false;
     stage.addEventListener(
       'pointerdown',
       (e) => {
-        pressStopsScroll = e.pointerType === 'touch' && e.timeStamp - lastScroll < 150;
+        pressStopsScroll = e.pointerType !== 'mouse' && e.timeStamp - lastScroll < 150;
       },
       true,
     );
@@ -687,6 +704,8 @@ const ui = (key: keyof typeof BODY_UI) => BODY_UI[key][lang];
       stage!.classList.add('is-ready');
       stage!.classList.toggle('is-turntable', turntable);
       if (current !== null) created.select(current);
+      // A list button may have been hovered or focused while the body was loading.
+      applyHover();
     }
 
     async function load() {
