@@ -21,8 +21,8 @@ On the occasion of the holy month of Ramadan, **Sarah Medical Center** announces
 
 ## Ramadan Hours
 
-- **Sunday – Thursday:** 09:00 – 23:30
-- **Friday:** 09:00 – 14:00
-- **Saturday:** 09:00 – 23:30
+- **Sunday - Thursday:** 09:00 - 23:30
+- **Friday:** 09:00 - 14:00
+- **Saturday:** 09:00 - 23:30
 
 For inquiries: **04-884-8080**
