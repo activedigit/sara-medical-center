@@ -1,35 +1,46 @@
 ---
 import { useTranslations, type LanguageCode } from '@i18n/utils';
+import { shopEnabled, shopHomeUrl } from '~/config/shop';
 
 interface Props { lang: LanguageCode; pathname: string; orientation?: 'horizontal' | 'vertical'; }
 const { lang, pathname, orientation = 'horizontal' } = Astro.props;
 const t = useTranslations(lang);
 
 const items = [
-  { href: `${import.meta.env.BASE_URL}/${lang}/`, key: 'nav.home' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/about`, key: 'nav.about' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/services/`, key: 'nav.services' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/doctors/`, key: 'nav.doctors' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/news/`, key: 'nav.news' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/insurance`, key: 'nav.insurance' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/contact`, key: 'nav.contact' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/`, key: 'nav.home' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/about`, key: 'nav.about' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/services/`, key: 'nav.services' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/doctors/`, key: 'nav.doctors' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/news/`, key: 'nav.news' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/insurance`, key: 'nav.insurance' },
+  // Online store, only when PUBLIC_SHOP_URL is set at build time (src/config/shop.ts). It opens in the same tab and
+  // the store repeats this menu with the item in the same place. Its absolute URL never matches a page of this site,
+  // so it is never marked as the current page.
+  ...(shopEnabled ? [{ href: shopHomeUrl(lang), key: 'nav.shop' }] : []),
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/contact`, key: 'nav.contact' },
 ];
 
 const isActive = (href: string) => {
-  if (href === `${import.meta.env.BASE_URL}/${lang}/`) return pathname === `${import.meta.env.BASE_URL}/${lang}/` || pathname === `${import.meta.env.BASE_URL}/${lang}`;
+  if (href === `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/`) return pathname === `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/` || pathname === `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}`;
   return pathname.startsWith(href.replace(/\/$/, ''));
 };
 
+// The shop item makes the horizontal bar eight links long. To keep it about as wide as the seven-link bar, the other
+// links give up 4px of side padding (px-2); the current page keeps px-3 so its teal rule (after:inset-x-3) still spans
+// its label. Between 1024px and about 1100px two-word labels may break onto a second line, as they could with seven.
+// Without the shop the classes are exactly as before.
+const tightBar = orientation === 'horizontal' && shopEnabled;
 const baseLink = orientation === 'vertical'
   ? 'block font-semibold text-lg transition-colors px-2 py-3.5 border-b border-surface-tint last:border-0'
-  : 'relative font-medium transition-colors duration-200 px-3 py-2 rounded-lg';
+  : `relative font-medium transition-colors duration-200 ${tightBar ? '' : 'px-3 '}py-2 rounded-lg`;
 const layoutClass = orientation === 'horizontal'
   ? 'hidden lg:flex items-center gap-1'
   : 'flex flex-col gap-1';
 // Horizontal bar only: the current page also gets a short teal rule under its label (same marker as section headings)
 const activeLink = orientation === 'vertical'
   ? 'text-navy bg-navy/5 font-bold'
-  : 'text-navy bg-navy/5 font-bold after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-teal';
+  : `${tightBar ? 'px-3 ' : ''}text-navy bg-navy/5 font-bold after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-teal`;
+const idleLink = `${tightBar ? 'px-2 ' : ''}text-ink hover:text-navy hover:bg-surface-tint`;
 ---
 <nav aria-label={t('nav.menu')}>
   <ul class:list={['list-none m-0 p-0', layoutClass]}>
@@ -37,7 +48,7 @@ const activeLink = orientation === 'vertical'
       <li>
         <a
           href={item.href}
-          class:list={[baseLink, isActive(item.href) ? activeLink : 'text-ink hover:text-navy hover:bg-surface-tint']}
+          class:list={[baseLink, isActive(item.href) ? activeLink : idleLink]}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >
           {t(item.key)}

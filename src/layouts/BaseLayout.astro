@@ -4,6 +4,7 @@ import { getLangFromUrl, getDirection, getHtmlLang, type LanguageCode } from '@i
 import { languages } from '@i18n/languages';
 import SEO from '@components/seo/SEO.astro';
 import StructuredData from '@components/seo/StructuredData.astro';
+import { SHOP_URL, shopEnabled } from '~/config/shop';
 
 interface Props {
   title: string;
@@ -20,6 +21,15 @@ const { title, description, image, type, noindex, publishDate, modifiedDate, jso
 const lang = (Astro.currentLocale as LanguageCode) ?? getLangFromUrl(Astro.url);
 const dir = getDirection(lang);
 const htmlLang = getHtmlLang(lang);
+
+// Shop builds only: an explicit link from the online store wins over the remembered language (decision D1). Browsers
+// send only the store's origin as the referrer on cross-origin links (strict-origin-when-cross-origin; Safari trims
+// cross-site referrers anyway), so the inline script below compares origins rather than full URLs. A referrer counts
+// as the store when it is not a page of this site, has the store's origin, and its path is '/' (origin only, when the
+// store and this site have different origins) or the store's base path or below it. Then the current page's language
+// is stored as saraLang before the deferred return-visit script below reads it, so that script does not redirect.
+// The expression stays on the head slot line, so a build without the shop renders exactly what it rendered before.
+const siteBase = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -48,9 +58,9 @@ const htmlLang = getHtmlLang(lang);
       })();
     </script>
     <meta name="theme-color" content="#0B2545" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
-    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}/apple-touch-icon.png`} />
-    <link rel="manifest" href={`${import.meta.env.BASE_URL}/manifest.webmanifest`} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/manifest.webmanifest`} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,10 +78,27 @@ const htmlLang = getHtmlLang(lang);
     />
     <StructuredData type="organization" data={jsonLdData} />
 
-    <slot name="head" />
+    <slot name="head" />{shopEnabled && (
+      <script is:inline define:vars={{ shopUrl: SHOP_URL, siteBase }}>
+        try {
+          var shop = new URL(shopUrl);
+          var ref = document.referrer ? new URL(document.referrer) : null;
+          var base = siteBase.replace(/\/+$/, '');
+          var shopPath = shop.pathname.replace(/\/+$/, '');
+          if (ref && document.referrer.indexOf(location.origin + base + '/') !== 0 && ref.origin === shop.origin &&
+              ((ref.pathname === '/' && shop.origin !== location.origin) || ref.pathname === shopPath || ref.pathname.indexOf(shopPath + '/') === 0)) {
+            var rel = base && location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : location.pathname;
+            var match = rel.match(/^\/(ar|he|en)(\/|$)/);
+            if (match) localStorage.setItem('saraLang', match[1]);
+          }
+        } catch (e) {
+          /* storage or URL parsing unavailable: the return-visit script decides as usual */
+        }
+      </script>
+    )}
   </head>
   <body class={`min-h-screen flex flex-col font-${languages[lang].fontVar}`}>
-    <a href="#main" class="skip-link">{lang === 'ar' ? 'تخطّى إلى المحتوى' : lang === 'he' ? 'דלגו לתוכן' : 'Skip to main content'}</a>
+    <a href="#main" class="skip-link">{lang === 'ar' ? 'انتقل إلى المحتوى' : lang === 'he' ? 'דלגו לתוכן' : 'Skip to main content'}</a>
     <slot />
 
     <script>

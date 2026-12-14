@@ -1,41 +1,86 @@
 ---
+/**
+ * Home page services: a grid of white tiles with an outline glyph and the service name under the tile,
+ * ending with a tile that leads to the full services page.
+ * Glyphs: Healthicons outline set (@iconify-json/healthicons), picked from serviceVisuals.ts and inlined at build time.
+ */
 import { getCollection } from 'astro:content';
+import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
+import { icons as healthicons } from '@iconify-json/healthicons';
+import { icons as phosphor } from '@iconify-json/ph';
 import { useTranslations, type LanguageCode } from '@i18n/utils';
 import Heading from '@components/ui/Heading.astro';
-import ServiceCard from '@components/services/ServiceCard.astro';
-import { planHomeBento, sortServices } from '@components/services/serviceVisuals';
+import { getServiceVisual, sortServices } from '@components/services/serviceVisuals';
 
 interface Props { lang: LanguageCode; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const services = sortServices(await getCollection('services'));
-// One cell per service and never an empty slot: 1 column on phones, 2 from sm, a 4-column bento at lg.
-const cells = planHomeBento(services);
+
+function glyph(iconName: string, key: string): string {
+  const name = iconName.split(':')[1];
+  const data = getIconData(healthicons, `${name}-outline`) ?? getIconData(healthicons, name);
+  if (!data) throw new Error(`[ServicesGrid] Unknown healthicons glyph "${name}"`);
+  const { attributes, body } = iconToSVG(data);
+  return iconToHTML(body.includes('id=') ? replaceIDs(body, `home-svc-${key}-`) : body, {
+    viewBox: attributes.viewBox,
+    width: '56',
+    height: '56',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  });
+}
+
+const tiles = services.map((s) => ({
+  key: s.data.slug,
+  href: `${base}/${lang}/services/${s.data.slug}`,
+  label: s.data.title[lang],
+  svg: glyph(getServiceVisual(s.data.slug).icon, s.data.slug),
+}));
+const dots = (() => {
+  const d = getIconData(phosphor, 'dots-three-bold');
+  if (!d) throw new Error('[ServicesGrid] Missing ph:dots-three-bold');
+  const { attributes, body } = iconToSVG(d);
+  return iconToHTML(body, { viewBox: attributes.viewBox, width: '56', height: '56', 'aria-hidden': 'true', focusable: 'false' });
+})();
+const allLabel = { ar: 'كل الخدمات', he: 'כל השירותים', en: 'All services' }[lang];
 ---
 <section class="section bg-surface-alt">
   <div class="container max-w-[1280px]">
     <div data-reveal>
-      <Heading
-        level={2}
-        size="xl"
-        subtitle={t('services.sectionSubtitle')}
-        align="center"
-      >
+      <Heading level={2} size="xl" subtitle={t('services.sectionSubtitle')} align="center">
         {t('services.sectionTitle')}
       </Heading>
     </div>
 
-    <ul role="list" data-reveal-stagger class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:mt-12 lg:grid-cols-4">
-      {cells.map(({ service, variant, cellClass }) => (
-        <ServiceCard
-          service={service}
-          lang={lang}
-          variant={variant}
-          class={cellClass}
-          data-reveal={variant === 'feature' || variant === 'banner' ? 'scale' : 'up'}
-        />
+    <ul role="list" data-reveal-stagger class="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 md:mt-14 md:gap-x-6 md:gap-y-10">
+      {tiles.map((tile) => (
+        <li data-reveal="up">
+          <a href={tile.href} class="svc-tile group flex flex-col items-center gap-4 text-center focus-visible:outline-none">
+            <span class="svc-tile__box grid aspect-square w-full max-w-[9.5rem] place-items-center rounded-[1.75rem] bg-white text-teal-700 shadow-card ring-1 ring-navy/5 transition-[transform,box-shadow] duration-300 ease-out-quint group-hover:-translate-y-1 group-hover:shadow-cardHover" set:html={tile.svg} />
+            <span class="text-lg font-medium leading-snug text-navy group-hover:text-teal-700">{tile.label}</span>
+          </a>
+        </li>
       ))}
+      <li data-reveal="up">
+        <a href={`${base}/${lang}/services`} class="svc-tile group flex flex-col items-center gap-4 text-center focus-visible:outline-none">
+          <span class="svc-tile__box grid aspect-square w-full max-w-[9.5rem] place-items-center rounded-[1.75rem] bg-white text-navy-300 shadow-card ring-1 ring-navy/5 transition-[transform,box-shadow] duration-300 ease-out-quint group-hover:-translate-y-1 group-hover:shadow-cardHover" aria-hidden="true" set:html={dots} />
+          <span class="text-lg font-medium leading-snug text-navy group-hover:text-teal-700">{allLabel}</span>
+        </a>
+      </li>
     </ul>
   </div>
 </section>
+
+<style>
+  .svc-tile__box :global(svg) {
+    width: 46%;
+    height: 46%;
+  }
+  .svc-tile:focus-visible .svc-tile__box {
+    outline: 3px solid theme('colors.teal.DEFAULT');
+    outline-offset: 4px;
+  }
+</style>

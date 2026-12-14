@@ -5,6 +5,7 @@ import Card from '@components/ui/Card.astro';
 import BookingForm from '@components/forms/BookingForm.astro';
 import FormSuccess from '@components/forms/FormSuccess.astro';
 import Icon from '@components/ui/Icon.astro';
+import PhoneText from '@components/ui/PhoneText.astro';
 import { useTranslations } from '@i18n/utils';
 
 const lang = 'en';
@@ -45,7 +46,7 @@ const instructionsList: string[] = [
               {instructionsList.map((line) => (
                 <li class="flex items-start gap-2">
                   <span class="inline-block w-1.5 h-1.5 rounded-full bg-teal mt-2 flex-shrink-0"></span>
-                  <span>{line}</span>
+                  <span><PhoneText text={line} /></span>
                 </li>
               ))}
             </ul>

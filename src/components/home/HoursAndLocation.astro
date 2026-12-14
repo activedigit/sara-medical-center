@@ -5,6 +5,7 @@ import GoogleMap from '@components/map/GoogleMap.astro';
 import Heading from '@components/ui/Heading.astro';
 import Icon from '@components/ui/Icon.astro';
 import Badge from '@components/ui/Badge.astro';
+import NoWrapPlaces from '@components/ui/NoWrapPlaces.astro';
 
 interface Props { lang: LanguageCode; }
 const { lang } = Astro.props;
@@ -56,7 +57,7 @@ const hourRows = [
             </span>
             <h3 class="font-bold text-navy">{t('contact.addressHeading')}</h3>
           </div>
-          <p class="text-sm text-ink-muted leading-relaxed">{SITE.address[lang]}</p>
+          <p class="text-sm text-ink-muted leading-relaxed"><NoWrapPlaces text={SITE.address[lang]} /></p>
         </div>
 
         <div class="bg-navy text-white rounded-2xl shadow-card p-6" data-reveal>

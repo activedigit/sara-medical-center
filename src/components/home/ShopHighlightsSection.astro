@@ -1,0 +1,413 @@
+---
+/**
+ * Orthopedic products from the online store, on the home page (rendered through ShopHighlights.astro, only while
+ * the shop link-up is on).
+ *
+ * Server side: heading, intro, a button to the store home, a grid of placeholder cards and a card template. The grid
+ * stays hidden without JavaScript, so those visitors simply get the button.
+ * In the browser: when the section nears the viewport, the script below asks the store for featured products
+ * (featuredEndpoint in src/config/shop.ts) and turns the placeholders into product cards. A network error, a
+ * timeout, unexpected data or an empty list hides the grid again, at once while it is still below the viewport and
+ * otherwise only after the visitor has scrolled back above it, so nothing moves under the reader; the button always
+ * stays.
+ *
+ * Styling uses only classes the site already ships and there is no <style> block, so this component cannot change
+ * the site's CSS. Sizes without an existing class are inline styles; the line count of the product names depends on
+ * the viewport width, so the script sets it as the custom property --name-lines on the grid. Tailwind reads this
+ * file even while the shop is off, so a class name that no other file uses (in markup, script or comments) would
+ * still change the site's CSS.
+ *
+ * Keep the minified script under 4096 bytes (Vite's build.assetsInlineLimit). Astro then inlines it into the pages
+ * that render this section; a larger script becomes a file in _astro/, and that file is emitted by every build,
+ * including the one without the shop.
+ */
+import { getIconData, iconToSVG, iconToHTML, replaceIDs } from '@iconify/utils';
+import phosphor from '@iconify-json/ph/icons.json';
+import type { IconifyJSON } from '@iconify/types';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import { SHOP_URL, featuredEndpoint, shopHomeUrl } from '~/config/shop';
+import type { LanguageCode } from '@i18n/languages';
+
+interface Props { lang: LanguageCode; }
+const { lang } = Astro.props;
+
+function ph(name: string, cls = ''): string {
+  const data = getIconData(phosphor as IconifyJSON, name);
+  if (!data) return '';
+  const rendered = iconToSVG(data, { height: '1em' });
+  return iconToHTML(replaceIDs(rendered.body), { ...rendered.attributes, class: cls, 'aria-hidden': 'true', focusable: 'false' });
+}
+
+// The note repeats the store's own advice (consultNote in shop/seed/content/strings.json). The button opens the
+// store home in the same language ({PUBLIC_SHOP_URL}/{lang}/), so its label invites into the store as a whole.
+const COPY = {
+  ar: {
+    title: 'منتجات أورثوبيدية من متجرنا',
+    intro: 'دعامات ونعال داخلية وجوارب ضاغطة ومساعدات المشي، لمزيد من الراحة والثبات في حياتك اليومية.',
+    cta: 'تصفّح المتجر',
+    note: 'لستَ متأكداً من المنتج المناسب لك؟ ننصحك باستشارة طبيب أو أخصائي علاج طبيعي قبل الاستخدام.',
+    sale: 'تخفيض',
+    outOfStock: 'غير متوفر حالياً',
+  },
+  he: {
+    title: 'מוצרים אורתופדיים מהחנות שלנו',
+    intro: 'מוצרי תמיכה, מדרסים, גרבי לחץ ועזרי הליכה לנוחות וליציבות בשגרת היום.',
+    cta: 'כניסה לחנות',
+    note: 'לא בטוחים איזה מוצר מתאים לכם? מומלץ להתייעץ עם רופא או פיזיותרפיסט לפני השימוש.',
+    sale: 'מבצע',
+    outOfStock: 'אזל מהמלאי',
+  },
+  en: {
+    title: 'Orthopedic Products from Our Store',
+    intro: 'Supports, insoles, compression stockings and walking aids for more comfort and stability every day.',
+    cta: 'Browse the Store',
+    note: 'Not sure which product is right for you? We recommend consulting a doctor or physiotherapist before use.',
+    sale: 'Sale',
+    outOfStock: 'Out of stock',
+  },
+} as const;
+const copy = COPY[lang];
+
+// Rendered image width per breakpoint: container, gaps and columns of the grid below
+const imageSizes = '(min-width: 1280px) 288px, (min-width: 1024px) calc(25vw - 34px), (min-width: 768px) calc(33vw - 30px), calc(50vw - 24px)';
+---
+<section
+  class="section bg-surface-alt"
+  data-shop-highlights
+  data-endpoint={featuredEndpoint(lang, 8)}
+  data-base={SHOP_URL}
+>
+  <div class="container max-w-[1280px]">
+    <Heading level={2} size="xl" subtitle={copy.intro} align="center">
+      {copy.title}
+    </Heading>
+
+    <div hidden data-shop-wrap>
+      <ul
+        role="list"
+        aria-hidden="true"
+        class="mt-10 grid grid-cols-2 gap-4 sm:gap-5 md:mt-12 md:grid-cols-3 lg:grid-cols-4 lg:gap-6"
+        data-shop-grid
+      >
+        {Array.from({ length: 8 }, (_, i) => (
+          <li class:list={[i < 4 ? 'flex' : 'hidden', i >= 4 && (i < 6 ? 'md:flex' : 'lg:flex')]}>
+            <div class="flex h-full w-full flex-col rounded-2xl bg-white shadow-card">
+              <div class="rounded-t-2xl bg-surface-tint" style="aspect-ratio: 1 / 1"></div>
+              <div class="flex flex-1 flex-col p-4">
+                <div class="flex h-6 items-center"><span class="h-2 w-16 rounded-full bg-surface-tint"></span></div>
+                <div class="flex flex-col justify-center gap-2" style="height: calc(var(--name-lines, 2) * 1.5rem)">
+                  <span class="h-4 w-full rounded-md bg-surface-tint"></span>
+                  <span class="h-4 w-[56%] rounded-md bg-surface-tint"></span>
+                </div>
+                <div class="mt-2 flex h-6 items-center"><span class="h-4 w-16 rounded-md bg-surface-tint"></span></div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <template data-shop-card>
+      <a class="card-hover flex h-full w-full flex-col rounded-2xl bg-white shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt">
+        <div class="relative overflow-hidden rounded-t-2xl" style="aspect-ratio: 1 / 1">
+          <span class="absolute inset-0 flex items-center justify-center text-navy/40" data-ph>
+            <Fragment set:html={ph('package', 'size-12')} />
+          </span>
+          <img
+            alt=""
+            loading="lazy"
+            decoding="async"
+            sizes={imageSizes}
+            class="absolute inset-0 h-full w-full object-contain p-3 !bg-transparent"
+            data-img
+          />
+        </div>
+        <div class="flex flex-1 flex-col p-4">
+          <p class="h-6 text-xs font-semibold leading-6 text-teal-700 line-clamp-2" style="-webkit-line-clamp: 1" data-cat></p>
+          <h3
+            class="text-[1rem] font-bold leading-6 text-navy line-clamp-2"
+            style="height: calc(var(--name-lines, 2) * 1.5rem); -webkit-line-clamp: var(--name-lines, 2)"
+            data-name
+          ></h3>
+          <p class="mt-2 whitespace-nowrap text-[1rem] font-bold leading-6 text-navy" data-price></p>
+        </div>
+        <span class="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap gap-2 p-3">
+          <span class="rounded-full bg-teal px-2.5 py-0.5 text-xs font-bold text-navy" data-sale>{copy.sale}</span>
+          <span class="rounded-full bg-navy px-2.5 py-0.5 text-xs font-bold text-white" data-oos>{copy.outOfStock}</span>
+        </span>
+      </a>
+    </template>
+
+    <div class="mt-10 flex flex-col items-center gap-6" data-reveal="fade">
+      <Button href={shopHomeUrl(lang)} variant="primary" size="md">
+        <Fragment set:html={ph('storefront-bold', 'size-5')} />
+        <span>{copy.cta}</span>
+      </Button>
+      <p class="flex max-w-2xl items-start gap-2 text-sm text-ink-muted">
+        <Fragment set:html={ph('info', 'w-4 h-4 mt-[0.2em] shrink-0')} />
+        <span>{copy.note}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Fills the product grid from the store (see the comment at the top of this file). API values reach the page only
+  // through textContent and setAttribute, and only links and images under the store's own base URL are used (the
+  // store may share its origin with other pages, e.g. under /shop, so the origin alone would let those through).
+  // Every step that can go wrong (old browser, network, timeout, odd data) ends in fail(): grid gone, button kept.
+  type Product = {
+    name?: unknown;
+    url?: unknown;
+    category?: unknown;
+    priceText?: unknown;
+    onSale?: unknown;
+    inStock?: unknown;
+    image?: { src?: unknown; srcset?: unknown } | null;
+  };
+
+  const TIMEOUT_MS = 8000;
+
+  const root = document.querySelector<HTMLElement>('[data-shop-highlights]');
+  const wrap = root?.querySelector<HTMLElement>('[data-shop-wrap]');
+  const list = root?.querySelector<HTMLElement>('[data-shop-grid]');
+  const tpl = root?.querySelector<HTMLTemplateElement>('template[data-shop-card]');
+  const endpoint = root?.dataset.endpoint;
+  const base = root?.dataset.base;
+
+  if (root && wrap && list && tpl && endpoint && base && 'fetch' in window) {
+    // The placeholder <li>s, one per card the grid can show
+    const slots = [...list.children] as HTMLElement[];
+    const motion = typeof list.animate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+
+    // Product names get three lines below 640px (Tailwind's sm: two narrow columns, where two lines often end before
+    // the words that tell similar products apart, such as the class and length of compression stockings) and two
+    // lines from 640px up. The names and their placeholders take their line clamp and height from --name-lines, so
+    // the swap in render() still keeps the height of the section.
+    const wide = matchMedia('(min-width: 640px)');
+    const sizeNames = () => list.style.setProperty('--name-lines', wide.matches ? '2' : '3');
+
+    // Absolute URL under the store's base URL ({PUBLIC_SHOP_URL}/...): same scheme, host, port and path, no user name
+    // or password (the parsed URL would then no longer start with the base). Otherwise ''.
+    const onShop = (v: unknown) => {
+      try {
+        const href = new URL(str(v)).href;
+        return href.startsWith(`${base}/`) ? href : '';
+      } catch {
+        return '';
+      }
+    };
+
+    // Every candidate must read "<store URL> <number>w" (or x); anything else drops the whole srcset
+    const srcset = (v: unknown) => {
+      const parts = str(v).split(',').map((c) => c.trim().split(/\s+/));
+      return parts.every((p) => p.length === 2 && onShop(p[0]) && /^\d+(\.\d+)?[wx]$/.test(p[1]))
+        ? parts.map((p) => `${onShop(p[0])} ${p[1]}`).join(', ')
+        : '';
+    };
+
+    const build = (p: Product) => {
+      const name = str(p?.name);
+      const href = onShop(p?.url);
+      if (!name || !href) return null;
+      const card = tpl.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
+      const part = (key: string) => card.querySelector<HTMLElement>(`[data-${key}]`)!;
+      const img = part('img') as HTMLImageElement;
+      const placeholder = part('ph');
+      const price = part('price');
+      card.setAttribute('href', href);
+      part('name').textContent = name;
+      part('cat').textContent = str(p.category);
+      price.textContent = str(p.priceText);
+      // The photo keeps alt="": the link already names the product right below it, so screen readers hear it once
+      const src = onShop(p.image?.src);
+      if (src) {
+        const set = srcset(p.image?.srcset);
+        if (set) img.setAttribute('srcset', set);
+        else img.removeAttribute('sizes');
+        img.addEventListener('load', () => placeholder.remove(), { once: true });
+        img.addEventListener('error', () => img.remove(), { once: true });
+        img.setAttribute('src', src);
+      } else {
+        img.remove();
+      }
+      if (p.inStock === false) {
+        img.classList.add('opacity-50');
+        price.classList.replace('text-navy', 'text-ink-muted');
+      } else {
+        part('oos').remove();
+      }
+      if (p.onSale !== true) part('sale').remove();
+      return card;
+    };
+
+    let cards: HTMLElement[] | null = null;
+    let inView = !motion;
+    let pulse: Animation | undefined;
+
+    // Something went wrong: the grid goes away, but never under the reader's eyes. Hiding it moves everything after it
+    // up by the grid's height, so that happens only while the grid is entirely below the viewport, where the change
+    // cannot be seen: right away if it is there already, otherwise once the visitor has scrolled back above it. Until
+    // then the placeholders fade out (opacity only) and keep their space; inert takes them out of reach.
+    // The observed area reaches far above the viewport and 64px under it, so the grid counts as intersecting while it
+    // is on screen, anywhere above it or just under it, and the observer also reports a jump from below the grid
+    // straight to a point above it (the Home key, a link to the top of the page). The 64px keep the button after the
+    // grid out of sight too: its top margin is smaller than the grid's (40px against 48px from 768px up), so it moves
+    // up to a little above the grid's old top edge.
+    const fail = () => {
+      const from = getComputedStyle(list).opacity;
+      pulse?.cancel();
+      cards = null;
+      if (!('IntersectionObserver' in window)) {
+        wrap.hidden = true;
+        return;
+      }
+      list.style.opacity = '0';
+      list.inert = true;
+      if (motion) list.animate([{ opacity: from }, { opacity: 0 }], { duration: 400, easing: 'ease-out' });
+      const io = new IntersectionObserver((entries) => {
+        const entry = entries.pop()!; // the latest state
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+          io.disconnect();
+          wrap.hidden = true;
+        }
+      }, { rootMargin: '100000px 0px 64px 0px' });
+      io.observe(wrap);
+    };
+
+    // The data is here: keep whole rows only (2 columns show up to 4 cards, 3 columns up to 6, 4 columns up to 8)
+    // and drop the spare placeholders right away, usually before the grid scrolls into view, so the swap in render()
+    // never changes the height of the section
+    const arrange = (built: HTMLElement[]) => {
+      const n = built.length;
+      const fit = (cols: number) => Math.min(cols * 2, n < cols ? n : n - (n % cols));
+      const [two, three, four] = [fit(2), fit(3), fit(4)];
+      const keep = Math.max(two, three, four);
+      slots.forEach((li, i) => {
+        if (i >= keep) {
+          li.remove();
+          return;
+        }
+        li.className = [
+          i < two ? 'flex' : 'hidden',
+          (i < three) !== (i < two) ? (i < three ? 'md:flex' : 'md:hidden') : '',
+          (i < four) !== (i < three) ? (i < four ? 'lg:flex' : 'lg:hidden') : '',
+        ].filter(Boolean).join(' ');
+      });
+      return built.slice(0, keep);
+    };
+
+    // Prices stay on one line, so every card keeps the height of its placeholder. A price too long for its card (an
+    // Arabic from-price on a 320px phone, a price with decimals) steps down to 14px and then 12px. A price is never
+    // cut: one that still does not fit wraps after all (in a right-to-left line an ellipsis could hide the first
+    // digits of the number). Measured again when the grid gets wider or narrower and once the web fonts are ready.
+    const fitPrices = () => {
+      list.querySelectorAll<HTMLElement>('[data-price]').forEach((el) => {
+        el.style.fontSize = '';
+        el.style.whiteSpace = '';
+        for (const size of ['0.875rem', '0.75rem', '']) {
+          if (el.scrollWidth <= el.clientWidth) break;
+          if (size) el.style.fontSize = size;
+          else el.style.whiteSpace = 'normal';
+        }
+      });
+    };
+    const watchPrices = () => {
+      fitPrices();
+      document.fonts?.ready.then(fitPrices, () => {});
+      if (typeof ResizeObserver !== 'function') return;
+      let width = list.clientWidth;
+      new ResizeObserver(() => {
+        if (list.clientWidth === width) return;
+        width = list.clientWidth;
+        fitPrices();
+      }).observe(list);
+    };
+
+    // Swap the placeholders for the cards once the data is here and (with motion on) the grid is on screen
+    const render = () => {
+      if (!cards || !inView) return;
+      const ready = cards;
+      cards = null;
+      try {
+        const distance = getComputedStyle(document.documentElement).getPropertyValue('--reveal-distance').trim() || '24px';
+        ready.forEach((card, i) => {
+          const li = slots[i];
+          li.textContent = '';
+          li.appendChild(card);
+          if (motion) {
+            li.animate(
+              [{ opacity: 0, transform: `translateY(${distance})` }, { opacity: 1, transform: 'none' }],
+              { duration: 720, delay: Math.min(i * 80, 480), easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' },
+            );
+          }
+        });
+        watchPrices();
+        list.removeAttribute('aria-hidden');
+      } catch {
+        fail();
+      }
+    };
+
+    const load = async () => {
+      let timer = 0;
+      try {
+        if (motion) pulse = list.animate([{ opacity: 1 }, { opacity: 0.5 }, { opacity: 1 }], { duration: 1600, iterations: Infinity });
+        // Give up after TIMEOUT_MS, reading the body included; the request itself is cancelled where AbortController exists
+        const abort = typeof AbortController === 'function' ? new AbortController() : null;
+        const expired = new Promise<never>((_, reject) => {
+          timer = window.setTimeout(() => {
+            abort?.abort();
+            reject(new Error('timeout'));
+          }, TIMEOUT_MS);
+        });
+        const request = fetch(endpoint, { signal: abort?.signal, credentials: 'omit', headers: { Accept: 'application/json' } })
+          .then((res) => (res.ok ? res.json() : null));
+        const data = await Promise.race([request, expired]);
+        const products: unknown[] = Array.isArray(data?.products) ? data.products : [];
+        const built: HTMLElement[] = [];
+        for (const p of products) {
+          if (built.length === slots.length) break;
+          const card = build(p as Product);
+          if (card) built.push(card);
+        }
+        if (!built.length) throw new Error('no products');
+        cards = arrange(built);
+        pulse?.cancel();
+        render();
+      } catch {
+        fail();
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    // Run once the target comes within rootMargin of the viewport (right away without IntersectionObserver)
+    const when = (target: Element, rootMargin: string, run: () => void) => {
+      if (!('IntersectionObserver' in window)) {
+        run();
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          run();
+        }
+      }, { rootMargin });
+      io.observe(target);
+    };
+
+    sizeNames();
+    addEventListener('resize', sizeNames);
+    wrap.hidden = false;
+    when(root, '600px 0px', () => void load());
+    if (!inView) {
+      when(list, '0px 0px -8% 0px', () => {
+        inView = true;
+        render();
+      });
+    }
+  }
+</script>

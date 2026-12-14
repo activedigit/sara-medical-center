@@ -3,11 +3,17 @@ import { useTranslations, type LanguageCode } from '@i18n/utils';
 import { SITE } from '~/config/site';
 import Button from '@components/ui/Button.astro';
 import Icon from '@components/ui/Icon.astro';
+import NoWrapPlaces from '@components/ui/NoWrapPlaces.astro';
+import { existsSync } from 'node:fs';
 
 interface Props { lang: LanguageCode; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const banner = `${import.meta.env.BASE_URL}/images/slider/00-clinic-banner.png`;
+const banner = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/slider/00-clinic-banner.png`;
+// Optional background video: drop public/images/slider/hero.mp4 (muted, looping). The banner stays as poster and as the
+// only image for reduced motion.
+const hasVideo = existsSync('public/images/slider/hero.mp4');
+const video = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/slider/hero.mp4`;
 const titleLines = t('hero.title').split('\n');
 ---
 <section class="relative overflow-hidden min-h-[460px] md:min-h-[600px] flex items-center text-white">
@@ -19,6 +25,19 @@ const titleLines = t('hero.title').split('\n');
     decoding="async"
     class="hero-bg absolute inset-0 w-full h-full object-cover object-center"
   />
+  {hasVideo && (
+    <video
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      src={video}
+      poster={banner}
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+      data-hero-video
+    ></video>
+  )}
   <!-- Legibility scrim (neutral, not navy) -->
   <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/45" aria-hidden="true"></div>
 
@@ -45,7 +64,7 @@ const titleLines = t('hero.title').split('\n');
             <span dir="ltr" class="font-bold">{SITE.phone.display}</span>
           </span>
         </Button>
-        <Button variant="teal" size="lg" href={`${import.meta.env.BASE_URL}/${lang}/booking`}>
+        <Button variant="teal" size="lg" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/booking`}>
           <Icon name="calendar" size={20} />
           {t('hero.ctaBook')}
         </Button>
@@ -53,7 +72,7 @@ const titleLines = t('hero.title').split('\n');
       <div class="hero-rise flex flex-wrap justify-center items-center gap-4 pt-2 text-sm text-white/90 [text-shadow:0_1px_6px_rgb(0_0_0_/_60%)]" style="--hero-d: 420ms">
         <div class="flex items-center gap-2">
           <Icon name="map-pin" size={16} class="text-teal-200" />
-          <span>{SITE.address.locality[lang]}</span>
+          <span><NoWrapPlaces text={SITE.address.locality[lang]} /></span>
         </div>
         <div class="hidden sm:block w-1 h-1 rounded-full bg-white/50"></div>
         <div class="flex items-center gap-2">
@@ -69,6 +88,15 @@ const titleLines = t('hero.title').split('\n');
     </div>
   </div>
 </section>
+
+<script>
+  // Play only when motion is welcome; otherwise the banner image stays.
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (v) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.remove();
+    else v.play().catch(() => v.remove());
+  }
+</script>
 
 <style>
   /*

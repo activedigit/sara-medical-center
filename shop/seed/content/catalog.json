@@ -1,0 +1,812 @@
+{
+  "categories": [
+    {
+      "slug": "knee-supports",
+      "icon": "healthicons:joints",
+      "name": {
+        "ar": "دعامات الركبة",
+        "he": "תומכי ברך",
+        "en": "Knee Supports"
+      },
+      "description": {
+        "ar": "دعامات وأحزمة للركبة توفّر الدعم والثبات وضغطاً خفيفاً أثناء النشاط اليومي والمشي والرياضة.",
+        "he": "ברכיות ורצועות לברך שמעניקות תמיכה, יציבות ולחץ קל בפעילות היומיומית, בהליכה ובספורט.",
+        "en": "Knee sleeves, braces and straps that give support, stability and light compression for daily activity, walking and sport."
+      }
+    },
+    {
+      "slug": "ankle-foot",
+      "icon": "healthicons:foot",
+      "name": {
+        "ar": "الكاحل والقدم",
+        "he": "קרסול וכף רגל",
+        "en": "Ankle and Foot"
+      },
+      "description": {
+        "ar": "دعامات للكاحل ووسادات للكعب تمنحك الثبات والدعم والراحة مع كل خطوة.",
+        "he": "קרסוליות ורפידות עקב ליציבות, לתמיכה ולנוחות בכל צעד.",
+        "en": "Ankle supports and heel cushions for stability, support and comfort with every step."
+      }
+    },
+    {
+      "slug": "back-lumbar",
+      "icon": "healthicons:spine",
+      "name": {
+        "ar": "الظهر وأسفل الظهر",
+        "he": "גב וגב תחתון",
+        "en": "Back and Lower Back"
+      },
+      "description": {
+        "ar": "أحزمة لأسفل الظهر ومشدّات للقوام ووسائد تدعم الظهر أثناء الجلوس والوقوف والحركة.",
+        "he": "חגורות לומבריות, תומכי יציבה וכריות שתומכים בגב בישיבה, בעמידה ובתנועה.",
+        "en": "Lumbar belts, posture supports and cushions that support the back while you sit, stand and move."
+      }
+    },
+    {
+      "slug": "neck-shoulder",
+      "icon": "healthicons:sling",
+      "name": {
+        "ar": "الرقبة والكتف",
+        "he": "צוואר וכתף",
+        "en": "Neck and Shoulder"
+      },
+      "description": {
+        "ar": "أطواق ووسائد وحمّالات تدعم الرقبة والكتف والذراع.",
+        "he": "צווארונים, כריות ומתלים שתומכים בצוואר, בכתף ובזרוע.",
+        "en": "Collars, pillows and slings that support the neck, shoulder and arm."
+      }
+    },
+    {
+      "slug": "wrist-hand-elbow",
+      "icon": "healthicons:arm",
+      "name": {
+        "ar": "الرسغ والإبهام والمرفق",
+        "he": "שורש כף יד, אגודל ומרפק",
+        "en": "Wrist, Thumb and Elbow"
+      },
+      "description": {
+        "ar": "جبائر ودعامات وأحزمة تمنح الثبات للرسغ والإبهام والمرفق في المهام اليومية.",
+        "he": "סדים, תומכים ורצועות ליציבות של שורש כף היד, האגודל והמרפק במטלות היומיום.",
+        "en": "Splints, supports and straps that add stability to the wrist, thumb and elbow in everyday tasks."
+      }
+    },
+    {
+      "slug": "insoles",
+      "icon": "ph:footprints-fill",
+      "name": {
+        "ar": "النعال الداخلية",
+        "he": "מדרסים",
+        "en": "Insoles"
+      },
+      "description": {
+        "ar": "نعال داخلية من الجل وأخرى داعمة لقوس القدم تضيف التبطين والدعم داخل الأحذية اليومية والرياضية.",
+        "he": "מדרסי ג׳ל ומדרסים עם תמיכה בקשת שמוסיפים ריפוד ותמיכה בנעלי היומיום ובנעלי הספורט.",
+        "en": "Gel and arch support insoles that add cushioning and support inside everyday and sports shoes."
+      }
+    },
+    {
+      "slug": "compression-stockings",
+      "icon": "ph:sock-fill",
+      "name": {
+        "ar": "الجوارب الضاغطة",
+        "he": "גרבי לחץ",
+        "en": "Compression Stockings"
+      },
+      "description": {
+        "ar": "جوارب بضغط متدرّج من الدرجة 1 والدرجة 2، حتى الركبة وحتى الفخذ. ننصح باستشارة الطبيب قبل اختيار درجة الضغط.",
+        "he": "גרבי לחץ מדורג בדרגה 1 ובדרגה 2, עד הברך ועד הירך. מומלץ להתייעץ עם רופא לפני בחירת דרגת הלחץ.",
+        "en": "Graduated compression stockings in class 1 and class 2, knee-high and thigh-high. Consult a doctor before choosing a compression class."
+      }
+    },
+    {
+      "slug": "walking-aids",
+      "icon": "healthicons:crutches",
+      "name": {
+        "ar": "مساعدات المشي",
+        "he": "עזרי הליכה",
+        "en": "Walking Aids"
+      },
+      "description": {
+        "ar": "عكازات وعصيّ مشي ومشّايات توفّر الدعم والثبات أثناء المشي، في البيت وخارجه.",
+        "he": "קביים, מקלות הליכה והליכונים שמעניקים תמיכה ויציבות בהליכה, בבית ומחוצה לו.",
+        "en": "Crutches, canes and walkers that give support and stability when walking, at home and outdoors."
+      }
+    }
+  ],
+  "products": [
+    {
+      "sku": "SMC-KN-001",
+      "category": "knee-supports",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 99,
+      "stock": 30,
+      "featured": true,
+      "name": {
+        "ar": "دعامة ركبة مرنة",
+        "he": "ברכייה אלסטית",
+        "en": "Elastic Knee Sleeve"
+      },
+      "short": {
+        "ar": "دعامة ركبة محبوكة تسمح بمرور الهواء، توفّر ضغطاً خفيفاً ومتساوياً وإحساساً بالدعم أثناء النشاط اليومي والرياضة.",
+        "he": "ברכייה סרוגה ונושמת שמעניקה לחץ קל ואחיד ותחושת תמיכה בפעילות היומיומית ובספורט.",
+        "en": "A breathable knitted knee sleeve that gives light, even compression and a feeling of support during daily activity and sport."
+      },
+      "description": {
+        "ar": "<p>دعامة ركبة تُلبس كالكمّ، مصنوعة من نسيج محبوك ناعم يسمح بمرور الهواء. تحيط بالركبة بضغط خفيف ومتساوٍ، وتبقى مريحة حتى في الأيام الطويلة من المشي أو العمل أو الرياضة.</p><ul><li>ضغط خفيف ومتساوٍ حول الركبة</li><li>حلقة سيليكون ناعمة تبطّن المنطقة المحيطة بالرضفة</li><li>شريطان مانعان للانزلاق في الأعلى والأسفل يثبّتان الدعامة في مكانها</li><li>رقيقة بما يكفي لارتدائها تحت البنطال</li></ul><p><strong>طريقة الارتداء:</strong> أدخل قدمك في الدعامة واسحبها حتى الركبة، ثم ضع الحلقة في منتصف الرضفة. يجب أن تكون الدعامة ملاصقة للركبة دون أن تضغط بشدة.</p><p><strong>اختيار المقاس:</strong> قِس محيط الركبة عند منتصف الرضفة والساق مستقيمة، ثم راجع جدول المقاسات. إذا كان قياسك بين مقاسين، فاختر المقاس الأكبر.</p><p><strong>التنظيف والعناية:</strong> اغسلها يدوياً بماء فاتر وصابون لطيف، وجففها على سطح مستوٍ بعيداً عن مصادر الحرارة. لا تكوِها ولا تضعها في المجفف.</p><p>إذا لم تكن متأكداً من أنها مناسبة لك، فاستشر طبيباً أو أخصائي علاج طبيعي.</p>",
+        "he": "<p>ברכייה שלובשים כמו שרוול, עשויה מבד סרוג רך ונושם. היא עוטפת את הברך בלחץ קל ואחיד ונשארת נוחה גם בימים ארוכים של הליכה, עבודה או ספורט.</p><ul><li>לחץ קל ואחיד סביב הברך</li><li>טבעת סיליקון רכה שמרפדת את האזור שסביב פיקת הברך</li><li>פסים נגד החלקה בחלק העליון ובחלק התחתון ששומרים על הברכייה במקומה</li><li>דקה מספיק כדי ללבוש אותה מתחת למכנסיים</li></ul><p><strong>אופן השימוש:</strong> משחילים את הברכייה דרך כף הרגל, מעלים אותה עד הברך וממקמים את הטבעת במרכז פיקת הברך. הברכייה צריכה להיות צמודה, אבל לא לוחצת.</p><p><strong>בחירת מידה:</strong> מודדים את ההיקף סביב מרכז פיקת הברך כשהרגל ישרה, ובודקים בטבלת המידות. אם המידה שלכם נמצאת בין שתי מידות, בחרו בגדולה מביניהן.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד במים פושרים עם סבון עדין, וייבוש על משטח ישר הרחק ממקור חום. אין לגהץ ואין לייבש במייבש.</p><p>לא בטוחים שהברכייה מתאימה לכם? התייעצו עם רופא או פיזיותרפיסט.</p>",
+        "en": "<p>A pull-on knee sleeve made of soft, breathable knitted fabric. It wraps the knee in light, even compression and stays comfortable through long days of walking, work or sport.</p><ul><li>Light, even compression around the knee</li><li>Soft silicone ring that cushions the area around the kneecap</li><li>Non-slip bands at the top and bottom that keep the sleeve in place</li><li>Thin enough to wear under pants</li></ul><p><strong>How to wear:</strong> Pull the sleeve on over your foot and up to the knee, then center the ring over the kneecap. It should feel snug but not tight.</p><p><strong>Choosing a size:</strong> Measure around the middle of the kneecap with the leg straight, and check the size guide. If you are between sizes, choose the larger one.</p><p><strong>Care:</strong> Hand wash in lukewarm water with mild soap and dry flat away from direct heat. Do not iron or tumble dry.</p><p>If you are not sure this sleeve is right for you, consult a doctor or physiotherapist.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس المحيط حول منتصف الرضفة والساق مستقيمة.</p><ul><li><strong>S:</strong> 31-34 سم</li><li><strong>M:</strong> 34-37 سم</li><li><strong>L:</strong> 37-40 سم</li><li><strong>XL:</strong> 40-44 سم</li></ul>",
+        "he": "<p>מודדים את ההיקף סביב מרכז פיקת הברך, כשהרגל ישרה.</p><ul><li><strong>S:</strong> 31-34 ס״מ</li><li><strong>M:</strong> 34-37 ס״מ</li><li><strong>L:</strong> 37-40 ס״מ</li><li><strong>XL:</strong> 40-44 ס״מ</li></ul>",
+        "en": "<p>Measure around the middle of the kneecap, with the leg straight.</p><ul><li><strong>S:</strong> 31-34 cm</li><li><strong>M:</strong> 34-37 cm</li><li><strong>L:</strong> 37-40 cm</li><li><strong>XL:</strong> 40-44 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-KN-002",
+      "category": "knee-supports",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 329,
+      "salePrice": 289,
+      "stock": 12,
+      "featured": true,
+      "name": {
+        "ar": "دعامة ركبة بمفاصل جانبية",
+        "he": "ברכייה עם צירים צדדיים",
+        "en": "Hinged Knee Brace"
+      },
+      "short": {
+        "ar": "دعامة ركبة ملتفّة بمفصلين معدنيين على الجانبين، تمنح ثباتاً إضافياً مع السماح بثني الركبة وفردها.",
+        "he": "ברכייה עוטפת עם צירי מתכת בצדדים, שמוסיפים יציבות ומאפשרים לכופף וליישר את הברך.",
+        "en": "A wrap-around knee brace with metal side hinges that add stability while letting the knee bend and straighten."
+      },
+      "description": {
+        "ar": "<p>دعامة ركبة ملتفّة بمفصلين معدنيين على الجانبين. يضيف المفصلان ثباتاً جانبياً، مع بقاء الركبة قادرة على الانثناء والفرد أثناء المشي والحركة اليومية.</p><ul><li>مفصلان جانبيان من الألمنيوم لثبات إضافي</li><li>واجهة مفتوحة وتصميم ملتفّ يسهل ارتداؤه وخلعه دون إدخاله من القدم</li><li>أربعة أحزمة قابلة للتعديل لملاءمة شخصية وثابتة</li><li>بطانة تسمح بمرور الهواء ومريحة للاستخدام الطويل</li></ul><p><strong>طريقة الارتداء:</strong> افتح الأحزمة، وضع الدعامة خلف الركبة بحيث تكون الفتحة الأمامية مقابل الرضفة ويكون مفصل على كل جانب. أغلق الأحزمة من الأسفل إلى الأعلى بشدّ ثابت ومريح.</p><p><strong>اختيار المقاس:</strong> قِس محيط الركبة عند منتصف الرضفة والساق مستقيمة، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> انزع المفصلين، واغسل الدعامة يدوياً بماء فاتر واتركها تجف في الهواء. امسح المفصلين بقطعة قماش جافة.</p><p>يُفضَّل ضبط الدعامة ذات المفاصل بمساعدة طبيب أو أخصائي علاج طبيعي، يمكنه أيضاً أن ينصحك متى ترتديها وإلى متى.</p>",
+        "he": "<p>ברכייה עוטפת עם צירי מתכת משני הצדדים. הצירים מוסיפים יציבות לצדדים, והברך עדיין יכולה להתכופף ולהתיישר בהליכה ובתנועה היומיומית.</p><ul><li>צירי אלומיניום צדדיים ליציבות נוספת</li><li>חזית פתוחה ועיצוב עוטף שקל ללבוש ולהוריד, בלי להשחיל דרך כף הרגל</li><li>ארבע רצועות מתכווננות להתאמה אישית ויציבה</li><li>ריפוד נושם ונוח גם לשימוש ממושך</li></ul><p><strong>אופן השימוש:</strong> פותחים את הרצועות, מניחים את הברכייה מאחורי הברך וממקמים את הפתח הקדמי מול פיקת הברך, כשציר אחד בכל צד. סוגרים את הרצועות מלמטה למעלה, בהידוק יציב ונוח.</p><p><strong>בחירת מידה:</strong> מודדים את ההיקף סביב מרכז פיקת הברך כשהרגל ישרה, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> מוציאים את הצירים, מכבסים את הברכייה ביד במים פושרים ומייבשים באוויר. את הצירים מנגבים במטלית יבשה.</p><p>מומלץ להתאים ברכייה עם צירים בעזרת רופא או פיזיותרפיסט, שיוכלו גם להמליץ מתי וכמה זמן ללבוש אותה.</p>",
+        "en": "<p>A knee brace with a wrap-around design and metal hinges on both sides. The hinges add side-to-side stability, while the knee can still bend and straighten for walking and everyday movement.</p><ul><li>Aluminum side hinges for added stability</li><li>Open front and wrap-around design that is easy to put on and take off, without pulling it over the foot</li><li>Four adjustable straps for a secure, personal fit</li><li>Breathable padding that stays comfortable during long wear</li></ul><p><strong>How to wear:</strong> Open the straps, place the brace behind the knee and center the front opening over the kneecap, with one hinge on each side. Fasten the straps from the bottom up, firmly but comfortably.</p><p><strong>Choosing a size:</strong> Measure around the middle of the kneecap with the leg straight, and check the size guide.</p><p><strong>Care:</strong> Take out the hinges, hand wash the brace in lukewarm water and let it air dry. Wipe the hinges with a dry cloth.</p><p>A hinged brace is best fitted with the help of a doctor or physiotherapist, who can also advise you on when and for how long to wear it.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس المحيط حول منتصف الرضفة والساق مستقيمة.</p><ul><li><strong>S:</strong> 33-38 سم</li><li><strong>M:</strong> 38-43 سم</li><li><strong>L:</strong> 43-48 سم</li><li><strong>XL:</strong> 48-53 سم</li></ul>",
+        "he": "<p>מודדים את ההיקף סביב מרכז פיקת הברך, כשהרגל ישרה.</p><ul><li><strong>S:</strong> 33-38 ס״מ</li><li><strong>M:</strong> 38-43 ס״מ</li><li><strong>L:</strong> 43-48 ס״מ</li><li><strong>XL:</strong> 48-53 ס״מ</li></ul>",
+        "en": "<p>Measure around the middle of the kneecap, with the leg straight.</p><ul><li><strong>S:</strong> 33-38 cm</li><li><strong>M:</strong> 38-43 cm</li><li><strong>L:</strong> 43-48 cm</li><li><strong>XL:</strong> 48-53 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-KN-003",
+      "category": "knee-supports",
+      "type": "simple",
+      "price": 69,
+      "stock": 25,
+      "featured": false,
+      "name": {
+        "ar": "حزام رضفة قابل للتعديل",
+        "he": "רצועת פיקה מתכווננת",
+        "en": "Adjustable Patella Strap"
+      },
+      "short": {
+        "ar": "حزام رفيع يُلبس أسفل الرضفة مباشرة، ويمنح ضغطاً خفيفاً ومركّزاً أثناء المشي والجري والرياضة.",
+        "he": "רצועה צרה שנלבשת ממש מתחת לפיקת הברך ומפעילה לחץ קל וממוקד בהליכה, בריצה ובספורט.",
+        "en": "A narrow strap worn just below the kneecap that applies light, focused pressure during walking, running and sport."
+      },
+      "description": {
+        "ar": "<p>حزام خفيف ورفيع مع أنبوب ناعم مبطّن يستقر أسفل الرضفة مباشرة. يمنح ضغطاً لطيفاً ومركّزاً، ويترك الركبة حرة الحركة.</p><ul><li>أنبوب ناعم مبطّن لضغط مركّز</li><li>إغلاق لاصق (فيلكرو) لسهولة الضبط</li><li>خفيف ورفيع، مريح تحت الملابس وأثناء الرياضة</li><li>مقاس واحد يناسب محيط ركبة 30-45 سم تقريباً</li></ul><p><strong>طريقة الارتداء:</strong> لُفّ الحزام حول الساق أسفل الرضفة مباشرة، بحيث يكون الأنبوب في الأمام، وأغلقه بشدّ ثابت ومريح.</p><p><strong>التنظيف والعناية:</strong> اغسله يدوياً بماء فاتر واتركه يجف في الهواء.</p><p>استشر طبيباً أو أخصائي علاج طبيعي لمعرفة ما إذا كان حزام الرضفة مناسباً لنشاطك.</p>",
+        "he": "<p>רצועה קלה ודקה עם צינורית מרופדת ורכה שיושבת ממש מתחת לפיקת הברך. היא מפעילה לחץ עדין וממוקד ומשאירה את הברך חופשית לתנועה.</p><ul><li>צינורית מרופדת ורכה ללחץ ממוקד</li><li>סגירת סקוטש לכוונון קל</li><li>קלה ודקה, נוחה מתחת לבגדים ובזמן ספורט</li><li>מידה אחת שמתאימה להיקף ברך של כ־30-45 ס״מ</li></ul><p><strong>אופן השימוש:</strong> מלפפים את הרצועה סביב הרגל ממש מתחת לפיקת הברך, כשהצינורית בחזית, וסוגרים בהידוק יציב ונוח.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד במים פושרים וייבוש באוויר.</p><p>התייעצו עם רופא או פיזיותרפיסט אם רצועת פיקה מתאימה לפעילות שלכם.</p>",
+        "en": "<p>A light, slim strap with a soft padded tube that sits just below the kneecap. It applies gentle, focused pressure and leaves the knee free to move.</p><ul><li>Soft padded tube for focused pressure</li><li>Hook-and-loop fastening for easy adjustment</li><li>Light and slim, comfortable under clothing and during sport</li><li>One size fits knee circumferences of about 30-45 cm</li></ul><p><strong>How to wear:</strong> Wrap the strap around the leg just below the kneecap, with the padded tube at the front, and fasten it firmly but comfortably.</p><p><strong>Care:</strong> Hand wash in lukewarm water and let it air dry.</p><p>Ask a doctor or physiotherapist whether a patella strap suits your activity.</p>"
+      }
+    },
+    {
+      "sku": "SMC-AN-001",
+      "category": "ankle-foot",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 159,
+      "stock": 18,
+      "featured": true,
+      "name": {
+        "ar": "دعامة كاحل بأشرطة تثبيت",
+        "he": "קרסולית מייצבת עם רצועות",
+        "en": "Ankle Stabilizer with Straps"
+      },
+      "short": {
+        "ar": "دعامة كاحل بأشرطة متقاطعة تمنح ثباتاً وإحكاماً، وتناسب معظم الأحذية الرياضية.",
+        "he": "קרסולית עם רצועות מוצלבות שמוסיפה יציבות ואחיזה בטוחה, ונכנסת לרוב נעלי הספורט.",
+        "en": "An ankle support with crossing straps that adds stability and a secure fit, and fits inside most sports shoes."
+      },
+      "description": {
+        "ar": "<p>دعامة كاحل من نسيج يسمح بمرور الهواء، مع أشرطة تلتفّ وتتقاطع حول الكاحل. يمكنك ضبط الأشرطة على مستوى الدعم الذي يريحك، وتصميمها الرفيع يناسب معظم الأحذية الرياضية وأحذية المشي.</p><ul><li>أشرطة متقاطعة لدعم وثبات قابلين للتعديل</li><li>نسيج يسمح بمرور الهواء مع بطانة ناعمة</li><li>تصميم رفيع يدخل في معظم الأحذية</li><li>تناسب القدم اليمنى واليسرى</li></ul><p><strong>طريقة الارتداء:</strong> اجلس واجعل قدمك بزاوية قائمة. أدخل قدمك في الدعامة، ثم مرّر الأشرطة متقاطعة فوق ظهر القدم وحول الكاحل، وأغلقها بشدّ ثابت ومريح.</p><p><strong>اختيار المقاس:</strong> المقاسات حسب مقاس الحذاء. راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> أغلق الأشرطة، ثم اغسل الدعامة يدوياً بماء فاتر واتركها تجف في الهواء.</p><p>ننصح باستشارة طبيب أو أخصائي علاج طبيعي قبل استخدام دعامة الكاحل، خاصة أثناء ممارسة الرياضة.</p>",
+        "he": "<p>קרסולית מבד נושם עם רצועות שמוצלבות סביב הקרסול. אפשר לכוונן את הרצועות לרמת התמיכה שנוחה לכם, והעיצוב הדק נכנס לרוב נעלי הספורט וההליכה.</p><ul><li>רצועות מוצלבות לתמיכה וליציבות מתכווננות</li><li>בד נושם עם ריפוד רך</li><li>עיצוב דק שנכנס לרוב הנעליים</li><li>מתאימה לרגל ימין ולרגל שמאל</li></ul><p><strong>אופן השימוש:</strong> יושבים כשכף הרגל בזווית ישרה. משחילים את כף הרגל לתוך הקרסולית, מצליבים את הרצועות מעל גב כף הרגל וסביב הקרסול, וסוגרים בהידוק יציב ונוח.</p><p><strong>בחירת מידה:</strong> המידות לפי מידת הנעליים. פרטים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> סוגרים את הרצועות, מכבסים ביד במים פושרים ומייבשים באוויר.</p><p>מומלץ להתייעץ עם רופא או פיזיותרפיסט לפני השימוש בקרסולית מייצבת, במיוחד בפעילות ספורטיבית.</p>",
+        "en": "<p>An ankle support made of breathable fabric, with straps that wrap and cross around the ankle. You can adjust the straps to the level of support that feels right, and the slim design fits inside most sports and walking shoes.</p><ul><li>Crossing straps for adjustable support and stability</li><li>Breathable fabric with soft padding</li><li>Slim design that fits inside most shoes</li><li>Fits either foot</li></ul><p><strong>How to wear:</strong> Sit down with your foot at a right angle. Slip your foot into the support, cross the straps over the top of the foot and around the ankle, and fasten them firmly but comfortably.</p><p><strong>Choosing a size:</strong> Sizes are based on shoe size. See the size guide.</p><p><strong>Care:</strong> Close the straps, hand wash in lukewarm water and let it air dry.</p><p>We recommend consulting a doctor or physiotherapist before using an ankle stabilizer, especially for sport.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>اختر حسب مقاس حذائك المعتاد.</p><ul><li><strong>S:</strong> مقاسات الأحذية 35-37</li><li><strong>M:</strong> مقاسات الأحذية 38-40</li><li><strong>L:</strong> مقاسات الأحذية 41-43</li><li><strong>XL:</strong> مقاسات الأحذية 44-46</li></ul>",
+        "he": "<p>בוחרים לפי מידת הנעליים הרגילה שלכם.</p><ul><li><strong>S:</strong> מידות נעליים 35-37</li><li><strong>M:</strong> מידות נעליים 38-40</li><li><strong>L:</strong> מידות נעליים 41-43</li><li><strong>XL:</strong> מידות נעליים 44-46</li></ul>",
+        "en": "<p>Choose by your usual shoe size.</p><ul><li><strong>S:</strong> shoe sizes 35-37</li><li><strong>M:</strong> shoe sizes 38-40</li><li><strong>L:</strong> shoe sizes 41-43</li><li><strong>XL:</strong> shoe sizes 44-46</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-AN-002",
+      "category": "ankle-foot",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 69,
+      "stock": 30,
+      "featured": false,
+      "name": {
+        "ar": "دعامة كاحل مرنة",
+        "he": "קרסולית אלסטית",
+        "en": "Elastic Ankle Support"
+      },
+      "short": {
+        "ar": "دعامة كاحل محبوكة وخفيفة بضغط لطيف ومتساوٍ، رقيقة بما يكفي للأحذية اليومية.",
+        "he": "קרסולית סרוגה וקלה עם לחץ עדין ואחיד, דקה מספיק לנעלי היומיום.",
+        "en": "A light knitted ankle support with gentle, even compression, thin enough for everyday shoes."
+      },
+      "description": {
+        "ar": "<p>دعامة كاحل تُلبس كالجورب، من نسيج محبوك ناعم ومرن. تحيط بالكاحل بضغط لطيف ومتساوٍ وإحساس بالدعم، وهي رقيقة بما يكفي لارتدائها مع الأحذية اليومية.</p><ul><li>ضغط لطيف ومتساوٍ حول الكاحل</li><li>حياكة ناعمة تسمح بمرور الهواء</li><li>تصميم بلا خياطات بارزة لراحة أكبر داخل الحذاء</li><li>تناسب القدم اليمنى واليسرى</li></ul><p><strong>طريقة الارتداء:</strong> البسها كالجورب حتى تستقر ملاصقة حول الكاحل، ثم سوِّ أي ثنيات.</p><p><strong>اختيار المقاس:</strong> المقاسات حسب مقاس الحذاء. راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسلها يدوياً أو في الغسالة داخل كيس غسيل على حرارة حتى 30 درجة مئوية، وجففها على سطح مستوٍ.</p><p>إذا لم تكن متأكداً أي دعامة تختار، فيمكن للطبيب أو أخصائي العلاج الطبيعي مساعدتك.</p>",
+        "he": "<p>קרסולית שלובשים כמו גרב, מבד סרוג רך וגמיש. היא עוטפת את הקרסול בלחץ עדין ואחיד ובתחושת תמיכה, ודקה מספיק כדי לנעול איתה נעלי יומיום.</p><ul><li>לחץ עדין ואחיד סביב הקרסול</li><li>סריגה רכה ונושמת</li><li>עיצוב בלי תפרים בולטים לנוחות בתוך הנעל</li><li>מתאימה לרגל ימין ולרגל שמאל</li></ul><p><strong>אופן השימוש:</strong> לובשים את הקרסולית כמו גרב עד שהיא יושבת צמוד סביב הקרסול, ומיישרים קפלים.</p><p><strong>בחירת מידה:</strong> המידות לפי מידת הנעליים. פרטים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד או במכונה עד 30 מעלות בתוך שקית כביסה, וייבוש על משטח ישר.</p><p>לא בטוחים איזו קרסולית לבחור? רופא או פיזיותרפיסט יוכלו לעזור.</p>",
+        "en": "<p>A pull-on ankle support made of soft, stretchy knitted fabric. It wraps the ankle in gentle, even compression and a feeling of support, and is thin enough to wear with everyday shoes.</p><ul><li>Gentle, even compression around the ankle</li><li>Soft, breathable knit</li><li>Design without bulky seams, for comfort inside the shoe</li><li>Fits either foot</li></ul><p><strong>How to wear:</strong> Pull the support on like a sock until it sits snugly around the ankle, and smooth out any folds.</p><p><strong>Choosing a size:</strong> Sizes are based on shoe size. See the size guide.</p><p><strong>Care:</strong> Hand wash, or machine wash in a laundry bag at up to 30°C, and dry flat.</p><p>If you are not sure which ankle support to choose, a doctor or physiotherapist can help.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>اختر حسب مقاس حذائك المعتاد.</p><ul><li><strong>S:</strong> مقاسات الأحذية 35-37</li><li><strong>M:</strong> مقاسات الأحذية 38-40</li><li><strong>L:</strong> مقاسات الأحذية 41-43</li><li><strong>XL:</strong> مقاسات الأحذية 44-46</li></ul>",
+        "he": "<p>בוחרים לפי מידת הנעליים הרגילה שלכם.</p><ul><li><strong>S:</strong> מידות נעליים 35-37</li><li><strong>M:</strong> מידות נעליים 38-40</li><li><strong>L:</strong> מידות נעליים 41-43</li><li><strong>XL:</strong> מידות נעליים 44-46</li></ul>",
+        "en": "<p>Choose by your usual shoe size.</p><ul><li><strong>S:</strong> shoe sizes 35-37</li><li><strong>M:</strong> shoe sizes 38-40</li><li><strong>L:</strong> shoe sizes 41-43</li><li><strong>XL:</strong> shoe sizes 44-46</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-AN-003",
+      "category": "ankle-foot",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "price": 59,
+      "stock": 40,
+      "featured": false,
+      "name": {
+        "ar": "وسادات كعب من السيليكون (زوج)",
+        "he": "רפידות עקב מסיליקון (זוג)",
+        "en": "Silicone Heel Cups (Pair)"
+      },
+      "short": {
+        "ar": "وسادات سيليكون ناعمة تبطّن الكعب وتمتص الصدمات مع كل خطوة.",
+        "he": "רפידות סיליקון רכות שמרפדות את העקב ובולמות זעזועים בכל צעד.",
+        "en": "Soft silicone heel cups that cushion the heel and absorb impact with every step."
+      },
+      "description": {
+        "ar": "<p>زوج من وسادات السيليكون الناعمة توضع تحت الكعب داخل الحذاء. تبطّن الكعب وتمتص الصدمات مع كل خطوة، سواء أثناء المشي أو الوقوف لساعات طويلة أو ممارسة الرياضة.</p><ul><li>سيليكون ناعم ومرن يمتص الصدمات</li><li>حواف مرتفعة تحتضن الكعب</li><li>تناسب معظم الأحذية المغلقة والرياضية</li><li>قابلة للغسل وإعادة الاستخدام</li></ul><p><strong>طريقة الاستخدام:</strong> ضع وسادة في كل حذاء ملاصقة لمؤخرة الحذاء. في الأحذية ذات النعل الداخلي القابل للإزالة، قد تكون الملاءمة أفضل بعد إخراج النعل الأصلي.</p><p><strong>اختيار المقاس:</strong> المقاسات حسب مقاس الحذاء. راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسلها بالماء وصابون لطيف واتركها تجف في الهواء، وإذا أصبح السيليكون لزجاً فرُشّ عليه قليلاً من بودرة التلك.</p><p>للحصول على نصيحة في اختيار التبطين المناسب لقدميك، استشر طبيباً أو أخصائي علاج طبيعي.</p>",
+        "he": "<p>זוג רפידות סיליקון רכות שמניחים מתחת לעקב בתוך הנעל. הן מרפדות את העקב ובולמות זעזועים בכל צעד, בהליכה, בעמידה ממושכת או באימון.</p><ul><li>סיליקון רך וגמיש שבולם זעזועים</li><li>שוליים מוגבהים שעוטפים את העקב</li><li>מתאימות לרוב הנעליים הסגורות ונעלי הספורט</li><li>ניתנות לשטיפה ולשימוש חוזר</li></ul><p><strong>אופן השימוש:</strong> מניחים רפידה בכל נעל, צמודה לחלק האחורי של הנעל. בנעליים עם מדרס נשלף, ייתכן שההתאמה תהיה טובה יותר אחרי הוצאת המדרס המקורי.</p><p><strong>בחירת מידה:</strong> המידות לפי מידת הנעליים. פרטים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> שוטפים במים ובסבון עדין ומייבשים באוויר. אם הסיליקון נעשה דביק, מפזרים עליו מעט טלק.</p><p>לייעוץ בבחירת ריפוד מתאים לכף הרגל, פנו לרופא או לפיזיותרפיסט.</p>",
+        "en": "<p>A pair of soft silicone cups that sit under the heel inside the shoe. They cushion the heel and absorb impact with every step, whether you are walking, standing for long hours or exercising.</p><ul><li>Soft, flexible silicone that absorbs impact</li><li>Raised edges that cradle the heel</li><li>Fits most closed shoes and sports shoes</li><li>Washable and reusable</li></ul><p><strong>How to use:</strong> Place a cup in each shoe, pushed back against the heel of the shoe. In shoes with a removable insole, the fit may be better with the original insole taken out.</p><p><strong>Choosing a size:</strong> Sizes are based on shoe size. See the size guide.</p><p><strong>Care:</strong> Wash with water and mild soap and let them air dry. If the silicone feels sticky, dust it with a little talc.</p><p>For advice on choosing the right cushioning for your feet, consult a doctor or physiotherapist.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>اختر حسب مقاس حذائك المعتاد.</p><ul><li><strong>S:</strong> مقاسات الأحذية 35-38</li><li><strong>M:</strong> مقاسات الأحذية 39-42</li><li><strong>L:</strong> مقاسات الأحذية 43-46</li></ul>",
+        "he": "<p>בוחרים לפי מידת הנעליים הרגילה שלכם.</p><ul><li><strong>S:</strong> מידות נעליים 35-38</li><li><strong>M:</strong> מידות נעליים 39-42</li><li><strong>L:</strong> מידות נעליים 43-46</li></ul>",
+        "en": "<p>Choose by your usual shoe size.</p><ul><li><strong>S:</strong> shoe sizes 35-38</li><li><strong>M:</strong> shoe sizes 39-42</li><li><strong>L:</strong> shoe sizes 43-46</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-BK-001",
+      "category": "back-lumbar",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 219,
+      "stock": 15,
+      "featured": true,
+      "name": {
+        "ar": "حزام دعم أسفل الظهر",
+        "he": "חגורת גב לומברית",
+        "en": "Lumbar Support Belt"
+      },
+      "short": {
+        "ar": "حزام لأسفل الظهر يسمح بمرور الهواء، مزوّد بدعامات مرنة وأحزمة جانبية قابلة للتعديل، يدعم أسفل الظهر بضغط ثابت ومتساوٍ.",
+        "he": "חגורה לומברית נושמת עם תומכים גמישים ורצועות צד מתכווננות, שתומכת בגב התחתון בלחץ יציב ואחיד.",
+        "en": "A breathable lumbar belt with flexible stays and adjustable side straps that supports the lower back with firm, even compression."
+      },
+      "description": {
+        "ar": "<p>حزام داعم لأسفل الظهر من نسيج مطاطي يسمح بمرور الهواء، مع دعامات مرنة في الجزء الخلفي. وتتيح لك الأحزمة الجانبية المزدوجة ضبط الضغط، ليدعم الحزام أسفل الظهر خلال أيام العمل الطويلة أو القيادة أو الأعمال المنزلية.</p><ul><li>دعامات خلفية مرنة تتكيّف مع شكل الظهر</li><li>أحزمة جانبية مزدوجة لضغط متساوٍ وقابل للتعديل</li><li>نسيج يسمح بمرور الهواء ومريح تحت الملابس</li><li>إغلاق أمامي عريض وسهل</li></ul><p><strong>طريقة الارتداء:</strong> ضع الجزء الخلفي في منتصف أسفل الظهر وأغلق الحزام من الأمام، ثم اسحب الأحزمة الجانبية إلى الأمام وثبّتها حتى يصبح الحزام ثابتاً ومريحاً.</p><p><strong>اختيار المقاس:</strong> قِس محيط الخصر عند مستوى السرّة، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> أغلق اللاصق، ثم اغسل الحزام يدوياً بماء فاتر واتركه يجف في الهواء. لا تكوِه.</p><p>يمكن للطبيب أو أخصائي العلاج الطبيعي أن ينصحك إن كان حزام أسفل الظهر مناسباً لك، وكم ساعة ترتديه يومياً.</p>",
+        "he": "<p>חגורת תמיכה לגב התחתון מבד אלסטי ונושם, עם תומכים גמישים בחלק האחורי. רצועות צד כפולות מאפשרות לכוונן את הלחץ, כך שהחגורה תומכת בגב התחתון בימים ארוכים של עבודה, נהיגה או מטלות בית.</p><ul><li>תומכים גמישים בגב שמתאימים את עצמם לצורת הגב</li><li>רצועות צד כפולות ללחץ אחיד ומתכוונן</li><li>בד נושם ונוח מתחת לבגדים</li><li>סגירה קדמית רחבה ונוחה</li></ul><p><strong>אופן השימוש:</strong> ממקמים את החלק האחורי במרכז הגב התחתון וסוגרים מלפנים. לאחר מכן מושכים את רצועות הצד קדימה ומהדקים עד שהחגורה יציבה ונוחה.</p><p><strong>בחירת מידה:</strong> מודדים את היקף המותניים בגובה הטבור, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> סוגרים את הסקוטש, מכבסים ביד במים פושרים ומייבשים באוויר. אין לגהץ.</p><p>רופא או פיזיותרפיסט יוכלו להמליץ אם חגורה לומברית מתאימה לכם וכמה שעות ביום ללבוש אותה.</p>",
+        "en": "<p>A supportive belt for the lower back, made of breathable elastic fabric with flexible stays at the back. Double side straps let you adjust the compression, so the belt supports the lower back through long days of work, driving or household tasks.</p><ul><li>Flexible back stays that follow the shape of the back</li><li>Double side straps for even, adjustable compression</li><li>Breathable fabric that is comfortable under clothing</li><li>Wide front closure that is easy to fasten</li></ul><p><strong>How to wear:</strong> Place the back panel at the center of the lower back and close the belt at the front. Then pull the side straps forward and fasten them until the belt feels firm but comfortable.</p><p><strong>Choosing a size:</strong> Measure around the waist at belly button level, and check the size guide.</p><p><strong>Care:</strong> Close the fastenings, hand wash in lukewarm water and let it air dry. Do not iron.</p><p>A doctor or physiotherapist can advise you on whether a lumbar belt is right for you and how many hours a day to wear it.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس محيط الخصر عند مستوى السرّة.</p><ul><li><strong>S:</strong> 70-85 سم</li><li><strong>M:</strong> 85-100 سم</li><li><strong>L:</strong> 100-115 سم</li><li><strong>XL:</strong> 115-130 سم</li></ul>",
+        "he": "<p>מודדים את היקף המותניים בגובה הטבור.</p><ul><li><strong>S:</strong> 70-85 ס״מ</li><li><strong>M:</strong> 85-100 ס״מ</li><li><strong>L:</strong> 100-115 ס״מ</li><li><strong>XL:</strong> 115-130 ס״מ</li></ul>",
+        "en": "<p>Measure around the waist at belly button level.</p><ul><li><strong>S:</strong> 70-85 cm</li><li><strong>M:</strong> 85-100 cm</li><li><strong>L:</strong> 100-115 cm</li><li><strong>XL:</strong> 115-130 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-BK-002",
+      "category": "back-lumbar",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "price": 129,
+      "salePrice": 109,
+      "stock": 20,
+      "featured": false,
+      "name": {
+        "ar": "مشدّ دعم القوام",
+        "he": "תומך יציבה",
+        "en": "Posture Support"
+      },
+      "short": {
+        "ar": "مشدّ خفيف للجزء العلوي من الظهر يسحب الكتفين إلى الخلف بلطف، ليذكّرك بالجلوس والوقوف باستقامة.",
+        "he": "תומך קל לגב העליון שמושך את הכתפיים לאחור בעדינות, כתזכורת לשבת ולעמוד זקוף.",
+        "en": "A light upper back support that gently draws the shoulders back, as a reminder to sit and stand upright."
+      },
+      "description": {
+        "ar": "<p>مشدّ خفيف وقابل للتعديل يُلبس على الكتفين والجزء العلوي من الظهر. تسحب أحزمته المتقاطعة الكتفين إلى الخلف بلطف، لتذكّرك بالحفاظ على قوام مستقيم أثناء الجلوس إلى المكتب أو القيادة أو الوقوف.</p><ul><li>أحزمة متقاطعة تسحب الكتفين إلى الخلف بلطف</li><li>بطانة ناعمة تحت الإبطين للراحة</li><li>رقيق بما يكفي لارتدائه تحت القميص</li><li>ضبط سهل بأحزمة لاصقة</li></ul><p><strong>طريقة الارتداء:</strong> البس المشدّ كحقيبة الظهر بحيث تكون نقطة التقاطع بين لوحَي الكتفين، ثم شدّ الأحزمة حتى تشعر بسحب لطيف إلى الخلف. ابدأ بفترات قصيرة وزِد المدة تدريجياً.</p><p><strong>اختيار المقاس:</strong> قِس محيط الصدر أسفل الإبطين مباشرة، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسله يدوياً بماء فاتر واتركه يجف في الهواء.</p><p>يمكن لأخصائي العلاج الطبيعي أن ينصحك بالمدة المناسبة لارتدائه يومياً، وأن يقترح عليك تمارين تناسبك.</p>",
+        "he": "<p>תומך קל ומתכוונן שנלבש על הכתפיים ועל הגב העליון. הרצועות המוצלבות מושכות את הכתפיים לאחור בעדינות, כתזכורת לשמור על יציבה זקופה בישיבה מול שולחן, בנהיגה ובעמידה.</p><ul><li>רצועות מוצלבות שמושכות את הכתפיים לאחור בעדינות</li><li>ריפוד רך מתחת לבתי השחי לנוחות</li><li>דק מספיק כדי ללבוש אותו מתחת לחולצה</li><li>כוונון קל ברצועות סקוטש</li></ul><p><strong>אופן השימוש:</strong> לובשים את התומך כמו תיק גב, כשנקודת ההצלבה בין השכמות, ומהדקים את הרצועות עד שמרגישים משיכה עדינה לאחור. מומלץ להתחיל בפרקי זמן קצרים ולהאריך בהדרגה.</p><p><strong>בחירת מידה:</strong> מודדים את היקף החזה ממש מתחת לבתי השחי, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד במים פושרים וייבוש באוויר.</p><p>פיזיותרפיסט יוכל להמליץ כמה זמן ביום ללבוש את התומך ולהציע תרגילים שמתאימים לכם.</p>",
+        "en": "<p>A light, adjustable support worn over the shoulders and upper back. Its crossing straps gently draw the shoulders back, as a reminder to keep an upright posture while you sit at a desk, drive or stand.</p><ul><li>Crossing straps that gently draw the shoulders back</li><li>Soft padding under the arms for comfort</li><li>Thin enough to wear under a shirt</li><li>Easy adjustment with hook-and-loop straps</li></ul><p><strong>How to wear:</strong> Put the support on like a backpack, with the crossing point between the shoulder blades, then tighten the straps until you feel a gentle pull back. Start with short periods and build up gradually.</p><p><strong>Choosing a size:</strong> Measure around the chest just below the armpits, and check the size guide.</p><p><strong>Care:</strong> Hand wash in lukewarm water and let it air dry.</p><p>A physiotherapist can advise you on how long to wear it each day and suggest exercises that suit you.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس محيط الصدر أسفل الإبطين مباشرة.</p><ul><li><strong>S:</strong> 70-85 سم</li><li><strong>M:</strong> 85-100 سم</li><li><strong>L:</strong> 100-115 سم</li></ul>",
+        "he": "<p>מודדים את היקף החזה ממש מתחת לבתי השחי.</p><ul><li><strong>S:</strong> 70-85 ס״מ</li><li><strong>M:</strong> 85-100 ס״מ</li><li><strong>L:</strong> 100-115 ס״מ</li></ul>",
+        "en": "<p>Measure around the chest, just below the armpits.</p><ul><li><strong>S:</strong> 70-85 cm</li><li><strong>M:</strong> 85-100 cm</li><li><strong>L:</strong> 100-115 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-BK-003",
+      "category": "back-lumbar",
+      "type": "simple",
+      "price": 119,
+      "stock": 22,
+      "featured": false,
+      "name": {
+        "ar": "وسادة أسفل الظهر من إسفنج الذاكرة",
+        "he": "כרית גב לומברית מספוג זיכרון",
+        "en": "Memory Foam Lumbar Cushion"
+      },
+      "short": {
+        "ar": "وسادة منحنية من إسفنج الذاكرة تدعم أسفل الظهر أثناء الجلوس في البيت أو المكتب أو السيارة.",
+        "he": "כרית מעוצבת מספוג זיכרון שתומכת בגב התחתון בישיבה בבית, במשרד או ברכב.",
+        "en": "A contoured memory foam cushion that supports the lower back while you sit at home, at the office or in the car."
+      },
+      "description": {
+        "ar": "<p>وسادة مصمَّمة لتتبع الانحناء الطبيعي لأسفل الظهر. يتكيّف إسفنج الذاكرة (ميموري فوم) مع جسمك ويدعم أسفل الظهر أثناء الجلوس على كرسي المكتب أو الأريكة أو مقعد السيارة.</p><ul><li>إسفنج ذاكرة منحنٍ يتكيّف مع الجسم</li><li>حزام قابل للتعديل لتثبيتها على معظم الكراسي ومقاعد السيارات</li><li>غطاء يسمح بمرور الهواء، بسحّاب لنزعه وغسله</li></ul><p><strong>طريقة الاستخدام:</strong> ثبّت الوسادة على مسند الظهر بحيث يكون انحناؤها عند أسفل ظهرك، واجلس بحيث يستند ظهرك إلى المسند بالكامل.</p><p><strong>التنظيف والعناية:</strong> بعد إخراجها من العبوة، اتركها تتهوّى بضع ساعات. يمكن غسل الغطاء في الغسالة على حرارة 30 درجة مئوية. لا تغسل الإسفنج.</p><p>للحصول على نصائح حول الجلوس المريح في العمل، استشر أخصائي علاج طبيعي.</p>",
+        "he": "<p>כרית בעיצוב שעוקב אחרי הקימור הטבעי של הגב התחתון. ספוג הזיכרון מתאים את עצמו לגוף ותומך בגב התחתון בישיבה על כיסא משרדי, על ספה או במושב הרכב.</p><ul><li>ספוג זיכרון מעוצב שמתאים את עצמו לגוף</li><li>רצועה מתכווננת לחיבור לרוב הכיסאות ומושבי הרכב</li><li>כיסוי נושם עם רוכסן, שאפשר להסיר לכביסה</li></ul><p><strong>אופן השימוש:</strong> מחברים את הכרית למשענת כך שהקימור שלה יהיה בגובה הגב התחתון, ומתיישבים כשהגב נשען על המשענת לכל אורכו.</p><p><strong>ניקוי ושמירה:</strong> לאחר הוצאה מהאריזה, מאווררים את הכרית כמה שעות. את הכיסוי אפשר לכבס במכונה ב־30 מעלות. אין לכבס את הספוג.</p><p>לייעוץ על ישיבה נוחה בעבודה, פנו לפיזיותרפיסט.</p>",
+        "en": "<p>A cushion shaped to follow the natural curve of the lower back. The memory foam adapts to your body and supports the lower back while you sit on an office chair, a sofa or a car seat.</p><ul><li>Contoured memory foam that adapts to the body</li><li>Adjustable strap to attach it to most chairs and car seats</li><li>Breathable cover with a zipper, removable for washing</li></ul><p><strong>How to use:</strong> Attach the cushion to the backrest so its curve sits at your lower back, and sit with your back resting fully against it.</p><p><strong>Care:</strong> After unpacking, let the cushion air for a few hours. Machine wash the cover at 30°C. Do not wash the foam.</p><p>For advice on sitting comfortably at work, consult a physiotherapist.</p>"
+      }
+    },
+    {
+      "sku": "SMC-NS-001",
+      "category": "neck-shoulder",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "price": 69,
+      "stock": 16,
+      "featured": false,
+      "name": {
+        "ar": "طوق رقبة إسفنجي",
+        "he": "צווארון רך",
+        "en": "Soft Cervical Collar"
+      },
+      "short": {
+        "ar": "طوق إسفنجي ناعم بغطاء قطني، يدعم الرقبة ويحدّ من حركتها.",
+        "he": "צווארון ספוג רך עם כיסוי כותנה, שתומך בצוואר ומגביל את תנועתו.",
+        "en": "A soft foam collar with a cotton cover that supports the neck and limits its movement."
+      },
+      "description": {
+        "ar": "<p>طوق من الإسفنج الناعم داخل غطاء قطني يسمح بمرور الهواء. يلتفّ حول الرقبة فيدعمها ويحدّ من حركتها، ويبقى لطيفاً على البشرة.</p><ul><li>إسفنج ناعم وخفيف</li><li>غطاء قطني يسمح بمرور الهواء ولطيف على البشرة</li><li>إغلاق لاصق من الخلف</li><li>ارتفاع الطوق نحو 8 سم</li></ul><p><strong>طريقة الارتداء:</strong> ضع الطوق حول الرقبة بحيث يكون الجزء العريض في الأمام تحت الذقن، وأغلقه خلف الرقبة. يجب أن يدعم الطوق الذقن دون أن يضغط على الحلق.</p><p><strong>اختيار المقاس:</strong> قِس محيط الرقبة عند منتصفها، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> انزع الغطاء واغسله يدوياً بماء فاتر، واتركه يجف تماماً قبل استخدامه مجدداً.</p><p>استخدم طوق الرقبة فقط بتوصية من طبيب أو أخصائي علاج طبيعي، وسيرشدك أيضاً إلى مدة ارتدائه.</p>",
+        "he": "<p>צווארון מספוג רך בתוך כיסוי כותנה נושם. הוא עוטף את הצוואר, תומך בו ומגביל את תנועתו, ונשאר נעים על העור.</p><ul><li>ספוג רך וקל</li><li>כיסוי כותנה נושם ונעים לעור</li><li>סגירת סקוטש מאחור</li><li>גובה הצווארון כ־8 ס״מ</li></ul><p><strong>אופן השימוש:</strong> מניחים את הצווארון סביב הצוואר כשהחלק הרחב מלפנים, מתחת לסנטר, וסוגרים מאחורי הצוואר. הצווארון צריך לתמוך בסנטר בלי ללחוץ על הגרון.</p><p><strong>בחירת מידה:</strong> מודדים את היקף הצוואר באמצעו, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> מסירים את הכיסוי ומכבסים אותו ביד במים פושרים. ייבשו היטב לפני שימוש חוזר.</p><p>השתמשו בצווארון רק בהמלצת רופא או פיזיותרפיסט, שינחו אתכם גם כמה זמן ללבוש אותו.</p>",
+        "en": "<p>A soft foam collar in a breathable cotton cover. It wraps around the neck, supports it and limits its movement, while staying gentle on the skin.</p><ul><li>Soft, light foam</li><li>Breathable cotton cover that is gentle on the skin</li><li>Hook-and-loop closure at the back</li><li>Collar height of about 8 cm</li></ul><p><strong>How to wear:</strong> Place the collar around the neck with the wider part at the front, under the chin, and close it at the back of the neck. It should support the chin without pressing on the throat.</p><p><strong>Choosing a size:</strong> Measure around the middle of the neck, and check the size guide.</p><p><strong>Care:</strong> Remove the cover and hand wash it in lukewarm water. Let it dry completely before using it again.</p><p>Use a cervical collar only on the advice of a doctor or physiotherapist, who will also tell you how long to wear it.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس محيط الرقبة عند منتصفها.</p><ul><li><strong>S:</strong> 30-35 سم</li><li><strong>M:</strong> 35-40 سم</li><li><strong>L:</strong> 40-45 سم</li></ul>",
+        "he": "<p>מודדים את היקף הצוואר באמצעו.</p><ul><li><strong>S:</strong> 30-35 ס״מ</li><li><strong>M:</strong> 35-40 ס״מ</li><li><strong>L:</strong> 40-45 ס״מ</li></ul>",
+        "en": "<p>Measure around the middle of the neck.</p><ul><li><strong>S:</strong> 30-35 cm</li><li><strong>M:</strong> 35-40 cm</li><li><strong>L:</strong> 40-45 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-NS-002",
+      "category": "neck-shoulder",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "price": 59,
+      "stock": 20,
+      "featured": false,
+      "name": {
+        "ar": "حمّالة ذراع",
+        "he": "מתלה זרוע",
+        "en": "Arm Sling"
+      },
+      "short": {
+        "ar": "حمّالة مبطّنة تحمل الساعد وتُبقي الذراع قريبة من الجسم.",
+        "he": "מתלה מרופד שמחזיק את האמה ושומר על הזרוע צמודה לגוף.",
+        "en": "A padded sling that holds the forearm and keeps the arm close to the body."
+      },
+      "description": {
+        "ar": "<p>حمّالة من نسيج ناعم يسمح بمرور الهواء، تحمل الساعد وتُبقي الذراع قريبة من الجسم. ويوزّع حزام الكتف المبطّن الوزن بشكل مريح.</p><ul><li>حزام كتف مبطّن وقابل للتعديل</li><li>نسيج يسمح بمرور الهواء ومريح للاستخدام الطويل</li><li>عروة للإبهام تُبقي اليد في مكانها</li><li>تناسب الذراع اليمنى واليسرى</li></ul><p><strong>طريقة الارتداء:</strong> أدخل الساعد في الحمّالة بحيث يكون المرفق في الزاوية الخلفية، ومرّر الحزام حول الرقبة، ثم اضبطه بحيث تكون اليد أعلى قليلاً من المرفق.</p><p><strong>اختيار المقاس:</strong> قِس طول الساعد من المرفق حتى مفاصل الأصابع، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسلها يدوياً بماء فاتر واتركها تجف في الهواء.</p><p>استخدم الحمّالة وفق تعليمات طبيبك أو أخصائي العلاج الطبيعي.</p>",
+        "he": "<p>מתלה מבד רך ונושם שמחזיק את האמה ושומר על הזרוע צמודה לגוף. רצועת הכתף המרופדת מפזרת את המשקל בנוחות.</p><ul><li>רצועת כתף מרופדת ומתכווננת</li><li>בד נושם ונוח לשימוש ממושך</li><li>לולאת אגודל ששומרת על כף היד במקומה</li><li>מתאים ליד ימין וליד שמאל</li></ul><p><strong>אופן השימוש:</strong> מכניסים את האמה למתלה כשהמרפק בפינה האחורית, מעבירים את הרצועה סביב הצוואר ומכווננים כך שכף היד תהיה מעט גבוהה מהמרפק.</p><p><strong>בחירת מידה:</strong> מודדים את אורך האמה מהמרפק ועד פרקי האצבעות, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד במים פושרים וייבוש באוויר.</p><p>השתמשו במתלה בהתאם להנחיות הרופא או הפיזיותרפיסט.</p>",
+        "en": "<p>A sling made of soft, breathable fabric that holds the forearm and keeps the arm close to the body. The padded shoulder strap spreads the weight comfortably.</p><ul><li>Padded, adjustable shoulder strap</li><li>Breathable fabric that is comfortable for long wear</li><li>Thumb loop that keeps the hand in place</li><li>Fits either arm</li></ul><p><strong>How to wear:</strong> Slide the forearm into the sling with the elbow in the back corner, pass the strap around the neck, and adjust it so the hand is slightly higher than the elbow.</p><p><strong>Choosing a size:</strong> Measure the forearm from the elbow to the knuckles, and check the size guide.</p><p><strong>Care:</strong> Hand wash in lukewarm water and let it air dry.</p><p>Wear the sling as instructed by your doctor or physiotherapist.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس طول الساعد من المرفق حتى مفاصل الأصابع.</p><ul><li><strong>S:</strong> 28-33 سم</li><li><strong>M:</strong> 33-38 سم</li><li><strong>L:</strong> 38-43 سم</li></ul>",
+        "he": "<p>מודדים את אורך האמה מהמרפק ועד פרקי האצבעות.</p><ul><li><strong>S:</strong> 28-33 ס״מ</li><li><strong>M:</strong> 33-38 ס״מ</li><li><strong>L:</strong> 38-43 ס״מ</li></ul>",
+        "en": "<p>Measure the forearm from the elbow to the knuckles.</p><ul><li><strong>S:</strong> 28-33 cm</li><li><strong>M:</strong> 33-38 cm</li><li><strong>L:</strong> 38-43 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-NS-003",
+      "category": "neck-shoulder",
+      "type": "simple",
+      "price": 189,
+      "salePrice": 159,
+      "stock": 14,
+      "featured": true,
+      "name": {
+        "ar": "وسادة نوم من إسفنج الذاكرة لدعم الرقبة",
+        "he": "כרית שינה מספוג זיכרון לתמיכה בצוואר",
+        "en": "Contoured Memory Foam Pillow"
+      },
+      "short": {
+        "ar": "وسادة متموّجة من إسفنج الذاكرة تدعم الرأس والرقبة أثناء النوم على الظهر أو على الجانب.",
+        "he": "כרית גלית מספוג זיכרון שתומכת בראש ובצוואר בשינה על הגב או על הצד.",
+        "en": "A wave-shaped memory foam pillow that supports the head and neck when you sleep on your back or side."
+      },
+      "description": {
+        "ar": "<p>وسادة نوم بتصميم متموّج، من إسفنج الذاكرة (ميموري فوم) الذي يتكيّف مع شكل الرأس والرقبة. تدعم الرقبة أثناء النوم على الظهر أو على الجانب.</p><ul><li>إسفنج ذاكرة يتكيّف مع الرأس والرقبة</li><li>حافتان بارتفاعين مختلفين لتختار ما يريحك</li><li>غطاء يسمح بمرور الهواء، بسحّاب لنزعه وغسله</li><li>الأبعاد: نحو 60 سم طولاً و35 سم عرضاً</li></ul><p><strong>طريقة الاستخدام:</strong> ضع الوسادة بحيث تكون الحافة التي تفضّلها تحت رقبتك. قد تحتاج إلى بضع ليالٍ لتعتاد على الوسادة الجديدة.</p><p><strong>التنظيف والعناية:</strong> بعد إخراجها من العبوة، اتركها تتهوّى يوماً كاملاً. يمكن غسل الغطاء في الغسالة على حرارة 30 درجة مئوية. لا تغسل الإسفنج.</p><p>للحصول على نصيحة في اختيار ارتفاع الوسادة المناسب لك، استشر طبيباً أو أخصائي علاج طبيعي.</p>",
+        "he": "<p>כרית שינה בעיצוב גלי, מספוג זיכרון שמתאים את עצמו לצורת הראש והצוואר. היא תומכת בצוואר בשינה על הגב או על הצד.</p><ul><li>ספוג זיכרון שמתאים את עצמו לראש ולצוואר</li><li>שני צדדים בגבהים שונים, לבחירתכם</li><li>כיסוי נושם עם רוכסן, שאפשר להסיר לכביסה</li><li>מידות: כ־60 על 35 ס״מ</li></ul><p><strong>אופן השימוש:</strong> מניחים את הכרית כשהצד המועדף עליכם מתחת לצוואר. ייתכן שיידרשו כמה לילות כדי להתרגל לכרית חדשה.</p><p><strong>ניקוי ושמירה:</strong> לאחר הוצאה מהאריזה, מאווררים את הכרית במשך יום. את הכיסוי אפשר לכבס במכונה ב־30 מעלות. אין לכבס את הספוג.</p><p>לייעוץ בבחירת גובה הכרית המתאים לכם, פנו לרופא או לפיזיותרפיסט.</p>",
+        "en": "<p>A sleeping pillow with a wave-shaped contour, made of memory foam that adapts to the shape of your head and neck. It supports the neck when you sleep on your back or on your side.</p><ul><li>Memory foam that adapts to the head and neck</li><li>Two edges of different heights, so you can choose the one that feels right</li><li>Breathable cover with a zipper, removable for washing</li><li>Size: about 60 by 35 cm</li></ul><p><strong>How to use:</strong> Place the pillow with the edge you prefer under your neck. It may take a few nights to get used to a new pillow.</p><p><strong>Care:</strong> After unpacking, let the pillow air for a day. Machine wash the cover at 30°C. Do not wash the foam.</p><p>For advice on choosing the right pillow height, consult a doctor or physiotherapist.</p>"
+      }
+    },
+    {
+      "sku": "SMC-WR-001",
+      "category": "wrist-hand-elbow",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "price": 119,
+      "stock": 18,
+      "featured": true,
+      "name": {
+        "ar": "جبيرة رسغ بدعامة قابلة للنزع",
+        "he": "סד לשורש כף היד עם תומך נשלף",
+        "en": "Wrist Splint with Removable Stay"
+      },
+      "short": {
+        "ar": "جبيرة رسغ بدعامة ألمنيوم قابلة للنزع، تثبّت الرسغ في وضعية مستقرة وتترك الأصابع حرة.",
+        "he": "סד לשורש כף היד עם תומך אלומיניום נשלף, שמחזיק את שורש כף היד במנח יציב ומשאיר את האצבעות חופשיות.",
+        "en": "A wrist splint with a removable aluminum stay that holds the wrist in a steady position while the fingers stay free."
+      },
+      "description": {
+        "ar": "<p>جبيرة رسغ من نسيج يسمح بمرور الهواء، مع دعامة من الألمنيوم في جهة راحة اليد. تثبّت الدعامة الرسغ في وضعية مستقرة، بينما تبقى الأصابع والإبهام حرة لأداء المهام اليومية.</p><ul><li>دعامة ألمنيوم قابلة للنزع ويمكن تشكيلها بلطف</li><li>ثلاثة أحزمة قابلة للتعديل لملاءمة ثابتة</li><li>نسيج يسمح بمرور الهواء مع بطانة ناعمة</li><li>مصمّمة لتناسب اليد اليمنى واليسرى</li></ul><p><strong>طريقة الارتداء:</strong> أدخل يدك في الجبيرة بحيث تكون الدعامة في جهة راحة اليد، ثم أغلق الأحزمة بدءاً بحزام الرسغ، بشدّ ثابت لا يضغط.</p><p><strong>اختيار المقاس:</strong> قِس محيط الرسغ، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> أخرج الدعامة، واغسل الجبيرة يدوياً بماء فاتر واتركها تجف في الهواء قبل إعادة الدعامة.</p><p>يمكن للطبيب أو أخصائي العلاج الطبيعي أن ينصحك إن كانت جبيرة الرسغ مناسبة لك وإلى متى ترتديها.</p>",
+        "he": "<p>סד לשורש כף היד מבד נושם, עם תומך אלומיניום בצד כף היד. התומך מחזיק את שורש כף היד במנח יציב, והאצבעות והאגודל נשארים חופשיים למטלות היומיום.</p><ul><li>תומך אלומיניום נשלף שאפשר לעצב בעדינות</li><li>שלוש רצועות מתכווננות להתאמה יציבה</li><li>בד נושם עם בטנה רכה</li><li>מתאים ליד ימין וליד שמאל</li></ul><p><strong>אופן השימוש:</strong> משחילים את כף היד לתוך הסד כשהתומך בצד כף היד, וסוגרים את הרצועות, החל מהרצועה שבשורש כף היד, בהידוק יציב שאינו לוחץ.</p><p><strong>בחירת מידה:</strong> מודדים את היקף שורש כף היד, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> מוציאים את התומך, מכבסים את הסד ביד במים פושרים ומייבשים באוויר לפני שמחזירים את התומך.</p><p>רופא או פיזיותרפיסט יוכלו להמליץ אם סד לשורש כף היד מתאים לכם וכמה זמן ללבוש אותו.</p>",
+        "en": "<p>A wrist splint made of breathable fabric, with an aluminum stay on the palm side. The stay holds the wrist in a steady position, while the fingers and thumb stay free for everyday tasks.</p><ul><li>Removable aluminum stay that can be gently shaped</li><li>Three adjustable straps for a secure fit</li><li>Breathable fabric with a soft lining</li><li>Designed to fit either hand</li></ul><p><strong>How to wear:</strong> Slide your hand into the splint with the stay on the palm side, then fasten the straps, starting with the one at the wrist, firmly but without pressing.</p><p><strong>Choosing a size:</strong> Measure around the wrist, and check the size guide.</p><p><strong>Care:</strong> Take out the stay, hand wash the splint in lukewarm water and let it air dry before putting the stay back.</p><p>A doctor or physiotherapist can advise you on whether a wrist splint suits you and how long to wear it.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس محيط الرسغ.</p><ul><li><strong>S:</strong> 13-15 سم</li><li><strong>M:</strong> 15-17 سم</li><li><strong>L:</strong> 17-19 سم</li></ul>",
+        "he": "<p>מודדים את היקף שורש כף היד.</p><ul><li><strong>S:</strong> 13-15 ס״מ</li><li><strong>M:</strong> 15-17 ס״מ</li><li><strong>L:</strong> 17-19 ס״מ</li></ul>",
+        "en": "<p>Measure around the wrist.</p><ul><li><strong>S:</strong> 13-15 cm</li><li><strong>M:</strong> 15-17 cm</li><li><strong>L:</strong> 17-19 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-WR-002",
+      "category": "wrist-hand-elbow",
+      "type": "simple",
+      "price": 109,
+      "stock": 15,
+      "featured": false,
+      "name": {
+        "ar": "دعامة الإبهام",
+        "he": "סד אגודל",
+        "en": "Thumb Support"
+      },
+      "short": {
+        "ar": "دعامة للإبهام مزوّدة بشريحة مرنة، تحافظ على ثبات الإبهام وتترك باقي الأصابع حرة.",
+        "he": "סד אגודל עם תומך גמיש ששומר על יציבות האגודל ומשאיר את שאר האצבעות חופשיות.",
+        "en": "A thumb support with a flexible stay that keeps the thumb stable while the other fingers stay free."
+      },
+      "description": {
+        "ar": "<p>دعامة تلتفّ حول الإبهام والرسغ، مع شريحة مرنة على امتداد الإبهام. تحافظ على ثبات الإبهام أثناء المهام اليومية، بينما تبقى باقي الأصابع حرة الحركة.</p><ul><li>شريحة مرنة على امتداد الإبهام للثبات</li><li>أحزمة لاصقة قابلة للتعديل</li><li>نسيج ناعم يسمح بمرور الهواء</li><li>مقاس واحد يناسب محيط رسغ 14-20 سم تقريباً، ويناسب اليد اليمنى واليسرى</li></ul><p><strong>طريقة الارتداء:</strong> أدخل الإبهام في الكمّ المخصص له، ثم لُفّ الدعامة حول الرسغ وأغلق الأحزمة بشدّ ثابت ومريح.</p><p><strong>التنظيف والعناية:</strong> أخرج الشريحة قبل الغسل، واغسل الدعامة يدوياً بماء فاتر واتركها تجف في الهواء.</p><p>ننصح باستشارة طبيب أو أخصائي علاج طبيعي قبل البدء باستخدام دعامة الإبهام.</p>",
+        "he": "<p>סד שעוטף את האגודל ואת שורש כף היד, עם תומך גמיש לאורך האגודל. הוא שומר על יציבות האגודל במטלות היומיום, ושאר האצבעות נשארות חופשיות לתנועה.</p><ul><li>תומך גמיש לאורך האגודל ליציבות</li><li>רצועות סקוטש מתכווננות</li><li>בד רך ונושם</li><li>מידה אחת שמתאימה להיקף שורש כף יד של כ־14-20 ס״מ, ליד ימין וליד שמאל</li></ul><p><strong>אופן השימוש:</strong> משחילים את האגודל לשרוול האגודל, עוטפים את הסד סביב שורש כף היד וסוגרים את הרצועות בהידוק יציב ונוח.</p><p><strong>ניקוי ושמירה:</strong> מוציאים את התומך לפני הכביסה, מכבסים ביד במים פושרים ומייבשים באוויר.</p><p>מומלץ להתייעץ עם רופא או פיזיותרפיסט לפני תחילת השימוש בסד אגודל.</p>",
+        "en": "<p>A support that wraps around the thumb and wrist, with a flexible stay along the thumb. It keeps the thumb stable during daily tasks, while the other fingers stay free to move.</p><ul><li>Flexible stay along the thumb for stability</li><li>Adjustable hook-and-loop straps</li><li>Soft, breathable fabric</li><li>One size fits wrist circumferences of about 14-20 cm, on either hand</li></ul><p><strong>How to wear:</strong> Slide the thumb into the thumb sleeve, wrap the support around the wrist and fasten the straps firmly but comfortably.</p><p><strong>Care:</strong> Take out the stay before washing, hand wash in lukewarm water and let it air dry.</p><p>We recommend consulting a doctor or physiotherapist before you start wearing a thumb support.</p>"
+      }
+    },
+    {
+      "sku": "SMC-WR-003",
+      "category": "wrist-hand-elbow",
+      "type": "simple",
+      "price": 59,
+      "stock": 25,
+      "featured": false,
+      "name": {
+        "ar": "حزام المرفق",
+        "he": "רצועת מרפק",
+        "en": "Elbow Strap"
+      },
+      "short": {
+        "ar": "حزام يُلبس على الساعد أسفل المرفق مباشرة، مع وسادة تمنح ضغطاً خفيفاً ومركّزاً.",
+        "he": "רצועה שנלבשת על האמה ממש מתחת למרפק, עם כרית שמפעילה לחץ קל וממוקד.",
+        "en": "A strap worn on the forearm just below the elbow, with a pad that applies light, focused pressure."
+      },
+      "description": {
+        "ar": "<p>حزام خفيف يُلبس على الجزء العلوي من الساعد، أسفل المرفق مباشرة. تمنح وسادة ناعمة ضغطاً مركّزاً على عضلات الساعد، ويترك الحزام المرفق حر الحركة.</p><ul><li>وسادة ناعمة لضغط مركّز</li><li>إغلاق لاصق لسهولة الضبط</li><li>خفيف ومريح أثناء العمل والرياضة</li><li>مقاس واحد يناسب محيط ساعد 22-34 سم تقريباً، ويناسب الذراع اليمنى واليسرى</li></ul><p><strong>طريقة الارتداء:</strong> ضع الحزام على بُعد إصبعين تقريباً أسفل المرفق، بحيث تكون الوسادة على عضلات الساعد، وأغلقه بشدّ ثابت ومريح.</p><p><strong>التنظيف والعناية:</strong> اغسله يدوياً بماء فاتر واتركه يجف في الهواء.</p><p>استشر طبيباً أو أخصائي علاج طبيعي لمعرفة ما إذا كان حزام المرفق مناسباً لك.</p>",
+        "he": "<p>רצועה קלה שנלבשת על החלק העליון של האמה, ממש מתחת למרפק. כרית רכה מפעילה לחץ ממוקד על שרירי האמה, והרצועה משאירה את המרפק חופשי לתנועה.</p><ul><li>כרית רכה ללחץ ממוקד</li><li>סגירת סקוטש לכוונון קל</li><li>קלה ונוחה בעבודה ובספורט</li><li>מידה אחת שמתאימה להיקף אמה של כ־22-34 ס״מ, ליד ימין וליד שמאל</li></ul><p><strong>אופן השימוש:</strong> ממקמים את הרצועה במרחק של כשתי אצבעות מתחת למרפק, כשהכרית על שרירי האמה, וסוגרים בהידוק יציב ונוח.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד במים פושרים וייבוש באוויר.</p><p>התייעצו עם רופא או פיזיותרפיסט אם רצועת מרפק מתאימה לכם.</p>",
+        "en": "<p>A light strap worn on the upper forearm, just below the elbow. A soft pad applies focused pressure on the forearm muscles, and the strap leaves the elbow free to move.</p><ul><li>Soft pad for focused pressure</li><li>Hook-and-loop fastening for easy adjustment</li><li>Light and comfortable during work and sport</li><li>One size fits forearm circumferences of about 22-34 cm, on either arm</li></ul><p><strong>How to wear:</strong> Place the strap about two finger widths below the elbow, with the pad on the forearm muscles, and fasten it firmly but comfortably.</p><p><strong>Care:</strong> Hand wash in lukewarm water and let it air dry.</p><p>Ask a doctor or physiotherapist whether an elbow strap is suitable for you.</p>"
+      }
+    },
+    {
+      "sku": "SMC-IN-001",
+      "category": "insoles",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 89,
+      "stock": 35,
+      "featured": true,
+      "name": {
+        "ar": "نعال داخلية من الجل",
+        "he": "מדרסי ג׳ל",
+        "en": "Gel Comfort Insoles"
+      },
+      "short": {
+        "ar": "نعال داخلية بطول القدم كاملاً مع طبقة جل ناعمة تبطّن كل خطوة، للأحذية اليومية والرياضية.",
+        "he": "מדרסים לכל אורך כף הרגל עם שכבת ג׳ל רכה שמרפדת כל צעד, לנעלי יומיום ולנעלי ספורט.",
+        "en": "Full-length insoles with a soft gel layer that cushions every step, for everyday and sports shoes."
+      },
+      "description": {
+        "ar": "<p>نعال داخلية بطول القدم كاملاً، مع طبقة جل ناعمة وسطح من نسيج يسمح بمرور الهواء. تبطّن كل خطوة وتمتص الصدمات، لراحة أكبر أثناء المشي أو الوقوف لساعات طويلة.</p><ul><li>طبقة جل ناعمة تبطّن وتمتص الصدمات</li><li>سطح من نسيج يسمح بمرور الهواء</li><li>سماكة رقيقة تناسب معظم الأحذية</li><li>يمكن قصّها على امتداد الخطوط المطبوعة لملاءمة دقيقة</li></ul><p><strong>طريقة الاستخدام:</strong> أخرج النعل الداخلي الأصلي من الحذاء إن وُجد، واستخدمه نموذجاً لقصّ النعال الجديدة، ثم ضعها في الحذاء بحيث يكون جانب الجل إلى الأسفل.</p><p><strong>اختيار المقاس:</strong> المقاسات حسب مقاس الحذاء، ويمكن قصّها لتناسب حذاءك. راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> امسحها بقطعة قماش رطبة واتركها تجف في الهواء. لا تغسلها في الغسالة.</p><p>إذا كنت تبحث عن دعم أكثر تخصصاً لقدميك، فاستشر طبيباً أو أخصائي علاج طبيعي.</p>",
+        "he": "<p>מדרסים לכל אורך כף הרגל, עם שכבת ג׳ל רכה וציפוי בד נושם. הם מרפדים כל צעד ובולמים זעזועים, לנוחות רבה יותר בהליכה או בעמידה ממושכת.</p><ul><li>שכבת ג׳ל רכה שמרפדת ובולמת זעזועים</li><li>ציפוי בד נושם</li><li>פרופיל דק שנכנס לרוב הנעליים</li><li>אפשר לגזור לאורך הקווים המסומנים להתאמה מדויקת</li></ul><p><strong>אופן השימוש:</strong> מוציאים את המדרס המקורי מהנעל, אם יש, ומשתמשים בו כתבנית לגזירת המדרסים החדשים. מניחים אותם בנעליים כשצד הג׳ל למטה.</p><p><strong>בחירת מידה:</strong> המידות לפי מידת הנעליים, ואפשר לגזור להתאמה. פרטים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> מנגבים במטלית לחה ומייבשים באוויר. אין לכבס במכונה.</p><p>אם אתם מחפשים תמיכה ממוקדת יותר לכף הרגל, התייעצו עם רופא או פיזיותרפיסט.</p>",
+        "en": "<p>Full-length insoles with a soft gel layer and a breathable fabric top. They cushion every step and absorb impact, for more comfort when you walk or stand for long hours.</p><ul><li>Soft gel layer that cushions and absorbs impact</li><li>Breathable fabric top</li><li>Thin profile that fits most shoes</li><li>Can be trimmed along the printed lines for an exact fit</li></ul><p><strong>How to use:</strong> Take out the original insole of the shoe, if it has one, and use it as a template to trim the new insoles. Place them in the shoes with the gel side down.</p><p><strong>Choosing a size:</strong> Sizes are based on shoe size, and the insoles can be trimmed to fit. See the size guide.</p><p><strong>Care:</strong> Wipe with a damp cloth and let them air dry. Do not machine wash.</p><p>If you are looking for more specific foot support, consult a doctor or physiotherapist.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>اختر حسب مقاس حذائك المعتاد. يمكن قصّ النعال لملاءمة دقيقة.</p><ul><li><strong>S:</strong> مقاسات الأحذية 35-37</li><li><strong>M:</strong> مقاسات الأحذية 38-40</li><li><strong>L:</strong> مقاسات الأحذية 41-43</li><li><strong>XL:</strong> مقاسات الأحذية 44-46</li></ul>",
+        "he": "<p>בוחרים לפי מידת הנעליים הרגילה שלכם. אפשר לגזור את המדרסים להתאמה מדויקת.</p><ul><li><strong>S:</strong> מידות נעליים 35-37</li><li><strong>M:</strong> מידות נעליים 38-40</li><li><strong>L:</strong> מידות נעליים 41-43</li><li><strong>XL:</strong> מידות נעליים 44-46</li></ul>",
+        "en": "<p>Choose by your usual shoe size. The insoles can be trimmed for an exact fit.</p><ul><li><strong>S:</strong> shoe sizes 35-37</li><li><strong>M:</strong> shoe sizes 38-40</li><li><strong>L:</strong> shoe sizes 41-43</li><li><strong>XL:</strong> shoe sizes 44-46</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-IN-002",
+      "category": "insoles",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 159,
+      "salePrice": 139,
+      "stock": 20,
+      "featured": false,
+      "name": {
+        "ar": "نعال داخلية داعمة لقوس القدم",
+        "he": "מדרסים עם תמיכה בקשת כף הרגל",
+        "en": "Arch Support Insoles"
+      },
+      "short": {
+        "ar": "نعال داخلية بدعامة شبه صلبة لقوس القدم وتجويف عميق للكعب، تساعد على تثبيت القدم وتوزيع الضغط على باطنها.",
+        "he": "מדרסים עם תמיכה חצי קשיחה בקשת ושקע עקב עמוק, שעוזרים לייצב את כף הרגל ולפזר את הלחץ על פני כף הרגל.",
+        "en": "Insoles with a semi-rigid arch support and a deep heel cup that help keep the foot stable and spread pressure across the sole."
+      },
+      "description": {
+        "ar": "<p>نعال داخلية بدعامة مدمجة شبه صلبة لقوس القدم وتجويف عميق للكعب. تساعد على تثبيت القدم وتوزيع الضغط بشكل أكثر توازناً على باطن القدم، مع طبقة تبطين تحت مقدّمة القدم للراحة.</p><ul><li>دعامة شبه صلبة لقوس القدم</li><li>تجويف عميق للكعب للثبات</li><li>تبطين تحت مقدّمة القدم</li><li>يمكن قصّها عند منطقة الأصابع لملاءمة أفضل</li></ul><p><strong>طريقة الاستخدام:</strong> أخرج النعل الداخلي الأصلي من الحذاء وضع النعال الجديدة مكانه. ارتدها في البداية ساعة إلى ساعتين يومياً، ثم زِد المدة تدريجياً خلال أسبوع أو أسبوعين.</p><p><strong>اختيار المقاس:</strong> المقاسات حسب مقاس الحذاء. راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> امسحها بقطعة قماش رطبة واتركها تجف في الهواء بعيداً عن مصادر الحرارة.</p><p>تختلف القدم من شخص لآخر، لذلك ننصح باستشارة طبيب أو أخصائي علاج طبيعي للتأكد من أن هذه النعال مناسبة لك.</p>",
+        "he": "<p>מדרסים עם תמיכה מובנית וחצי קשיחה בקשת כף הרגל ושקע עקב עמוק. הם עוזרים לייצב את כף הרגל ולפזר את הלחץ באופן אחיד יותר על פני כף הרגל, עם שכבת ריפוד מתחת לחלק הקדמי של כף הרגל לנוחות.</p><ul><li>תמיכה חצי קשיחה בקשת</li><li>שקע עקב עמוק ליציבות</li><li>ריפוד מתחת לחלק הקדמי של כף הרגל</li><li>אפשר לגזור באזור האצבעות להתאמה טובה יותר</li></ul><p><strong>אופן השימוש:</strong> מוציאים את המדרס המקורי מהנעל ומניחים את המדרסים החדשים במקומו. בהתחלה נועלים אותם שעה עד שעתיים ביום, ומאריכים את הזמן בהדרגה במשך שבוע או שבועיים.</p><p><strong>בחירת מידה:</strong> המידות לפי מידת הנעליים. פרטים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> מנגבים במטלית לחה ומייבשים באוויר, הרחק ממקור חום.</p><p>כפות הרגליים שונות מאדם לאדם, ולכן מומלץ להתייעץ עם רופא או פיזיותרפיסט כדי לוודא שהמדרסים מתאימים לכם.</p>",
+        "en": "<p>Insoles with a built-in, semi-rigid arch support and a deep heel cup. They help keep the foot stable and spread pressure more evenly across the sole, with a cushioned layer under the front of the foot for comfort.</p><ul><li>Semi-rigid arch support</li><li>Deep heel cup for stability</li><li>Cushioning under the front of the foot</li><li>Can be trimmed at the toe area for a better fit</li></ul><p><strong>How to use:</strong> Take out the original insole of the shoe and put the new insoles in its place. Wear them for 1-2 hours a day at first, and add time gradually over a week or two.</p><p><strong>Choosing a size:</strong> Sizes are based on shoe size. See the size guide.</p><p><strong>Care:</strong> Wipe with a damp cloth and let them air dry, away from direct heat.</p><p>Feet differ from person to person, so we recommend consulting a doctor or physiotherapist to make sure these insoles are right for you.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>اختر حسب مقاس حذائك المعتاد. يمكن قصّ النعال لملاءمة دقيقة.</p><ul><li><strong>S:</strong> مقاسات الأحذية 35-37</li><li><strong>M:</strong> مقاسات الأحذية 38-40</li><li><strong>L:</strong> مقاسات الأحذية 41-43</li><li><strong>XL:</strong> مقاسات الأحذية 44-46</li></ul>",
+        "he": "<p>בוחרים לפי מידת הנעליים הרגילה שלכם. אפשר לגזור את המדרסים להתאמה מדויקת.</p><ul><li><strong>S:</strong> מידות נעליים 35-37</li><li><strong>M:</strong> מידות נעליים 38-40</li><li><strong>L:</strong> מידות נעליים 41-43</li><li><strong>XL:</strong> מידות נעליים 44-46</li></ul>",
+        "en": "<p>Choose by your usual shoe size. The insoles can be trimmed for an exact fit.</p><ul><li><strong>S:</strong> shoe sizes 35-37</li><li><strong>M:</strong> shoe sizes 38-40</li><li><strong>L:</strong> shoe sizes 41-43</li><li><strong>XL:</strong> shoe sizes 44-46</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-CS-001",
+      "category": "compression-stockings",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 129,
+      "stock": 24,
+      "featured": true,
+      "name": {
+        "ar": "جوارب ضاغطة من الدرجة 1 حتى الركبة",
+        "he": "גרבי לחץ דרגה 1 עד הברך",
+        "en": "Compression Stockings, Class 1, Knee-High"
+      },
+      "short": {
+        "ar": "جوارب حتى الركبة بضغط متدرّج خفيف، مريحة في الأيام الطويلة من الوقوف أو الجلوس أو السفر.",
+        "he": "גרבי ברך עם לחץ מדורג קל, נוחים לימים ארוכים של עמידה, ישיבה או נסיעות.",
+        "en": "Knee-high stockings with light graduated compression, comfortable for long days of standing, sitting or travel."
+      },
+      "description": {
+        "ar": "<p>جوارب ضاغطة حتى الركبة بضغط متدرّج خفيف يبلغ 18-21 ملم زئبقي: يكون الضغط في أقصاه عند الكاحل ثم يقلّ تدريجياً نحو الأعلى. مصنوعة من حياكة ناعمة تسمح بمرور الهواء ومريحة للارتداء اليومي.</p><ul><li>ضغط متدرّج من الدرجة 1، بقوة 18-21 ملم زئبقي</li><li>حياكة ناعمة تسمح بمرور الهواء</li><li>كعب وأصابع مقوّاة</li><li>حافة علوية مريحة تبقى في مكانها دون أن تضغط</li></ul><p><strong>طريقة الارتداء:</strong> البس الجوارب في الصباح. اقلب الجورب إلى الداخل حتى منطقة الكعب، وأدخل قدمك، ثم اسحبه تدريجياً إلى أعلى الساق وسوِّه. لا تثنِ الحافة العلوية.</p><p><strong>اختيار المقاس:</strong> قِس محيط الكاحل عند أضيق نقطة ومحيط ربلة الساق عند أعرض نقطة، ويُفضَّل القياس في الصباح، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسلها يدوياً أو في الغسالة داخل كيس غسيل على حرارة حتى 40 درجة مئوية دون منعّم أقمشة، وجففها على سطح مستوٍ بعيداً عن مصادر الحرارة.</p><p>ننصح باستشارة الطبيب قبل البدء بارتداء الجوارب الضاغطة، للتأكد من أن درجة الضغط والمقاس مناسبان لك.</p>",
+        "he": "<p>גרבי לחץ עד הברך עם לחץ מדורג קל של 18-21 מ״מ כספית: הלחץ חזק ביותר בקרסול ופוחת בהדרגה כלפי מעלה. עשויים מסריגה רכה ונושמת שנוחה ללבישה יומיומית.</p><ul><li>לחץ מדורג בדרגה 1, 18-21 מ״מ כספית</li><li>סריגה רכה ונושמת</li><li>עקב ואצבעות מחוזקים</li><li>שוליים עליונים נוחים שנשארים במקום בלי ללחוץ</li></ul><p><strong>אופן השימוש:</strong> לובשים את הגרביים בבוקר. הופכים את הגרב לצד הפנימי עד לאזור העקב, משחילים את כף הרגל, ואז מגלגלים את הגרב בהדרגה במעלה הרגל ומיישרים אותו. אין לקפל את השוליים העליונים.</p><p><strong>בחירת מידה:</strong> מודדים את היקף הקרסול בנקודה הצרה ביותר ואת היקף השוק בנקודה הרחבה ביותר, רצוי בבוקר, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד או בשקית כביסה במכונה עד 40 מעלות, בלי מרכך כביסה, וייבוש על משטח ישר הרחק ממקור חום.</p><p>מומלץ להתייעץ עם רופא לפני תחילת השימוש בגרבי לחץ, כדי לוודא שדרגת הלחץ והמידה מתאימות לכם.</p>",
+        "en": "<p>Knee-high compression stockings with light graduated compression of 18-21 mmHg: the pressure is strongest at the ankle and gradually decreases up the leg. Made of a soft, breathable knit that is comfortable for everyday wear.</p><ul><li>Class 1 graduated compression, 18-21 mmHg</li><li>Soft, breathable knit</li><li>Reinforced heel and toe</li><li>Comfortable top band that stays in place without pinching</li></ul><p><strong>How to wear:</strong> Put the stockings on in the morning. Turn the stocking inside out down to the heel, slip your foot in, then roll it gradually up the leg and smooth it out. Do not fold over the top band.</p><p><strong>Choosing a size:</strong> Measure the ankle at its narrowest point and the calf at its widest point, preferably in the morning, and check the size guide.</p><p><strong>Care:</strong> Wash by hand or in a laundry bag at up to 40°C without fabric softener, and dry flat away from direct heat.</p><p>We recommend consulting a doctor before you start wearing compression stockings, to make sure the compression class and size are right for you.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس في الصباح: الكاحل عند أضيق نقطة، وربلة الساق عند أعرض نقطة. إذا وقعت قياساتك في مقاسين مختلفين، فتواصل معنا وسنساعدك في الاختيار.</p><ul><li><strong>S:</strong> الكاحل 18-21 سم، ربلة الساق 29-35 سم</li><li><strong>M:</strong> الكاحل 21-24 سم، ربلة الساق 32-39 سم</li><li><strong>L:</strong> الكاحل 24-27 سم، ربلة الساق 35-43 سم</li><li><strong>XL:</strong> الكاحل 27-30 سم، ربلة الساق 38-47 سم</li></ul>",
+        "he": "<p>מודדים בבוקר: את הקרסול בנקודה הצרה ביותר ואת השוק בנקודה הרחבה ביותר. אם המידות שלכם מתאימות לשתי מידות שונות, פנו אלינו ונעזור לכם לבחור.</p><ul><li><strong>S:</strong> קרסול 18-21 ס״מ, שוק 29-35 ס״מ</li><li><strong>M:</strong> קרסול 21-24 ס״מ, שוק 32-39 ס״מ</li><li><strong>L:</strong> קרסול 24-27 ס״מ, שוק 35-43 ס״מ</li><li><strong>XL:</strong> קרסול 27-30 ס״מ, שוק 38-47 ס״מ</li></ul>",
+        "en": "<p>Measure in the morning: the ankle at its narrowest point and the calf at its widest point. If your measurements fall into different sizes, contact us and we will help you choose.</p><ul><li><strong>S:</strong> ankle 18-21 cm, calf 29-35 cm</li><li><strong>M:</strong> ankle 21-24 cm, calf 32-39 cm</li><li><strong>L:</strong> ankle 24-27 cm, calf 35-43 cm</li><li><strong>XL:</strong> ankle 27-30 cm, calf 38-47 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-CS-002",
+      "category": "compression-stockings",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 229,
+      "stock": 14,
+      "featured": false,
+      "name": {
+        "ar": "جوارب ضاغطة من الدرجة 2 حتى الركبة",
+        "he": "גרבי לחץ דרגה 2 עד הברך",
+        "en": "Compression Stockings, Class 2, Knee-High"
+      },
+      "short": {
+        "ar": "جوارب حتى الركبة بضغط متدرّج متوسط (الدرجة 2)، تُرتدى عادة بتوصية من الطبيب.",
+        "he": "גרבי ברך עם לחץ מדורג בינוני (דרגה 2), שנלבשים בדרך כלל בהמלצת רופא.",
+        "en": "Knee-high stockings with medium graduated compression (class 2), usually worn on a doctor's recommendation."
+      },
+      "description": {
+        "ar": "<p>جوارب ضاغطة حتى الركبة بضغط متدرّج متوسط يبلغ 23-32 ملم زئبقي. يكون الضغط في أقصاه عند الكاحل ثم يقلّ تدريجياً نحو الركبة. وتُرتدى الجوارب الضاغطة من الدرجة 2 عادة بتوصية من الطبيب.</p><ul><li>ضغط متدرّج من الدرجة 2، بقوة 23-32 ملم زئبقي</li><li>حياكة متينة تسمح بمرور الهواء</li><li>كعب وأصابع مقوّاة</li><li>حافة علوية ناعمة تبقى في مكانها</li></ul><p><strong>طريقة الارتداء:</strong> البس الجوارب في الصباح. اقلب الجورب إلى الداخل حتى منطقة الكعب، وأدخل قدمك، ثم اسحبه تدريجياً إلى أعلى الساق. قد يسهّل ارتداء قفازات مطاطية تسوية النسيج. لا تثنِ الحافة العلوية.</p><p><strong>اختيار المقاس:</strong> قِس في الصباح محيط الكاحل عند أضيق نقطة ومحيط ربلة الساق عند أعرض نقطة، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسلها يدوياً أو في الغسالة داخل كيس غسيل على حرارة حتى 40 درجة مئوية دون منعّم أقمشة، وجففها على سطح مستوٍ بعيداً عن مصادر الحرارة. يساعد غسلها بعد كل استخدام على الحفاظ على مرونتها.</p><p>يُرجى استشارة الطبيب قبل استخدام الجوارب الضاغطة من الدرجة 2، ويمكنه أيضاً مساعدتك في اختيار الطول والمقاس المناسبين.</p>",
+        "he": "<p>גרבי לחץ עד הברך עם לחץ מדורג בינוני של 23-32 מ״מ כספית. הלחץ חזק ביותר בקרסול ופוחת בהדרגה לכיוון הברך. גרבי לחץ בדרגה 2 נלבשים בדרך כלל בהמלצת רופא.</p><ul><li>לחץ מדורג בדרגה 2, 23-32 מ״מ כספית</li><li>סריגה עמידה ונושמת</li><li>עקב ואצבעות מחוזקים</li><li>שוליים עליונים רכים שנשארים במקום</li></ul><p><strong>אופן השימוש:</strong> לובשים את הגרביים בבוקר. הופכים את הגרב לצד הפנימי עד לאזור העקב, משחילים את כף הרגל ומגלגלים את הגרב בהדרגה במעלה הרגל. כפפות גומי יכולות להקל על יישור הבד. אין לקפל את השוליים העליונים.</p><p><strong>בחירת מידה:</strong> מודדים בבוקר את היקף הקרסול בנקודה הצרה ביותר ואת היקף השוק בנקודה הרחבה ביותר, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד או בשקית כביסה במכונה עד 40 מעלות, בלי מרכך כביסה, וייבוש על משטח ישר הרחק ממקור חום. כביסה אחרי כל לבישה עוזרת לגרביים לשמור על הגמישות שלהם.</p><p>התייעצו עם רופא לפני השימוש בגרבי לחץ בדרגה 2. הרופא יוכל גם לעזור לכם לבחור את האורך והמידה המתאימים.</p>",
+        "en": "<p>Knee-high compression stockings with medium graduated compression of 23-32 mmHg. The pressure is strongest at the ankle and gradually decreases towards the knee. Class 2 stockings are usually worn on a doctor's recommendation.</p><ul><li>Class 2 graduated compression, 23-32 mmHg</li><li>Durable, breathable knit</li><li>Reinforced heel and toe</li><li>Soft top band that stays in place</li></ul><p><strong>How to wear:</strong> Put the stockings on in the morning. Turn the stocking inside out down to the heel, slip your foot in and roll it gradually up the leg. Rubber gloves can make it easier to smooth out the fabric. Do not fold over the top band.</p><p><strong>Choosing a size:</strong> Measure the ankle at its narrowest point and the calf at its widest point in the morning, and check the size guide.</p><p><strong>Care:</strong> Wash by hand or in a laundry bag at up to 40°C without fabric softener, and dry flat away from direct heat. Washing after each wear helps the stockings keep their elasticity.</p><p>Please consult your doctor before using class 2 compression stockings. Your doctor can also help you choose the right length and size.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس في الصباح: الكاحل عند أضيق نقطة، وربلة الساق عند أعرض نقطة. إذا وقعت قياساتك في مقاسين مختلفين، فتواصل معنا وسنساعدك في الاختيار.</p><ul><li><strong>S:</strong> الكاحل 18-21 سم، ربلة الساق 29-35 سم</li><li><strong>M:</strong> الكاحل 21-24 سم، ربلة الساق 32-39 سم</li><li><strong>L:</strong> الكاحل 24-27 سم، ربلة الساق 35-43 سم</li><li><strong>XL:</strong> الكاحل 27-30 سم، ربلة الساق 38-47 سم</li></ul>",
+        "he": "<p>מודדים בבוקר: את הקרסול בנקודה הצרה ביותר ואת השוק בנקודה הרחבה ביותר. אם המידות שלכם מתאימות לשתי מידות שונות, פנו אלינו ונעזור לכם לבחור.</p><ul><li><strong>S:</strong> קרסול 18-21 ס״מ, שוק 29-35 ס״מ</li><li><strong>M:</strong> קרסול 21-24 ס״מ, שוק 32-39 ס״מ</li><li><strong>L:</strong> קרסול 24-27 ס״מ, שוק 35-43 ס״מ</li><li><strong>XL:</strong> קרסול 27-30 ס״מ, שוק 38-47 ס״מ</li></ul>",
+        "en": "<p>Measure in the morning: the ankle at its narrowest point and the calf at its widest point. If your measurements fall into different sizes, contact us and we will help you choose.</p><ul><li><strong>S:</strong> ankle 18-21 cm, calf 29-35 cm</li><li><strong>M:</strong> ankle 21-24 cm, calf 32-39 cm</li><li><strong>L:</strong> ankle 24-27 cm, calf 35-43 cm</li><li><strong>XL:</strong> ankle 27-30 cm, calf 38-47 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-CS-003",
+      "category": "compression-stockings",
+      "type": "variable",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "price": 289,
+      "stock": 10,
+      "featured": false,
+      "name": {
+        "ar": "جوارب ضاغطة من الدرجة 2 حتى الفخذ",
+        "he": "גרבי לחץ דרגה 2 עד הירך",
+        "en": "Compression Stockings, Class 2, Thigh-High"
+      },
+      "short": {
+        "ar": "جوارب ضاغطة من الدرجة 2 حتى الفخذ، بشريط سيليكون يثبّتها في مكانها، تُرتدى عادة بتوصية من الطبيب.",
+        "he": "גרבי לחץ בדרגה 2 עד הירך, עם פס סיליקון ששומר עליהם במקום, שנלבשים בדרך כלל בהמלצת רופא.",
+        "en": "Thigh-high class 2 compression stockings with a silicone band that keeps them in place, usually worn on a doctor's recommendation."
+      },
+      "description": {
+        "ar": "<p>جوارب ضاغطة حتى الفخذ بضغط متدرّج متوسط يبلغ 23-32 ملم زئبقي، يكون في أقصاه عند الكاحل ثم يقلّ تدريجياً نحو الأعلى. يثبّتها شريط سيليكون في الأعلى دون الحاجة إلى حمّالة جوارب. وتُرتدى الجوارب الضاغطة من الدرجة 2 عادة بتوصية من الطبيب.</p><ul><li>ضغط متدرّج من الدرجة 2، بقوة 23-32 ملم زئبقي</li><li>شريط سيليكون للتثبيت في الأعلى</li><li>حياكة متينة تسمح بمرور الهواء</li><li>كعب وأصابع مقوّاة</li></ul><p><strong>طريقة الارتداء:</strong> البس الجوارب في الصباح. اقلب الجورب إلى الداخل حتى منطقة الكعب، وأدخل قدمك، ثم اسحبه تدريجياً حتى الفخذ مع تسوية النسيج. تأكد من أن شريط السيليكون مستوٍ على البشرة.</p><p><strong>اختيار المقاس:</strong> قِس في الصباح محيط الكاحل عند أضيق نقطة، ومحيط ربلة الساق والفخذ عند أعرض نقطة، ثم راجع جدول المقاسات.</p><p><strong>التنظيف والعناية:</strong> اغسلها يدوياً أو في الغسالة داخل كيس غسيل على حرارة حتى 40 درجة مئوية دون منعّم أقمشة، وجففها على سطح مستوٍ بعيداً عن مصادر الحرارة. أبعِد شريط السيليكون عن الكريمات والزيوت.</p><p>يُرجى استشارة الطبيب قبل استخدام الجوارب الضاغطة من الدرجة 2، والاستعانة به في اختيار المقاس المناسب.</p>",
+        "he": "<p>גרבי לחץ עד הירך עם לחץ מדורג בינוני של 23-32 מ״מ כספית, חזק ביותר בקרסול ופוחת בהדרגה כלפי מעלה. פס סיליקון בחלק העליון שומר עליהם במקום בלי צורך בחגורת גרביים. גרבי לחץ בדרגה 2 נלבשים בדרך כלל בהמלצת רופא.</p><ul><li>לחץ מדורג בדרגה 2, 23-32 מ״מ כספית</li><li>פס סיליקון לאחיזה בחלק העליון</li><li>סריגה עמידה ונושמת</li><li>עקב ואצבעות מחוזקים</li></ul><p><strong>אופן השימוש:</strong> לובשים את הגרביים בבוקר. הופכים את הגרב לצד הפנימי עד לאזור העקב, משחילים את כף הרגל ומגלגלים את הגרב בהדרגה עד הירך, תוך יישור הבד. מוודאים שפס הסיליקון מונח ישר על העור.</p><p><strong>בחירת מידה:</strong> מודדים בבוקר את היקף הקרסול בנקודה הצרה ביותר, ואת היקף השוק והירך בנקודות הרחבות ביותר, ובודקים בטבלת המידות.</p><p><strong>ניקוי ושמירה:</strong> כביסה ביד או בשקית כביסה במכונה עד 40 מעלות, בלי מרכך כביסה, וייבוש על משטח ישר הרחק ממקור חום. הרחיקו את פס הסיליקון מקרמים ומשמנים.</p><p>התייעצו עם רופא לפני השימוש בגרבי לחץ בדרגה 2, והיעזרו בו בבחירת המידה המתאימה.</p>",
+        "en": "<p>Thigh-high compression stockings with medium graduated compression of 23-32 mmHg, strongest at the ankle and gradually decreasing up the leg. A silicone grip band at the top keeps them in place without a garter belt. Class 2 stockings are usually worn on a doctor's recommendation.</p><ul><li>Class 2 graduated compression, 23-32 mmHg</li><li>Silicone grip band at the top</li><li>Durable, breathable knit</li><li>Reinforced heel and toe</li></ul><p><strong>How to wear:</strong> Put the stockings on in the morning. Turn the stocking inside out down to the heel, slip your foot in and roll it gradually up to the thigh, smoothing out the fabric as you go. Make sure the silicone band rests flat on the skin.</p><p><strong>Choosing a size:</strong> Measure the ankle at its narrowest point, and the calf and thigh at their widest points, in the morning, and check the size guide.</p><p><strong>Care:</strong> Wash by hand or in a laundry bag at up to 40°C without fabric softener, and dry flat away from direct heat. Keep the silicone band away from creams and oils.</p><p>Please consult your doctor before using class 2 compression stockings, and ask for help choosing the right size.</p>"
+      },
+      "sizeGuide": {
+        "ar": "<p>قِس في الصباح: الكاحل عند أضيق نقطة، وربلة الساق والفخذ عند أعرض نقطة. إذا وقعت قياساتك في مقاسين مختلفين، فتواصل معنا وسنساعدك في الاختيار.</p><ul><li><strong>S:</strong> الكاحل 18-21 سم، ربلة الساق 29-35 سم، الفخذ 42-52 سم</li><li><strong>M:</strong> الكاحل 21-24 سم، ربلة الساق 32-39 سم، الفخذ 46-58 سم</li><li><strong>L:</strong> الكاحل 24-27 سم، ربلة الساق 35-43 سم، الفخذ 50-64 سم</li><li><strong>XL:</strong> الكاحل 27-30 سم، ربلة الساق 38-47 سم، الفخذ 54-70 سم</li></ul>",
+        "he": "<p>מודדים בבוקר: את הקרסול בנקודה הצרה ביותר, ואת השוק והירך בנקודות הרחבות ביותר. אם המידות שלכם מתאימות לשתי מידות שונות, פנו אלינו ונעזור לכם לבחור.</p><ul><li><strong>S:</strong> קרסול 18-21 ס״מ, שוק 29-35 ס״מ, ירך 42-52 ס״מ</li><li><strong>M:</strong> קרסול 21-24 ס״מ, שוק 32-39 ס״מ, ירך 46-58 ס״מ</li><li><strong>L:</strong> קרסול 24-27 ס״מ, שוק 35-43 ס״מ, ירך 50-64 ס״מ</li><li><strong>XL:</strong> קרסול 27-30 ס״מ, שוק 38-47 ס״מ, ירך 54-70 ס״מ</li></ul>",
+        "en": "<p>Measure in the morning: the ankle at its narrowest point, and the calf and thigh at their widest points. If your measurements fall into different sizes, contact us and we will help you choose.</p><ul><li><strong>S:</strong> ankle 18-21 cm, calf 29-35 cm, thigh 42-52 cm</li><li><strong>M:</strong> ankle 21-24 cm, calf 32-39 cm, thigh 46-58 cm</li><li><strong>L:</strong> ankle 24-27 cm, calf 35-43 cm, thigh 50-64 cm</li><li><strong>XL:</strong> ankle 27-30 cm, calf 38-47 cm, thigh 54-70 cm</li></ul>"
+      }
+    },
+    {
+      "sku": "SMC-WA-001",
+      "category": "walking-aids",
+      "type": "simple",
+      "price": 179,
+      "stock": 10,
+      "featured": false,
+      "name": {
+        "ar": "عكازات إبطية قابلة للتعديل (زوج)",
+        "he": "קביים מתכווננים לבית השחי (זוג)",
+        "en": "Adjustable Underarm Crutches (Pair)"
+      },
+      "short": {
+        "ar": "زوج عكازات إبطية خفيفة من الألمنيوم بارتفاع ومقابض قابلة للتعديل، مع وسادات علوية وأطراف مانعة للانزلاق.",
+        "he": "זוג קביים קלים מאלומיניום לבית השחי, עם גובה וידיות מתכווננים, ריפוד עליון ופקקים נגד החלקה.",
+        "en": "A pair of light aluminum underarm crutches with adjustable height and handgrips, padded tops and non-slip tips."
+      },
+      "description": {
+        "ar": "<p>زوج عكازات إبطية خفيفة من الألمنيوم. يُضبط الارتفاع وموضع المقابض بواسطة أزرار ضغط، لتناسب العكازات مستخدمين بطول 150-190 سم تقريباً.</p><ul><li>هيكل ألمنيوم خفيف ومتين</li><li>ضبط الارتفاع والمقابض بأزرار ضغط</li><li>وسادات إبطية مبطّنة ومقابض ناعمة</li><li>أطراف مطاطية مانعة للانزلاق</li><li>الحد الأقصى لوزن المستخدم: 100 كغ</li></ul><p><strong>طريقة الضبط:</strong> قف مستقيماً واجعل طرفَي العكازين أمام قدميك قليلاً وإلى جانبيهما. يجب أن يكون أعلى العكاز على بُعد إصبعين إلى ثلاثة أصابع تحت الإبط، والمقبض عند مستوى الورك مع ثني المرفق قليلاً.</p><p><strong>التنظيف والصيانة:</strong> امسح العكازين بقطعة قماش رطبة. افحص الأطراف المطاطية والأزرار من حين لآخر، واستبدل الأطراف البالية.</p><p>اطلب من طبيبك أو أخصائي العلاج الطبيعي مساعدتك في ضبط العكازين، وأن يرشدك إلى طريقة المشي بهما بأمان.</p>",
+        "he": "<p>זוג קביים קלים מאלומיניום לבית השחי. את הגובה ואת מיקום הידיות מכווננים בעזרת פיני לחיצה, כך שהקביים מתאימים למשתמשים בגובה של כ־150-190 ס״מ.</p><ul><li>מסגרת אלומיניום קלה וחזקה</li><li>כוונון גובה וידיות בעזרת פיני לחיצה</li><li>ריפוד לבית השחי וידיות רכות</li><li>פקקי גומי נגד החלקה</li><li>משקל משתמש מרבי: 100 ק״ג</li></ul><p><strong>כוונון:</strong> עומדים זקוף כשקצות הקביים מעט לפני כפות הרגליים ולצדן. החלק העליון של הקב צריך להיות במרחק של כשתיים עד שלוש אצבעות מתחת לבית השחי, והידית בגובה מפרק הירך, כשהמרפק מעט כפוף.</p><p><strong>ניקוי ותחזוקה:</strong> מנגבים במטלית לחה. בודקים מדי פעם את הפקקים ואת הפינים, ומחליפים פקקים שנשחקו.</p><p>בקשו מהרופא או מהפיזיותרפיסט לעזור לכם בכוונון הקביים ולהדריך אתכם איך ללכת איתם בבטחה.</p>",
+        "en": "<p>A pair of light aluminum underarm crutches. The height and the handgrip position adjust with push-button pins, so the crutches suit users of about 150-190 cm in height.</p><ul><li>Light, strong aluminum frame</li><li>Height and handgrips adjust with push-button pins</li><li>Padded underarm pads and soft handgrips</li><li>Non-slip rubber tips</li><li>Maximum user weight: 100 kg</li></ul><p><strong>How to adjust:</strong> Stand upright with the crutch tips slightly in front of and to the side of your feet. The top of the crutch should be two to three finger widths below the armpit, and the handgrip at hip level, with the elbow slightly bent.</p><p><strong>Care:</strong> Wipe with a damp cloth. Check the tips and pins from time to time, and replace worn tips.</p><p>Ask your doctor or physiotherapist to help you adjust the crutches and to show you how to walk with them safely.</p>"
+      }
+    },
+    {
+      "sku": "SMC-WA-002",
+      "category": "walking-aids",
+      "type": "simple",
+      "price": 99,
+      "stock": 20,
+      "featured": true,
+      "name": {
+        "ar": "عصا مشي قابلة للطي",
+        "he": "מקל הליכה מתקפל",
+        "en": "Folding Walking Cane"
+      },
+      "short": {
+        "ar": "عصا مشي خفيفة من الألمنيوم تُطوى إلى أربعة أجزاء ويمكن ضبط ارتفاعها، بمقبض مريح وطرف مانع للانزلاق.",
+        "he": "מקל הליכה קל מאלומיניום שמתקפל לארבעה חלקים ומתכוונן לגובה, עם ידית נוחה ופקק נגד החלקה.",
+        "en": "A light aluminum cane that folds into four sections and adjusts in height, with a comfortable handle and a non-slip tip."
+      },
+      "description": {
+        "ar": "<p>عصا مشي خفيفة من الألمنيوم تُطوى إلى أربعة أجزاء، فتدخل بسهولة في الحقيبة أو السيارة. يمكن ضبط ارتفاعها على درجات، ويمنحك مقبضها المريح قبضة ثابتة.</p><ul><li>تُطوى إلى أربعة أجزاء يربطها حبل مطاطي داخلي</li><li>ارتفاع قابل للضبط 82-92 سم تقريباً</li><li>مقبض مريح مع حزام للمعصم</li><li>طرف مطاطي مانع للانزلاق</li><li>الحد الأقصى لوزن المستخدم: 100 كغ</li></ul><p><strong>طريقة الضبط:</strong> قف مستقيماً بحذائك المعتاد وذراعاك مرتخيتان. يجب أن يكون أعلى المقبض بمستوى ثنية الرسغ.</p><p><strong>التنظيف والصيانة:</strong> امسح العصا بقطعة قماش رطبة، وافحص الطرف المطاطي من حين لآخر واستبدله عند تآكله.</p><p>يمكن لأخصائي العلاج الطبيعي أن يرشدك إلى اليد التي تمسك بها العصا وإلى طريقة المشي بها بأمان.</p>",
+        "he": "<p>מקל הליכה קל מאלומיניום שמתקפל לארבעה חלקים, כך שהוא נכנס בקלות לתיק או לרכב. הגובה מתכוונן בדרגות, והידית המעוצבת מספקת אחיזה נוחה.</p><ul><li>מתקפל לארבעה חלקים שמחוברים בגומייה פנימית</li><li>גובה מתכוונן של כ־82-92 ס״מ</li><li>ידית מעוצבת עם רצועת יד</li><li>פקק גומי נגד החלקה</li><li>משקל משתמש מרבי: 100 ק״ג</li></ul><p><strong>כוונון:</strong> עומדים זקוף עם הנעליים הרגילות והידיים רפויות. החלק העליון של הידית צריך להיות בגובה הקפל של שורש כף היד.</p><p><strong>ניקוי ותחזוקה:</strong> מנגבים במטלית לחה, בודקים את הפקק מדי פעם ומחליפים אותו כשהוא נשחק.</p><p>פיזיותרפיסט יוכל להדריך אתכם באיזו יד להחזיק את המקל ואיך ללכת איתו בבטחה.</p>",
+        "en": "<p>A light aluminum walking cane that folds into four sections, so it fits easily in a bag or a car. The height adjusts in steps, and the shaped handle gives a comfortable grip.</p><ul><li>Folds into four sections joined by an inner elastic cord</li><li>Adjustable height of about 82-92 cm</li><li>Shaped handle with a wrist strap</li><li>Non-slip rubber tip</li><li>Maximum user weight: 100 kg</li></ul><p><strong>How to adjust:</strong> Stand upright in your usual shoes with your arms relaxed. The top of the handle should be level with the crease of your wrist.</p><p><strong>Care:</strong> Wipe with a damp cloth, check the tip from time to time and replace it when it is worn.</p><p>A physiotherapist can show you which hand to hold the cane in and how to walk with it safely.</p>"
+      }
+    },
+    {
+      "sku": "SMC-WA-003",
+      "category": "walking-aids",
+      "type": "simple",
+      "price": 349,
+      "salePrice": 319,
+      "stock": 8,
+      "featured": false,
+      "name": {
+        "ar": "مشّاية قابلة للطي",
+        "he": "הליכון מתקפל",
+        "en": "Folding Walker"
+      },
+      "short": {
+        "ar": "مشّاية خفيفة من الألمنيوم توفّر الدعم والثبات أثناء المشي، وتُطوى لسهولة التخزين والتنقّل.",
+        "he": "הליכון קל מאלומיניום שמעניק תמיכה ויציבות בהליכה, ומתקפל לאחסון ולנסיעות.",
+        "en": "A light aluminum walker that gives support and stability when walking, and folds flat for storage and travel."
+      },
+      "description": {
+        "ar": "<p>مشّاية خفيفة من الألمنيوم توفّر الدعم والثبات أثناء المشي في البيت وخارجه. تُطوى خلال ثوانٍ، فيسهل تخزينها أو نقلها في السيارة.</p><ul><li>هيكل ألمنيوم خفيف ومتين</li><li>طيّ بضغطة زر</li><li>ارتفاع قابل للضبط 79-94 سم تقريباً</li><li>مقابض ناعمة وأطراف مطاطية مانعة للانزلاق</li><li>الحد الأقصى لوزن المستخدم: 100 كغ</li></ul><p><strong>طريقة الضبط:</strong> قف مستقيماً داخل المشّاية وذراعاك مرتخيتان. يجب أن تكون المقابض بمستوى ثنية الرسغ، بحيث يكون المرفقان مثنيين قليلاً عند الإمساك بها.</p><p><strong>التنظيف والصيانة:</strong> امسح المشّاية بقطعة قماش رطبة. تأكد من حين لآخر من أن جميع الأرجل مثبّتة على الارتفاع نفسه، واستبدل الأطراف البالية.</p><p>يمكن لأخصائي العلاج الطبيعي مساعدتك في ضبط الارتفاع المناسب والتدرّب على المشي بالمشّاية بأمان.</p>",
+        "he": "<p>הליכון קל מאלומיניום שמעניק תמיכה ויציבות בהליכה בבית ומחוצה לו. הוא מתקפל תוך שניות, כך שקל לאחסן אותו או לקחת אותו ברכב.</p><ul><li>מסגרת אלומיניום קלה וחזקה</li><li>קיפול בלחיצת כפתור</li><li>גובה מתכוונן של כ־79-94 ס״מ</li><li>ידיות רכות ופקקי גומי נגד החלקה</li><li>משקל משתמש מרבי: 100 ק״ג</li></ul><p><strong>כוונון:</strong> עומדים זקוף בתוך ההליכון כשהידיים רפויות. הידיות צריכות להיות בגובה הקפל של שורש כף היד, כך שהמרפקים מעט כפופים כשאוחזים בהן.</p><p><strong>ניקוי ותחזוקה:</strong> מנגבים במטלית לחה. בודקים מדי פעם שכל הרגליים נעולות באותו גובה, ומחליפים פקקים שנשחקו.</p><p>פיזיותרפיסט יוכל לעזור לכם לכוונן את הגובה המתאים ולתרגל הליכה בטוחה עם ההליכון.</p>",
+        "en": "<p>A light aluminum walking frame that gives support and stability when walking at home and outdoors. It folds flat in seconds, so it is easy to store or take in the car.</p><ul><li>Light, strong aluminum frame</li><li>Folds flat with a push-button release</li><li>Adjustable height of about 79-94 cm</li><li>Soft handgrips and non-slip rubber tips</li><li>Maximum user weight: 100 kg</li></ul><p><strong>How to adjust:</strong> Stand upright inside the frame with your arms relaxed. The handgrips should be level with the crease of your wrists, so your elbows are slightly bent when you hold them.</p><p><strong>Care:</strong> Wipe with a damp cloth. Check from time to time that all legs are locked at the same height, and replace worn tips.</p><p>A physiotherapist can help you set the right height and practice walking with the walker safely.</p>"
+      }
+    }
+  ]
+}

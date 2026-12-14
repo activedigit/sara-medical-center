@@ -8,6 +8,7 @@ import GoogleMap from '@components/map/GoogleMap.astro';
 import Icon from '@components/ui/Icon.astro';
 import { useTranslations } from '@i18n/utils';
 import { SITE } from '~/config/site';
+import NoWrapPlaces from '@components/ui/NoWrapPlaces.astro';
 
 const lang = 'he';
 const t = useTranslations(lang);
@@ -46,7 +47,7 @@ const success = Astro.url.searchParams.get('success') === '1';
                 <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy/5 text-navy flex-shrink-0"><Icon name="map-pin" size={20} /></span>
                 <div>
                   <p class="font-bold text-navy text-sm">{t('contact.addressHeading')}</p>
-                  <p class="text-ink leading-relaxed">{SITE.address[lang]}</p>
+                  <p class="text-ink leading-relaxed"><NoWrapPlaces text={SITE.address[lang]} /></p>
                 </div>
               </div>
               <div class="flex items-start gap-3">

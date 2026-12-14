@@ -34,7 +34,7 @@ const formatDate = (date: Date) => {
 
       <div class="grid gap-6 md:grid-cols-3 mt-12" data-reveal-stagger>
         {newsPosts.map((post) => (
-          <Card href={`${import.meta.env.BASE_URL}/${lang}/news/${post.slug.replace(/^[a-z]+\//, '')}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col" data-reveal="up">
+          <Card href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/news/${post.slug.replace(/^[a-z]+\//, '')}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col" data-reveal="up">
             <NewsCover cover={post.data.cover} alt={post.data.heroImageAlt ?? post.data.title} class="news-cover" />
             <div class="flex flex-wrap gap-2 mb-3">
               {post.data.tags.slice(0, 1).map((tag) => (
@@ -55,7 +55,7 @@ const formatDate = (date: Date) => {
       </div>
 
       <div class="text-center mt-10" data-reveal="fade">
-        <a href={`${import.meta.env.BASE_URL}/${lang}/news/`} class="inline-flex items-center gap-2 text-navy font-semibold hover:text-teal-700 transition-colors duration-200">
+        <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/news/`} class="inline-flex items-center gap-2 text-navy font-semibold hover:text-teal-700 transition-colors duration-200">
           <span>{t('common.viewAll')}</span>
           <span class="arrow-nudge"><Icon name="arrow-end" size={18} /></span>
         </a>

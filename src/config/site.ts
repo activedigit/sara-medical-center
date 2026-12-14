@@ -1,6 +1,9 @@
+// Base path of the deployment without a trailing slash ('' at the root of saramedical.co.il)
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export const SITE = {
-  // Origin + base path of the current deployment (GitHub Pages project subpath)
-  url: 'https://activedigit.github.io/sara-medical-center',
+  // Origin + base path of the current deployment
+  url: `${import.meta.env.SITE.replace(/\/$/, '')}${BASE}`,
   name: {
     ar: 'مركز سارة الطبي',
     he: 'מרכז שארה לרפואה דחופה',
@@ -45,5 +48,5 @@ export const SITE = {
     { day: 'fri', label: 'friday', open: '16:00', close: '01:00' },
     { day: 'sat', label: 'saturday', open: '08:00', close: '01:00' },
   ] as const,
-  defaultOgImage: '/sara-medical-center/og-image.jpg',
+  defaultOgImage: `${BASE}/og-image.jpg`,
 } as const;

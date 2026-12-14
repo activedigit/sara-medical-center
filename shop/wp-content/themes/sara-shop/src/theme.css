@@ -1,0 +1,1746 @@
+/*
+ * Sara Shop: Tailwind input. Build (see README.md):
+ *   node_modules/.bin/tailwindcss -c <theme>/tailwind.config.mjs -i <theme>/src/theme.css -o <theme>/assets/css/theme.css --minify
+ *
+ * 1. site-global.css  the site's own base layer, components, utilities and motion rules (tools/sync-site-css.mjs)
+ * 2. icons.css        icons used from CSS, as data URIs (tools/build-icons.mjs)
+ * 3. Store rules below: WordPress basics, chrome additions, then every WooCommerce view. WooCommerce's own
+ *    stylesheets are not loaded (inc/assets.php). Colors come only from the site's tokens; error and notice
+ *    states use navy, teal and the warm surfaces, never red. Logical properties keep RTL and LTR in step.
+ */
+@import './site-global.css';
+@import './icons.css';
+
+/* ============================================================================================
+   WordPress basics
+   ============================================================================================ */
+
+.screen-reader-text {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  word-wrap: normal !important;
+}
+.screen-reader-text:focus {
+  @apply bg-navy text-white px-4 py-2 rounded-md;
+  position: fixed !important;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  clip-path: none;
+  overflow: visible;
+}
+
+/* Logged-in visitors: the sticky header and the drawer sit below the admin bar. */
+.admin-bar .site-header,
+.admin-bar #mobile-menu {
+  top: 32px;
+}
+@media screen and (max-width: 782px) {
+  .admin-bar .site-header,
+  .admin-bar #mobile-menu {
+    top: 46px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .admin-bar .site-header {
+    top: 0;
+  }
+}
+
+/* ============================================================================================
+   Chrome additions
+   ============================================================================================ */
+
+/* Header shadow once the page scrolls (scoped style of the site's Header.astro). */
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow:
+    0 12px 28px -14px rgb(26 46 90 / 0.28),
+    0 4px 10px -6px rgb(26 46 90 / 0.1);
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site-header.is-scrolled::after {
+  opacity: 1;
+}
+
+.sara-cart-count[hidden] {
+  display: none;
+}
+
+/* Quick contact controls step aside while a store control is underneath (theme.js). */
+[data-cta-guard] {
+  transition:
+    opacity 200ms var(--ease-out-quint),
+    visibility 0s linear 0s;
+}
+[data-cta-guard].is-cta-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out-quint),
+    visibility 0s linear 200ms;
+}
+
+/* WooCommerce store notice: in the flow under the header, in the brand's cream (WooCommerce's purple and its
+   absolute position over the header are gone). WooCommerce shows and hides it with an inline display style. */
+.woocommerce-store-notice {
+  @apply flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-cream px-4 py-3 text-center text-sm font-semibold text-navy;
+  margin: 0;
+}
+.woocommerce-store-notice a {
+  @apply rounded-md underline underline-offset-2;
+}
+.woocommerce-store-notice__dismiss-link {
+  @apply px-2 py-1 font-bold;
+}
+
+/* Breadcrumb inside the navy page band. */
+.woocommerce-breadcrumb {
+  @apply mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/75;
+}
+.woocommerce-breadcrumb a {
+  @apply text-white/90 underline decoration-white/30 underline-offset-[3px] transition-colors hover:text-teal-300 hover:decoration-teal-300;
+}
+.sara-crumb-sep {
+  @apply inline-flex text-white/60;
+}
+
+/* Product search form. */
+.sara-search__field {
+  @apply min-w-0 flex-1;
+}
+
+/* Empty results line. */
+.sara-empty-state {
+  @apply rounded-2xl bg-surface-alt p-6 text-lg text-ink-muted;
+}
+
+/* ============================================================================================
+   Text pages (terms, shipping, returns) and descriptions
+   ============================================================================================ */
+
+.sara-prose > * + *,
+.woocommerce-Tabs-panel > * + *,
+.woocommerce-product-details__short-description > * + * {
+  margin-top: 1rem;
+}
+.sara-prose h2,
+.woocommerce-Tabs-panel h2 {
+  @apply text-2xl font-bold text-navy;
+}
+.sara-prose h2 {
+  margin-top: 2rem;
+}
+.sara-prose h3,
+.woocommerce-Tabs-panel h3 {
+  @apply text-xl font-bold text-navy;
+}
+.sara-prose h3 {
+  margin-top: 1.5rem;
+}
+.sara-prose ul,
+.woocommerce-Tabs-panel ul,
+.woocommerce-product-details__short-description ul {
+  @apply list-disc space-y-2 ps-6;
+}
+.sara-prose ol,
+.woocommerce-Tabs-panel ol {
+  @apply list-decimal space-y-2 ps-6;
+}
+.sara-prose li::marker,
+.woocommerce-Tabs-panel li::marker,
+.woocommerce-product-details__short-description li::marker {
+  @apply text-teal-700;
+}
+.sara-prose strong,
+.woocommerce-Tabs-panel strong,
+.woocommerce-product-details__short-description strong {
+  @apply font-bold text-ink;
+}
+.sara-prose a,
+.woocommerce-Tabs-panel a,
+.woocommerce-product-details__short-description a {
+  @apply font-semibold text-teal-700 underline underline-offset-2 hover:text-navy;
+}
+/* Phone numbers in texts read left to right and stay on one line, as in the header. In Arabic text the digit groups
+   of 04-884-8080 would otherwise be laid out right to left (8080-884-04, Unicode bidi rule W2). The terms box and
+   the privacy text at checkout show page text outside .sara-prose. */
+.sara-prose a[href^="tel:"],
+.woocommerce-Tabs-panel a[href^="tel:"],
+.woocommerce-product-details__short-description a[href^="tel:"],
+.woocommerce-terms-and-conditions a[href^="tel:"],
+.woocommerce-privacy-policy-text a[href^="tel:"],
+.sara-pickup-note a[href^="tel:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+.sara-prose table {
+  @apply w-full border-collapse text-base;
+}
+.sara-prose th,
+.sara-prose td {
+  @apply border border-surface-tint p-3 text-start align-top;
+}
+.sara-prose th {
+  @apply bg-surface-alt font-semibold text-navy;
+}
+.sara-prose blockquote {
+  @apply rounded-e-2xl border-s-4 border-teal bg-surface-alt p-5 text-ink;
+}
+
+/* ============================================================================================
+   Notices (success, information, error). Icons are masks filled with the text color of the icon.
+   ============================================================================================ */
+
+.woocommerce-notices-wrapper:empty {
+  display: none;
+}
+.woocommerce-notices-wrapper,
+.woocommerce-NoticeGroup {
+  @apply mb-6;
+}
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error,
+.woocommerce-notice {
+  @apply relative mb-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border-s-4 py-4 pe-5 ps-14 text-base font-medium text-ink;
+  list-style: none;
+}
+.woocommerce-message::before,
+.woocommerce-info::before,
+.woocommerce-error::before,
+.woocommerce-notice::before {
+  content: '';
+  position: absolute;
+  top: 1.05rem;
+  inset-inline-start: 1.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-info) center / contain no-repeat;
+  mask: var(--sara-icon-info) center / contain no-repeat;
+}
+.woocommerce-message,
+.woocommerce-notice--success {
+  @apply border-teal-700 bg-teal-50;
+}
+.woocommerce-message::before,
+.woocommerce-notice--success::before {
+  @apply text-teal-700;
+  -webkit-mask-image: var(--sara-icon-success);
+  mask-image: var(--sara-icon-success);
+}
+.woocommerce-info,
+.woocommerce-notice--info {
+  @apply border-navy-300 bg-surface-alt;
+}
+.woocommerce-info::before {
+  @apply text-navy;
+}
+.woocommerce-error,
+.woocommerce-notice--error {
+  @apply border-navy bg-surface-tint;
+}
+.woocommerce-error::before,
+.woocommerce-notice--error::before {
+  @apply text-navy;
+  -webkit-mask-image: var(--sara-icon-error);
+  mask-image: var(--sara-icon-error);
+}
+.woocommerce-error li {
+  @apply w-full;
+}
+.woocommerce-error li + li {
+  @apply mt-1;
+}
+.woocommerce-message a:not(.button),
+.woocommerce-info a:not(.button),
+.woocommerce-error a:not(.button) {
+  @apply font-semibold text-navy underline underline-offset-2 hover:text-teal-700;
+}
+/* The button of a notice ("View cart", "Continue shopping") sits at the inline end. */
+.woocommerce-message .button,
+.woocommerce-info .button,
+.woocommerce-error .button {
+  @apply order-last ms-auto px-4 py-2 text-sm;
+}
+
+/* ============================================================================================
+   Buttons (WooCommerce markup in the site's Button component styles)
+   ============================================================================================ */
+
+.button,
+button.button,
+input.button,
+a.added_to_cart,
+#respond input#submit {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-normal rounded-xl border-0 bg-navy px-5 py-3 text-center text-base font-semibold leading-tight text-white no-underline shadow-card;
+  transition:
+    color 200ms var(--ease-out-quint),
+    background-color 200ms var(--ease-out-quint),
+    border-color 200ms var(--ease-out-quint),
+    box-shadow 200ms var(--ease-out-quint),
+    transform 200ms var(--ease-out-quint);
+}
+.button:hover,
+button.button:hover,
+input.button:hover,
+#respond input#submit:hover {
+  @apply bg-navy-600 text-white shadow-cardHover;
+}
+.button:active,
+button.button:active,
+input.button:active {
+  transform: scale(0.98);
+}
+.button:focus-visible,
+button.button:focus-visible,
+input.button:focus-visible,
+a.added_to_cart:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px theme('colors.navy.DEFAULT');
+}
+
+/* Main actions: larger. */
+.single_add_to_cart_button,
+#place_order,
+.checkout-button,
+.woocommerce-form-login__submit,
+.woocommerce-form-register__submit {
+  @apply px-7 py-4 text-lg;
+}
+#place_order,
+.checkout-button {
+  @apply w-full;
+}
+
+/* Secondary actions: outline. */
+button[name='update_cart'],
+button[name='apply_coupon'],
+button[name='calc_shipping'],
+.woocommerce-form-coupon .button,
+.woocommerce-MyAccount-content .woocommerce-Button--previous,
+.woocommerce-orders-table .button,
+.woocommerce-MyAccount-downloads .button {
+  @apply border-2 border-solid border-navy/20 bg-transparent text-navy shadow-none;
+}
+button[name='update_cart']:hover,
+button[name='apply_coupon']:hover,
+button[name='calc_shipping']:hover,
+.woocommerce-form-coupon .button:hover,
+.woocommerce-orders-table .button:hover,
+.woocommerce-MyAccount-downloads .button:hover {
+  @apply border-navy bg-navy/5 text-navy shadow-none;
+}
+
+/* Disabled, waiting for a variation choice, loading, added. */
+.button:disabled,
+.button[disabled],
+.button.disabled,
+button.button:disabled,
+button.button:disabled[disabled] {
+  @apply cursor-not-allowed opacity-50 shadow-none;
+  transform: none;
+}
+.button.disabled.wc-variation-selection-needed {
+  cursor: pointer;
+}
+.button.loading {
+  @apply pointer-events-none opacity-75;
+}
+.button.loading::after {
+  content: '';
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 9999px;
+  animation: sara-spin 0.8s linear infinite;
+}
+.button.added::after {
+  content: '';
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-check) center / contain no-repeat;
+  mask: var(--sara-icon-check) center / contain no-repeat;
+}
+@keyframes sara-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* "View cart" link that WooCommerce adds after an AJAX add to cart. */
+a.added_to_cart {
+  @apply border-2 border-solid border-navy/20 bg-transparent px-4 py-2 text-sm text-navy shadow-none;
+}
+a.added_to_cart:hover {
+  @apply border-navy bg-navy/5;
+}
+
+/* ============================================================================================
+   Form fields
+   ============================================================================================ */
+
+main input[type='text'],
+main input[type='email'],
+main input[type='tel'],
+main input[type='password'],
+main input[type='number'],
+main input[type='search'],
+main input[type='url'],
+main input[type='date'],
+main textarea,
+main select {
+  @apply block w-full rounded-xl border border-solid border-navy-300 bg-white px-4 py-3 text-base leading-normal text-ink shadow-none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+main input::placeholder,
+main textarea::placeholder {
+  @apply text-ink-subtle opacity-100;
+}
+main input[type='text']:focus,
+main input[type='email']:focus,
+main input[type='tel']:focus,
+main input[type='password']:focus,
+main input[type='number']:focus,
+main input[type='search']:focus,
+main input[type='url']:focus,
+main input[type='date']:focus,
+main textarea:focus,
+main select:focus {
+  @apply border-navy;
+  box-shadow: 0 0 0 3px rgb(26 46 90 / 0.15);
+}
+main textarea {
+  min-height: 7rem;
+}
+main select {
+  @apply cursor-pointer appearance-none pe-11;
+  background-image: var(--sara-icon-caret-down);
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+  background-position: right 1rem center;
+}
+[dir='rtl'] main select {
+  background-position: left 1rem center;
+}
+main select[multiple] {
+  @apply pe-4;
+  background-image: none;
+}
+main input[type='checkbox'],
+main input[type='radio'] {
+  @apply h-[1.125rem] w-[1.125rem] shrink-0 cursor-pointer;
+  accent-color: theme('colors.navy.DEFAULT');
+}
+main input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Rows and labels. */
+.form-row,
+.woocommerce-form-row {
+  @apply mb-4;
+}
+.form-row label,
+.woocommerce-form-row label {
+  @apply mb-1.5 block text-sm font-semibold text-navy;
+}
+.form-row label.checkbox,
+.form-row label.woocommerce-form__label-for-checkbox,
+.woocommerce-form__label-for-checkbox {
+  @apply flex cursor-pointer items-start gap-2.5 text-base font-medium text-ink;
+}
+.form-row label.checkbox input,
+.woocommerce-form__label-for-checkbox input {
+  @apply mt-1;
+}
+.form-row .required,
+.woocommerce-form-row .required {
+  @apply font-bold text-teal-700 no-underline;
+  border: 0;
+}
+.form-row .optional {
+  @apply font-normal text-ink-subtle;
+}
+.woocommerce-input-wrapper {
+  @apply block;
+}
+.form-row .description,
+.woocommerce-password-hint {
+  @apply mt-1.5 block text-sm text-ink-muted;
+}
+
+/* Invalid fields: a stronger navy border and a warning icon before the message (no red in the brand). */
+.woocommerce-invalid input:not([type='checkbox']):not([type='radio']),
+.woocommerce-invalid select,
+.woocommerce-invalid textarea,
+.woocommerce-invalid .select2-selection {
+  @apply border-2 border-navy;
+}
+.checkout-inline-error-message,
+.woocommerce-invalid .woocommerce-error-message {
+  @apply mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-navy;
+}
+.checkout-inline-error-message::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-error) center / contain no-repeat;
+  mask: var(--sara-icon-error) center / contain no-repeat;
+}
+
+/* Two-column address fields from sm. */
+.woocommerce-billing-fields__field-wrapper,
+.woocommerce-shipping-fields__field-wrapper,
+.woocommerce-address-fields__field-wrapper,
+.woocommerce-additional-fields__field-wrapper,
+.woocommerce-EditAccountForm {
+  @apply grid grid-cols-1 gap-x-4;
+}
+@media (min-width: 640px) {
+  .woocommerce-billing-fields__field-wrapper,
+  .woocommerce-shipping-fields__field-wrapper,
+  .woocommerce-address-fields__field-wrapper,
+  .woocommerce-EditAccountForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .woocommerce-billing-fields__field-wrapper > *,
+  .woocommerce-shipping-fields__field-wrapper > *,
+  .woocommerce-address-fields__field-wrapper > *,
+  .woocommerce-EditAccountForm > * {
+    grid-column: 1 / -1;
+  }
+  .woocommerce-billing-fields__field-wrapper > .form-row-first,
+  .woocommerce-shipping-fields__field-wrapper > .form-row-first,
+  .woocommerce-address-fields__field-wrapper > .form-row-first,
+  .woocommerce-EditAccountForm > .form-row-first {
+    grid-column: 1;
+  }
+  .woocommerce-billing-fields__field-wrapper > .form-row-last,
+  .woocommerce-shipping-fields__field-wrapper > .form-row-last,
+  .woocommerce-address-fields__field-wrapper > .form-row-last,
+  .woocommerce-EditAccountForm > .form-row-last {
+    grid-column: 2;
+  }
+}
+.woocommerce-EditAccountForm > .clear {
+  display: none;
+}
+
+/* Password fields with the show/hide button. */
+.password-input {
+  @apply relative block;
+}
+.password-input input {
+  @apply pe-12;
+}
+.show-password-input {
+  @apply absolute top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-navy hover:bg-surface-tint;
+  inset-inline-end: 0.25rem;
+}
+.show-password-input::before {
+  content: '';
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-eye) center / contain no-repeat;
+  mask: var(--sara-icon-eye) center / contain no-repeat;
+}
+.show-password-input.display-password::before {
+  -webkit-mask-image: var(--sara-icon-eye-slash);
+  mask-image: var(--sara-icon-eye-slash);
+}
+
+/* selectWoo (country and state fields, when WooCommerce uses it). */
+.select2-container--default .select2-selection--single {
+  @apply flex h-[3.125rem] items-center rounded-xl border border-solid border-navy-300 bg-white;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  @apply px-4 text-base leading-normal text-ink;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  @apply h-full;
+  inset-inline-end: 0.75rem;
+}
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+  @apply border-navy;
+  box-shadow: 0 0 0 3px rgb(26 46 90 / 0.15);
+}
+.select2-dropdown {
+  @apply overflow-hidden rounded-xl border-navy-300 shadow-floating;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted[data-selected] {
+  @apply bg-navy text-white;
+}
+
+/* ============================================================================================
+   Shop toolbar, chips, pagination
+   ============================================================================================ */
+
+.sara-toolbar {
+  @apply mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3;
+}
+.woocommerce-result-count {
+  @apply m-0 text-sm text-ink-muted;
+}
+.woocommerce-ordering {
+  @apply m-0;
+}
+.woocommerce-ordering select {
+  @apply w-auto min-w-[14rem] py-2.5 text-sm;
+}
+
+.sara-chips ul {
+  scrollbar-width: thin;
+}
+
+.woocommerce-pagination,
+.navigation.pagination {
+  @apply mt-12;
+}
+.woocommerce-pagination ul.page-numbers,
+.navigation.pagination .nav-links {
+  @apply m-0 flex list-none flex-wrap items-center justify-center gap-2 p-0;
+}
+.woocommerce-pagination .page-numbers li {
+  @apply m-0;
+}
+.woocommerce-pagination a.page-numbers,
+.woocommerce-pagination span.page-numbers,
+.navigation.pagination .page-numbers {
+  @apply inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-xl border border-solid border-surface-tint bg-white px-3 font-semibold text-navy no-underline transition-colors hover:border-navy/30 hover:bg-surface-alt;
+}
+.woocommerce-pagination span.page-numbers.current,
+.navigation.pagination .page-numbers.current {
+  @apply border-navy bg-navy text-white hover:bg-navy;
+}
+.woocommerce-pagination span.page-numbers.dots,
+.navigation.pagination .page-numbers.dots {
+  @apply border-transparent bg-transparent;
+}
+
+/* ============================================================================================
+   Product grid and cards (same anatomy as the product cards of the site's home page)
+   ============================================================================================ */
+
+ul.products {
+  @apply m-0 grid list-none grid-cols-2 gap-4 p-0 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6;
+  columns: auto;
+}
+ul.products::before,
+ul.products::after {
+  display: none;
+}
+@media (min-width: 1024px) {
+  ul.products.columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  ul.products.columns-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+ul.products > li.product {
+  @apply relative m-0 flex w-full flex-col rounded-2xl bg-white p-0 shadow-card;
+  isolation: isolate;
+  transition: transform 280ms var(--ease-out-quint);
+}
+/* Lift and soft shadow of the site's .card-hover; the shadow lives on a pseudo-element (opacity only). */
+ul.products > li.product::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow:
+    0 24px 48px -22px rgb(26 46 90 / 0.3),
+    0 10px 20px -12px rgb(26 46 90 / 0.16);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out-quint);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  ul.products > li.product:hover {
+    transform: translateY(-4px);
+  }
+  ul.products > li.product:hover::after {
+    opacity: 1;
+  }
+}
+ul.products > li.product:has(> a:focus-visible) {
+  transform: translateY(-4px);
+}
+ul.products > li.product:has(> a:focus-visible)::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  ul.products > li.product:hover,
+  ul.products > li.product:has(> a:focus-visible) {
+    transform: none;
+  }
+}
+ul.products > li.product > a.woocommerce-loop-product__link {
+  @apply flex flex-1 flex-col rounded-t-2xl text-inherit no-underline;
+}
+ul.products > li.product > a.woocommerce-loop-product__link:focus-visible {
+  outline-offset: -2px;
+}
+.sara-card__media {
+  @apply relative aspect-square overflow-hidden rounded-t-2xl bg-white;
+}
+.sara-card__img,
+img.sara-card__img[loading='lazy'] {
+  @apply absolute inset-0 h-full w-full object-contain p-3;
+  background-color: transparent;
+}
+.sara-card__body {
+  @apply flex flex-1 flex-col px-4 pt-4;
+}
+.sara-card__cat {
+  @apply h-6 truncate text-xs font-semibold leading-6 text-teal-700;
+}
+/* Three lines on phones, where similar titles differ only in their last words; two from sm up. */
+ul.products li.product .woocommerce-loop-product__title {
+  @apply line-clamp-3 min-h-[4.5rem] text-[1rem] font-bold leading-6 text-navy sm:line-clamp-2 sm:min-h-[3rem];
+}
+ul.products li.product .price {
+  @apply mt-2 flex flex-wrap items-baseline gap-x-2 text-[1rem] font-bold leading-6 text-navy;
+}
+.sara-card__actions {
+  @apply mt-auto flex flex-col gap-2 p-4;
+}
+.sara-card__actions .button {
+  @apply w-full px-4 py-2.5 text-sm;
+}
+
+/* Prices everywhere: the regular price struck through and muted, the sale price plain. */
+.price del,
+del .woocommerce-Price-amount {
+  @apply text-[0.875em] font-normal text-ink-subtle;
+}
+.price ins {
+  @apply no-underline;
+}
+
+/* Sale badge on the product page (the cards print their own badges). */
+.onsale {
+  @apply inline-flex rounded-full bg-teal px-3 py-1 text-sm font-bold text-navy;
+}
+
+/* ============================================================================================
+   Product page
+   ============================================================================================ */
+
+.sara-product-section {
+  padding-block: var(--space-section-sm) var(--space-section);
+}
+div.product {
+  @apply relative;
+}
+@media (min-width: 768px) {
+  div.product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  div.product > * {
+    grid-column: 1 / -1;
+  }
+  div.product > .woocommerce-product-gallery {
+    grid-column: 1;
+  }
+  div.product > .summary {
+    grid-column: 2;
+  }
+}
+@media (min-width: 1024px) {
+  div.product {
+    column-gap: 4rem;
+  }
+}
+div.product > .onsale {
+  @apply absolute start-4 top-4 z-[3];
+}
+
+/* Gallery. */
+.woocommerce-product-gallery {
+  @apply relative mb-8 md:mb-0;
+}
+.woocommerce-product-gallery__wrapper {
+  @apply m-0;
+}
+.woocommerce-product-gallery__image,
+.woocommerce-product-gallery__image--placeholder {
+  @apply overflow-hidden rounded-2xl bg-white;
+}
+.woocommerce-product-gallery .flex-viewport,
+.woocommerce-product-gallery__wrapper > .woocommerce-product-gallery__image:only-child {
+  @apply overflow-hidden rounded-2xl bg-white shadow-card;
+}
+.woocommerce-product-gallery__image a {
+  @apply block;
+}
+.woocommerce-product-gallery__image img,
+.woocommerce-product-gallery__image--placeholder img {
+  @apply block h-auto w-full;
+}
+.woocommerce-product-gallery__image img[loading='lazy'] {
+  background-color: transparent;
+}
+.woocommerce-product-gallery .flex-control-thumbs {
+  @apply m-0 mt-4 grid list-none grid-cols-4 gap-3 p-0 sm:grid-cols-5;
+}
+.woocommerce-product-gallery .flex-control-thumbs li {
+  @apply m-0;
+}
+.woocommerce-product-gallery .flex-control-thumbs img {
+  @apply block aspect-square w-full cursor-pointer rounded-xl bg-white object-contain p-1 opacity-60 shadow-card transition-opacity;
+}
+.woocommerce-product-gallery .flex-control-thumbs img:hover,
+.woocommerce-product-gallery .flex-control-thumbs img.flex-active {
+  @apply opacity-100;
+}
+/* Full-screen button: WooCommerce prints an emoji; the magnifier icon replaces it. */
+.woocommerce-product-gallery__trigger {
+  @apply absolute end-4 top-4 z-[2] flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-card transition-shadow hover:shadow-cardHover;
+  font-size: 0;
+  line-height: 0;
+}
+.woocommerce-product-gallery__trigger > * {
+  display: none;
+}
+.woocommerce-product-gallery__trigger::before {
+  content: '';
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-search) center / contain no-repeat;
+  mask: var(--sara-icon-search) center / contain no-repeat;
+}
+.woocommerce-product-gallery__trigger:focus-visible {
+  @apply outline-navy;
+}
+
+/* Summary. */
+div.product .summary {
+  @apply flex flex-col;
+}
+div.product .summary > .price {
+  @apply flex flex-wrap items-baseline gap-x-3 text-3xl font-bold text-navy;
+}
+.sara-vat-note {
+  @apply mt-2 text-sm text-ink-muted;
+}
+.woocommerce-product-details__short-description {
+  @apply mt-6 text-lg leading-relaxed text-ink-muted;
+}
+div.product form.cart {
+  @apply mt-8;
+}
+div.product form.cart:not(.variations_form),
+.woocommerce-variation-add-to-cart {
+  @apply flex flex-wrap items-stretch gap-3;
+}
+div.product form.cart .quantity .qty {
+  @apply h-full w-24 text-center text-lg font-semibold;
+}
+div.product form.cart .single_add_to_cart_button {
+  @apply min-w-[12rem] flex-1;
+}
+.woocommerce-variation-add-to-cart-disabled .single_add_to_cart_button {
+  @apply opacity-50 shadow-none;
+}
+
+/* Size and other variation choices. */
+table.variations {
+  @apply mb-6 block w-full border-collapse;
+}
+table.variations tbody,
+table.variations tr {
+  @apply block;
+}
+table.variations tr + tr {
+  @apply mt-4;
+}
+table.variations th,
+table.variations td {
+  @apply block p-0 text-start;
+}
+table.variations th.label label {
+  @apply mb-1.5 block text-sm font-semibold text-navy;
+}
+table.variations td.value {
+  @apply flex flex-wrap items-center gap-x-4 gap-y-2;
+}
+table.variations td.value select {
+  @apply max-w-sm flex-1 text-lg font-semibold text-navy;
+}
+a.reset_variations {
+  @apply text-sm font-semibold text-teal-700 underline underline-offset-2 hover:text-navy;
+}
+.single_variation_wrap .woocommerce-variation {
+  @apply mb-4 flex flex-col gap-2;
+}
+.single_variation_wrap .woocommerce-variation:empty,
+.single_variation_wrap .woocommerce-variation > :empty {
+  display: none;
+}
+.woocommerce-variation-availability .stock {
+  margin-top: 0;
+}
+.woocommerce-variation-price .price {
+  @apply text-2xl font-bold text-navy;
+}
+.woocommerce-variation-description p {
+  @apply m-0 text-base text-ink-muted;
+}
+
+/* Stock lines. */
+.stock {
+  @apply m-0 mt-3 flex items-center gap-2 text-base font-semibold;
+}
+.stock.in-stock {
+  @apply text-teal-700;
+}
+.stock.in-stock::before {
+  content: '';
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-success) center / contain no-repeat;
+  mask: var(--sara-icon-success) center / contain no-repeat;
+}
+.stock.out-of-stock,
+.stock.available-on-backorder {
+  @apply text-navy;
+}
+.stock.out-of-stock::before {
+  content: '';
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-info) center / contain no-repeat;
+  mask: var(--sara-icon-info) center / contain no-repeat;
+}
+
+/* Pickup badge and consultation note (inc/woocommerce.php). */
+.sara-pickup {
+  @apply mt-6 inline-flex items-center gap-2 self-start rounded-full bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-800;
+}
+.sara-consult {
+  @apply mt-4 flex items-start gap-3 rounded-2xl border border-solid border-surface-tint bg-surface-alt p-4 text-base leading-relaxed text-ink-muted;
+}
+.sara-consult p {
+  @apply m-0;
+}
+.sara-consult__icon {
+  @apply mt-0.5 shrink-0 text-teal-700;
+}
+
+/* Meta (SKU, categories). */
+.product_meta {
+  @apply mt-8 flex flex-col gap-1 border-t border-solid border-surface-tint pt-6 text-sm text-ink-muted;
+}
+.product_meta a {
+  @apply font-semibold text-navy underline-offset-2 hover:text-teal-700 hover:underline;
+}
+
+/* Tabs: pills like the category chips. They wrap onto a second row rather than scroll, so on a narrow
+   screen no tab is cut off at the container edge (in English "Additional information" did not fit at 390px). */
+.woocommerce-tabs {
+  @apply mt-12 md:mt-16;
+}
+.woocommerce-tabs ul.tabs {
+  @apply m-0 mb-8 flex list-none flex-wrap gap-2 p-0;
+}
+.woocommerce-tabs ul.tabs li {
+  @apply m-0 min-w-0;
+}
+.woocommerce-tabs ul.tabs li a {
+  @apply inline-flex items-center rounded-full border border-solid border-surface-tint bg-white px-5 py-2.5 text-base font-semibold text-ink no-underline transition-colors hover:border-navy/30 hover:text-navy;
+}
+.woocommerce-tabs ul.tabs li.active a {
+  @apply border-navy bg-navy text-white;
+}
+.woocommerce-Tabs-panel {
+  @apply max-w-3xl text-lg leading-relaxed text-ink-muted;
+}
+.woocommerce-Tabs-panel > h2:first-child {
+  @apply sr-only;
+}
+/* Size guide that the seed appends to sized products' descriptions. */
+.sara-size-guide {
+  @apply rounded-2xl border border-solid border-surface-tint bg-surface-alt p-5 md:p-6;
+}
+.woocommerce-Tabs-panel .sara-size-guide {
+  margin-top: 2rem;
+}
+.sara-size-guide > * + * {
+  margin-top: 0.75rem;
+}
+.sara-size-guide h3 {
+  @apply flex items-center gap-2;
+}
+.sara-size-guide h3::before {
+  content: "";
+  @apply block h-5 w-1 shrink-0 rounded-full bg-teal;
+}
+.sara-size-guide ul {
+  @apply list-none space-y-2 ps-0;
+}
+.sara-size-guide li {
+  @apply rounded-xl bg-white px-4 py-3 text-base;
+}
+table.shop_attributes {
+  @apply w-full border-collapse overflow-hidden rounded-2xl text-base;
+}
+table.shop_attributes th,
+table.shop_attributes td {
+  @apply border-b border-solid border-surface-tint p-4 text-start align-top;
+}
+table.shop_attributes th {
+  @apply w-1/3 bg-surface-alt font-semibold text-navy;
+}
+table.shop_attributes td p {
+  @apply m-0;
+}
+
+/* Related products, up-sells, cross-sells. */
+.related.products,
+.up-sells.products,
+.cross-sells {
+  @apply mt-16;
+}
+.related.products > h2,
+.up-sells.products > h2,
+.cross-sells > h2 {
+  @apply mb-8 text-3xl font-bold text-navy;
+}
+.related.products > h2::after,
+.up-sells.products > h2::after,
+.cross-sells > h2::after {
+  content: '';
+  @apply mt-3 block h-[3px] w-12 rounded-full bg-teal;
+}
+
+/* Reviews (off in this store; kept tidy if switched on). */
+.woocommerce-Reviews .commentlist {
+  @apply m-0 list-none space-y-4 p-0;
+}
+.woocommerce-Reviews .comment_container {
+  @apply rounded-2xl bg-surface-alt p-5;
+}
+.woocommerce-review__dash {
+  @apply mx-1;
+}
+.star-rating {
+  @apply relative inline-block h-5 w-[6.25rem] overflow-hidden text-teal-700;
+  font-size: 0;
+}
+.star-rating::before,
+.star-rating span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-star-line) left center / 1.25rem 1.25rem repeat-x;
+  mask: var(--sara-icon-star-line) left center / 1.25rem 1.25rem repeat-x;
+}
+.star-rating span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+.star-rating span::before {
+  -webkit-mask-image: var(--sara-icon-star-fill);
+  mask-image: var(--sara-icon-star-fill);
+}
+
+/* ============================================================================================
+   Tables (cart, order review, orders)
+   ============================================================================================ */
+
+table.shop_table {
+  @apply w-full border-separate overflow-hidden rounded-2xl bg-white text-base shadow-card;
+  border-spacing: 0;
+}
+table.shop_table th,
+table.shop_table td {
+  @apply border-b border-solid border-surface-tint px-4 py-4 text-start align-middle;
+}
+table.shop_table thead th {
+  @apply bg-surface-alt text-sm font-semibold text-navy;
+}
+table.shop_table tbody tr:last-child > *,
+table.shop_table tfoot tr:last-child > * {
+  border-bottom: 0;
+}
+table.shop_table tfoot th {
+  @apply font-semibold text-navy;
+}
+table.shop_table .order-total th,
+table.shop_table .order-total td {
+  @apply bg-surface-alt text-lg font-bold text-navy;
+}
+table.shop_table a:not(.button):not(.remove) {
+  @apply font-semibold text-navy underline-offset-2 hover:text-teal-700 hover:underline;
+}
+table.shop_table dl.variation {
+  @apply mt-1 flex flex-wrap gap-x-2 text-sm text-ink-muted;
+}
+table.shop_table dl.variation dt {
+  @apply font-semibold;
+}
+table.shop_table dl.variation dd,
+table.shop_table dl.variation dd p {
+  @apply m-0;
+}
+
+/* Shipping methods. */
+ul#shipping_method,
+ul.woocommerce-shipping-methods {
+  @apply m-0 list-none space-y-2 p-0;
+}
+ul#shipping_method li {
+  @apply m-0 flex flex-wrap items-start gap-x-2.5 gap-y-1.5;
+}
+ul#shipping_method li input {
+  @apply mt-1;
+}
+ul#shipping_method li label {
+  @apply min-w-0 flex-1 cursor-pointer font-medium text-ink;
+}
+
+/* Pickup details (Sara Shop Core plugin markup): under the pickup rate, lined up with its label, and on the thank you
+   page, in a box like the WhatsApp follow-up next to it. */
+.sara-pickup-note {
+  @apply text-sm leading-relaxed text-ink-muted;
+}
+.sara-pickup-note .sara-pickup-note__title {
+  @apply mb-2 text-xl font-bold leading-snug text-navy;
+}
+.sara-pickup-note p {
+  @apply m-0;
+}
+.sara-pickup-note > * + * {
+  @apply mt-1;
+}
+.sara-pickup-note a {
+  @apply font-semibold text-teal-700 underline underline-offset-2 hover:text-navy;
+}
+ul#shipping_method li .sara-pickup-note {
+  @apply basis-full;
+}
+ul#shipping_method li input[type="radio"] ~ .sara-pickup-note {
+  /* The radio (1.125rem) plus the gap, so the note starts under the label. */
+  padding-inline-start: 1.75rem;
+}
+.woocommerce-order .sara-pickup-note {
+  @apply rounded-2xl border border-solid border-surface-tint bg-surface-alt p-6;
+}
+.woocommerce-shipping-destination,
+.woocommerce-shipping-contents {
+  @apply mt-2 text-sm text-ink-muted;
+}
+.shipping-calculator-button {
+  @apply mt-2 inline-flex text-sm font-semibold text-teal-700 underline underline-offset-2;
+}
+.shipping-calculator-form {
+  @apply mt-4;
+}
+
+/* ============================================================================================
+   Cart page
+   ============================================================================================ */
+
+.woocommerce-cart .sara-store-page .woocommerce {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.woocommerce-cart .sara-store-page .woocommerce > * {
+  grid-column: 1 / -1;
+}
+.woocommerce-cart .cart-collaterals {
+  display: contents;
+}
+@media (min-width: 1024px) {
+  .woocommerce-cart .sara-store-page .woocommerce {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .woocommerce-cart .sara-store-page .woocommerce > .woocommerce-cart-form {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .woocommerce-cart .cart-collaterals > .cart_totals {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+.woocommerce-cart .sara-store-page .woocommerce > .woocommerce-notices-wrapper {
+  margin-bottom: 0;
+}
+
+table.cart td.product-thumbnail {
+  @apply w-24;
+}
+table.cart td.product-thumbnail img {
+  @apply h-20 w-20 rounded-xl bg-white object-contain;
+}
+table.cart td.product-name {
+  @apply font-semibold;
+}
+table.cart td.product-quantity .qty {
+  @apply w-20 text-center;
+}
+table.cart td.product-remove {
+  @apply w-12;
+}
+a.remove {
+  @apply inline-flex h-10 w-10 items-center justify-center rounded-full text-navy no-underline transition-colors hover:bg-surface-tint;
+  font-size: 0;
+}
+a.remove::before {
+  content: '';
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: currentColor;
+  -webkit-mask: var(--sara-icon-close) center / contain no-repeat;
+  mask: var(--sara-icon-close) center / contain no-repeat;
+}
+/* The actions cell must stay a table cell (it spans every column), so its children are laid out inline. */
+table.cart td.actions {
+  @apply bg-surface-alt;
+}
+table.cart td.actions .coupon {
+  @apply inline-flex max-w-full flex-wrap items-center gap-3 align-middle;
+}
+table.cart td.actions .coupon .input-text {
+  @apply w-56 max-w-full;
+}
+table.cart td.actions > .button {
+  float: right;
+}
+html[dir='rtl'] table.cart td.actions > .button {
+  float: left;
+}
+
+.cart_totals {
+  @apply rounded-2xl bg-white p-6 shadow-card;
+}
+.cart_totals > h2 {
+  @apply mb-4 text-2xl font-bold text-navy;
+}
+.cart_totals table.shop_table {
+  @apply rounded-none shadow-none;
+}
+.cart_totals table.shop_table th,
+.cart_totals table.shop_table td {
+  @apply px-0;
+}
+.cart_totals table.shop_table th {
+  @apply w-[30%] align-top;
+}
+.cart_totals table.shop_table .order-total th,
+.cart_totals table.shop_table .order-total td {
+  @apply bg-transparent;
+}
+.wc-proceed-to-checkout {
+  @apply mt-4;
+}
+
+/* Small screens: every cart row becomes a stack of labelled lines. */
+@media (max-width: 767px) {
+  table.shop_table_responsive thead {
+    display: none;
+  }
+  table.shop_table_responsive,
+  table.shop_table_responsive tbody,
+  table.shop_table_responsive tr,
+  table.shop_table_responsive th,
+  table.shop_table_responsive td {
+    display: block;
+  }
+  table.shop_table_responsive tr {
+    @apply border-b border-solid border-surface-tint;
+  }
+  table.shop_table_responsive tbody tr:last-child {
+    border-bottom: 0;
+  }
+  table.shop_table_responsive td {
+    @apply flex items-center justify-between gap-4 border-0 px-4 py-2.5 text-end;
+  }
+  table.shop_table_responsive td[data-title]::before {
+    content: attr(data-title);
+    @apply text-start text-sm font-semibold text-navy;
+  }
+  table.shop_table_responsive tr td.product-remove {
+    @apply justify-end pb-0;
+  }
+  table.shop_table_responsive tr td.product-thumbnail {
+    @apply w-auto justify-center;
+  }
+  table.shop_table_responsive tr td.product-thumbnail img {
+    @apply h-28 w-28;
+  }
+  table.cart td.actions {
+    @apply block;
+  }
+  table.cart td.actions .coupon {
+    @apply mb-3 flex w-full;
+  }
+  table.cart td.actions .coupon .input-text {
+    @apply w-auto min-w-0 flex-1;
+  }
+  html[dir] table.cart td.actions > .button {
+    @apply w-full;
+    float: none;
+  }
+  .cart_totals table.shop_table_responsive th {
+    display: none;
+  }
+  .cart_totals table.shop_table_responsive td {
+    @apply px-0;
+  }
+  /* Shipping: the label, then the methods, the destination and the calculator, one below the other. */
+  table.shop_table_responsive tr.woocommerce-shipping-totals td {
+    @apply block text-start;
+  }
+  table.shop_table_responsive tr.woocommerce-shipping-totals td[data-title]::before {
+    @apply mb-3 block;
+  }
+}
+
+/* Empty cart and other empty states. */
+.wc-empty-cart-message .cart-empty,
+.woocommerce-no-products-found .woocommerce-info,
+.woocommerce-MyAccount-content > .woocommerce-info:only-child {
+  @apply mb-0 flex flex-col items-center gap-2 rounded-2xl border-0 bg-surface-alt px-6 pb-8 pt-28 text-center;
+}
+.wc-empty-cart-message .cart-empty::before,
+.woocommerce-no-products-found .woocommerce-info::before {
+  top: 2rem;
+  inset-inline-start: 50%;
+  width: 4rem;
+  height: 4rem;
+  translate: -50% 0;
+  -webkit-mask-image: var(--sara-icon-bag);
+  mask-image: var(--sara-icon-bag);
+  @apply text-teal-700;
+}
+[dir='rtl'] .wc-empty-cart-message .cart-empty::before,
+[dir='rtl'] .woocommerce-no-products-found .woocommerce-info::before {
+  translate: 50% 0;
+}
+.woocommerce-no-products-found .woocommerce-info::before {
+  -webkit-mask-image: var(--sara-icon-package);
+  mask-image: var(--sara-icon-package);
+}
+.sara-empty__title {
+  @apply block text-2xl font-bold text-navy;
+}
+.sara-empty__text {
+  @apply block text-lg font-normal text-ink-muted;
+}
+.return-to-shop {
+  @apply mt-6 flex justify-center;
+}
+
+/* ============================================================================================
+   Checkout
+   ============================================================================================ */
+
+.woocommerce-form-coupon-toggle .woocommerce-info,
+.woocommerce-form-login-toggle .woocommerce-info {
+  @apply mb-4;
+}
+form.checkout_coupon,
+form.woocommerce-form-login.login {
+  @apply mb-8 rounded-2xl border border-solid border-surface-tint bg-white p-6 shadow-card;
+}
+form.checkout_coupon {
+  @apply flex flex-wrap items-end gap-3;
+}
+form.checkout_coupon > p:first-child {
+  @apply w-full text-base text-ink-muted;
+}
+form.checkout_coupon .form-row {
+  @apply m-0;
+}
+form.checkout_coupon .form-row-first {
+  @apply min-w-[12rem] flex-1;
+}
+form.checkout_coupon .clear {
+  display: none;
+}
+
+form.checkout {
+  @apply grid grid-cols-1 gap-x-12 gap-y-6;
+}
+form.checkout > * {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1024px) {
+  form.checkout {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    align-items: start;
+  }
+  form.checkout > #customer_details {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+  form.checkout > #order_review_heading {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  form.checkout > #order_review {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  /* The tall details column spans rows 2 and 3: the flexible last row takes its extra height, so the order box
+     stays right under its heading. */
+  form.checkout {
+    grid-template-rows: auto auto 1fr;
+  }
+}
+form.checkout > .woocommerce-NoticeGroup {
+  grid-row: 1;
+  margin-bottom: 0;
+}
+#customer_details {
+  @apply flex flex-col gap-8;
+}
+#customer_details h3,
+#order_review_heading,
+.woocommerce-billing-fields > h3,
+.woocommerce-additional-fields > h3 {
+  @apply mb-4 text-2xl font-bold text-navy;
+}
+#order_review_heading {
+  @apply m-0;
+}
+#ship-to-different-address {
+  @apply text-lg;
+}
+#ship-to-different-address label {
+  @apply flex cursor-pointer items-center gap-2.5 font-semibold text-navy;
+}
+.woocommerce-checkout-review-order {
+  @apply rounded-2xl bg-white p-6 shadow-card;
+}
+.woocommerce-checkout-review-order table.shop_table {
+  @apply rounded-none shadow-none;
+}
+.woocommerce-checkout-review-order table.shop_table th,
+.woocommerce-checkout-review-order table.shop_table td {
+  @apply px-0;
+}
+.woocommerce-checkout-review-order table.shop_table thead th {
+  @apply bg-transparent;
+}
+.woocommerce-checkout-review-order table.shop_table .order-total th,
+.woocommerce-checkout-review-order table.shop_table .order-total td {
+  @apply bg-transparent;
+}
+.woocommerce-checkout-review-order td.product-total,
+.woocommerce-checkout-review-order th.product-total,
+.woocommerce-checkout-review-order tfoot td {
+  @apply text-end;
+}
+.woocommerce-checkout-review-order .product-quantity {
+  @apply font-semibold text-ink-muted;
+}
+/* The order review is never wider than the 26rem sidebar on large screens, or the phone on small ones, so it drops
+   its two table columns, like the cart on a phone. Each row keeps its label at the start and its amount at the end,
+   and the shipping row puts its label above the methods, which then get the full width. In two columns the method
+   labels took half the box, and the product name was squeezed into the rest (five lines in English). */
+.woocommerce-checkout-review-order table.shop_table,
+.woocommerce-checkout-review-order table.shop_table thead,
+.woocommerce-checkout-review-order table.shop_table tbody,
+.woocommerce-checkout-review-order table.shop_table tfoot {
+  display: block;
+}
+.woocommerce-checkout-review-order table.shop_table tr {
+  @apply flex items-center justify-between gap-4 border-b border-solid border-surface-tint;
+}
+.woocommerce-checkout-review-order table.shop_table tbody tr:last-child,
+.woocommerce-checkout-review-order table.shop_table tfoot tr:last-child {
+  border-bottom: 0;
+}
+.woocommerce-checkout-review-order table.shop_table th,
+.woocommerce-checkout-review-order table.shop_table td {
+  @apply block border-0;
+}
+.woocommerce-checkout-review-order table.shop_table td.product-name {
+  @apply min-w-0 flex-1;
+}
+.woocommerce-checkout-review-order table.shop_table td.product-total {
+  @apply shrink-0;
+}
+.woocommerce-checkout-review-order table.shop_table tr.woocommerce-shipping-totals {
+  @apply flex-col items-stretch gap-0;
+}
+.woocommerce-checkout-review-order table.shop_table tr.woocommerce-shipping-totals th {
+  @apply pb-3;
+}
+.woocommerce-checkout-review-order table.shop_table tr.woocommerce-shipping-totals td {
+  @apply pt-0 text-start;
+}
+
+/* Payment methods and place order. */
+#payment {
+  @apply mt-6;
+}
+#payment ul.payment_methods {
+  @apply m-0 list-none space-y-3 p-0;
+}
+#payment ul.payment_methods li {
+  @apply m-0 rounded-xl border border-solid border-surface-tint bg-surface-alt p-4;
+}
+#payment ul.payment_methods li > label {
+  @apply inline-flex cursor-pointer items-center gap-2 font-semibold text-navy;
+}
+#payment ul.payment_methods li > input {
+  @apply me-2 inline-block align-middle;
+}
+#payment .payment_box {
+  @apply mt-3 text-base text-ink-muted;
+}
+#payment .payment_box p {
+  @apply m-0;
+}
+#payment .place-order {
+  @apply m-0 mt-6;
+}
+.woocommerce-terms-and-conditions-wrapper {
+  @apply mb-5 space-y-3 text-sm leading-relaxed text-ink-muted;
+}
+.woocommerce-privacy-policy-text p {
+  @apply m-0;
+}
+.woocommerce-terms-and-conditions-wrapper a {
+  @apply font-semibold text-teal-700 underline underline-offset-2 hover:text-navy;
+}
+.woocommerce-terms-and-conditions {
+  @apply max-h-72 overflow-y-auto rounded-xl border border-solid border-surface-tint bg-surface-alt p-4;
+}
+.woocommerce-terms-and-conditions-checkbox-text {
+  @apply text-base font-medium text-ink;
+}
+.woocommerce-terms-and-conditions-wrapper .form-row label.woocommerce-form__label-for-checkbox {
+  @apply relative block ps-7;
+}
+.woocommerce-terms-and-conditions-wrapper .form-row label.woocommerce-form__label-for-checkbox input {
+  @apply absolute start-0 top-1 m-0;
+}
+
+/* WooCommerce's loading overlay (blockUI) and its spinner. */
+.blockUI.blockOverlay {
+  @apply rounded-2xl;
+  background: rgb(255 255 255 / 0.7) !important;
+  opacity: 1 !important;
+}
+.blockUI.blockOverlay::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 3px solid theme('colors.navy.DEFAULT');
+  border-inline-end-color: transparent;
+  border-radius: 9999px;
+  animation: sara-spin 0.8s linear infinite;
+}
+
+/* Thank you page. */
+.woocommerce-order > * + * {
+  @apply mt-8;
+}
+.woocommerce-thankyou-order-received {
+  @apply text-xl font-bold;
+}
+ul.woocommerce-order-overview {
+  @apply m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-5;
+}
+ul.woocommerce-order-overview li {
+  @apply m-0 flex flex-col gap-1 rounded-2xl bg-surface-alt p-4 text-sm text-ink-muted;
+}
+ul.woocommerce-order-overview li strong {
+  @apply text-base font-bold text-navy;
+}
+.woocommerce-order-details > h2,
+.woocommerce-customer-details > h2,
+.woocommerce-column__title,
+.woocommerce-order-downloads__title {
+  @apply mb-4 text-2xl font-bold text-navy;
+}
+.woocommerce-customer-details address {
+  @apply rounded-2xl bg-white p-5 not-italic leading-relaxed shadow-card;
+}
+.woocommerce-customer-details--phone,
+.woocommerce-customer-details--email {
+  @apply m-0 mt-2;
+}
+.woocommerce-columns--addresses {
+  @apply grid gap-6 md:grid-cols-2;
+}
+
+/* WhatsApp follow-up on the thank you page (Sara Shop Core plugin markup): WhatsApp green on its own button. */
+.sara-thankyou-whatsapp {
+  @apply flex flex-col items-start gap-3 rounded-2xl border border-solid border-surface-tint bg-surface-alt p-6;
+}
+.sara-thankyou-whatsapp p {
+  @apply m-0 text-base text-ink-muted;
+}
+.sara-thankyou-whatsapp h2,
+.sara-thankyou-whatsapp h3 {
+  @apply text-xl font-bold text-navy;
+}
+.sara-whatsapp-button {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-whatsapp px-5 py-3 text-base font-semibold text-navy no-underline shadow-card hover:bg-green-700 hover:text-white hover:shadow-cardHover;
+  transition:
+    color 200ms var(--ease-out-quint),
+    background-color 200ms var(--ease-out-quint),
+    box-shadow 200ms var(--ease-out-quint),
+    transform 200ms var(--ease-out-quint);
+}
+.sara-whatsapp-button:active {
+  transform: scale(0.98);
+}
+.sara-whatsapp-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px theme('colors.navy.DEFAULT');
+}
+
+/* ============================================================================================
+   My account
+   ============================================================================================ */
+
+.woocommerce-account .sara-store-page .woocommerce {
+  @apply grid gap-8;
+}
+@media (min-width: 768px) {
+  .woocommerce-account .sara-store-page .woocommerce:has(> .woocommerce-MyAccount-navigation) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.woocommerce-MyAccount-navigation ul {
+  @apply m-0 flex list-none flex-col gap-1 rounded-2xl bg-white p-3 shadow-card;
+}
+.woocommerce-MyAccount-navigation li {
+  @apply m-0;
+}
+.woocommerce-MyAccount-navigation a {
+  @apply block rounded-xl px-4 py-3 font-semibold text-ink no-underline transition-colors hover:bg-surface-tint hover:text-navy;
+}
+.woocommerce-MyAccount-navigation li.is-active a {
+  @apply bg-navy text-white;
+}
+.woocommerce-MyAccount-content {
+  @apply min-w-0 text-base;
+}
+.woocommerce-MyAccount-content > p {
+  @apply mb-4;
+}
+.woocommerce-MyAccount-content a:not(.button) {
+  @apply font-semibold text-teal-700 underline underline-offset-2 hover:text-navy;
+}
+.woocommerce-MyAccount-content fieldset {
+  @apply col-span-full mt-4 rounded-2xl border border-solid border-surface-tint p-5;
+}
+.woocommerce-MyAccount-content legend {
+  @apply px-2 text-lg font-bold text-navy;
+}
+.woocommerce-Addresses {
+  @apply grid gap-6 md:grid-cols-2;
+}
+.woocommerce-Address {
+  @apply rounded-2xl bg-white p-5 shadow-card;
+}
+.woocommerce-Address-title {
+  @apply mb-3 flex flex-wrap items-baseline justify-between gap-2;
+}
+.woocommerce-Address-title h2 {
+  @apply text-xl font-bold text-navy;
+}
+.woocommerce-Address address {
+  @apply not-italic leading-relaxed;
+}
+
+/* Login (and register, when it is switched on). */
+.woocommerce-account .sara-store-page .woocommerce > h2,
+#customer_login h2 {
+  @apply mb-4 text-2xl font-bold text-navy;
+}
+.woocommerce-account .sara-store-page .woocommerce > h2,
+.woocommerce-account .sara-store-page .woocommerce > form.login,
+.woocommerce-account .sara-store-page .woocommerce > form.lost_reset_password {
+  @apply w-full max-w-lg;
+}
+.woocommerce-account .sara-store-page .woocommerce > form.login {
+  @apply mb-0;
+}
+#customer_login {
+  @apply grid gap-8 md:grid-cols-2;
+}
+#customer_login form {
+  @apply rounded-2xl border border-solid border-surface-tint bg-white p-6 shadow-card;
+}
+.woocommerce-form-login__rememberme {
+  @apply mb-4;
+}
+.woocommerce-LostPassword {
+  @apply mt-4 text-sm;
+}
+.woocommerce-LostPassword a,
+.lost_password a {
+  @apply font-semibold text-teal-700 underline underline-offset-2 hover:text-navy;
+}
+form.lost_reset_password {
+  @apply rounded-2xl border border-solid border-surface-tint bg-white p-6 shadow-card;
+}
+form.lost_reset_password > p:first-child {
+  @apply mb-4 text-base text-ink-muted;
+}

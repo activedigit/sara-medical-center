@@ -25,4 +25,4 @@ On the occasion of the holy month of Ramadan, **Sarah Medical Center** announces
 - **Friday:** 09:00 - 14:00
 - **Saturday:** 09:00 - 23:30
 
-For inquiries: **04-884-8080**
+For inquiries: **<a href="tel:+97248848080" dir="ltr" class="whitespace-nowrap">04-884-8080</a>**

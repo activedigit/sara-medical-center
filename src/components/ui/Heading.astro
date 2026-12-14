@@ -1,4 +1,6 @@
 ---
+import NoWrapPlaces from './NoWrapPlaces.astro';
+
 type RevealVariant = '' | 'up' | 'fade' | 'scale' | 'start' | 'end';
 
 interface Props {
@@ -45,11 +47,11 @@ const showAccent = accent ?? !hasEyebrow;
   {...rest}
 >
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <Tag class:list={['ui-heading__title', sizeClass, 'font-bold text-navy text-balance']}>
+  <Tag class:list={['ui-heading__title', sizeClass, size === 'sm' || size === 'md' ? 'font-bold' : 'font-light tracking-tight', 'text-navy text-balance']}>
     <slot />
   </Tag>
   {showAccent && (
     <span class:list={['ui-heading__accent block h-[3px] w-12 rounded-full bg-teal', centered && 'mx-auto']} aria-hidden="true"></span>
   )}
-  {subtitle && <p class="ui-heading__subtitle text-lg md:text-xl text-ink-muted text-pretty">{subtitle}</p>}
+  {subtitle && <p class="ui-heading__subtitle text-lg md:text-xl text-ink-muted text-pretty"><NoWrapPlaces text={subtitle} /></p>}
 </div>

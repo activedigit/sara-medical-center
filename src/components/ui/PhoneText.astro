@@ -1,0 +1,25 @@
+---
+/**
+ * A line of text in which the center's phone number (SITE.phone.display) is shown as PhoneLink. A word written
+ * together with the number, such as the Hebrew prefix in "ל-04-884-8080", is kept on the same line as the number.
+ * Output is the text itself, escaped as usual, plus the link.
+ */
+import PhoneLink from './PhoneLink.astro';
+import { SITE } from '~/config/site';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const pieces = String(text ?? '').split(SITE.phone.display);
+// The number goes between consecutive pieces; the end of a piece without a space before the number is glued to it
+const items = pieces.map((piece, i) => {
+  const last = i === pieces.length - 1;
+  const glued = last ? '' : (piece.match(/\S+$/)?.[0] ?? '');
+  return { before: piece.slice(0, piece.length - glued.length), glued, phone: !last };
+});
+---
+{items.map(({ before, glued, phone }) => (
+  <Fragment>{before}{phone && (glued ? <span class="whitespace-nowrap">{glued}<PhoneLink /></span> : <PhoneLink />)}</Fragment>
+))}

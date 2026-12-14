@@ -5,7 +5,7 @@ import { useTranslations } from '@i18n/utils';
 
 const lang = 'he';
 const t = useTranslations(lang);
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Official logos live in public/images/funds. width/height keep each SVG's intrinsic aspect ratio
 // (no layout shift); logoH is the display height in rem, balanced by visual area so the four

@@ -61,9 +61,9 @@ export default {
         },
         surface: {
           DEFAULT: '#FFFFFF',
-          alt: '#FBF6ED',
-          tint: '#F2EBE0',
-          deep: '#E8DFD0',
+          alt: '#F2F5F9',
+          tint: '#E6ECF3',
+          deep: '#D5DEEA',
         },
       },
       fontFamily: {

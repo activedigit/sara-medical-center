@@ -39,7 +39,7 @@ const { service, lang, variant = 'compact', headingLevel = 3, class: className, 
 const t = useTranslations(lang);
 const data = service.data;
 const vars = toneVars(getServiceVisual(data.slug).tone);
-const href = `${import.meta.env.BASE_URL}/${lang}/services/${data.slug}`;
+const href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/services/${data.slug}`;
 const title = data.title[lang];
 const description = data.shortDescription[lang];
 const hours = data.hours?.[lang];

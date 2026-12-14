@@ -1,6 +1,7 @@
 ---
 import PageLayout from '@layouts/PageLayout.astro';
 import Heading from '@components/ui/Heading.astro';
+import PhoneLink from '@components/ui/PhoneLink.astro';
 import { useTranslations } from '@i18n/utils';
 
 const lang = 'he';
@@ -20,7 +21,7 @@ const t = useTranslations(lang);
       <h2 class="text-2xl font-bold text-navy mt-8">שימוש במידע</h2>
       <p>אנו משתמשים במידע שלכם רק למטרות יצירת קשר, אישור תורים ומתן שירותים רפואיים. איננו משתפים את הנתונים שלכם עם צדדים שלישיים ללא הסכמתכם המפורשת, למעט הנדרש על פי חוק.</p>
       <h2 class="text-2xl font-bold text-navy mt-8">הזכויות שלכם</h2>
-      <p>יש לכם זכות לעיין בנתונים שלכם, לערוך אותם או לבקש את מחיקתם בכל עת. ניתן לפנות אלינו בטלפון 04-884-8080.</p>
+      <p>יש לכם זכות לעיין בנתונים שלכם, לערוך אותם או לבקש את מחיקתם בכל עת. ניתן לפנות אלינו בטלפון <PhoneLink />.</p>
       <h2 class="text-2xl font-bold text-navy mt-8">אבטחה</h2>
       <p>אנו נוקטים באמצעים סבירים להגנת הנתונים שלכם מפני גישה לא מורשית, חשיפה או שינוי.</p>
     </div>

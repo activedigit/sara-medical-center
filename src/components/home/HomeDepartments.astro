@@ -1,0 +1,115 @@
+---
+/**
+ * Three department cards right under the home hero: urgent care, the dental clinic and orthopedics.
+ * The cards sit a little below the hero, clear of it. Orthopedics leads to the online store when the shop link-up is on,
+ * otherwise to the fracture care service page.
+ * Photos: public/images/departments/<key>.webp, 1200x750 objects on white (Freepik licence; ortho is a store product photo).
+ * Shown whole (object-contain) at the top of each card. On phones the cards sit in a horizontal swipe row (scroll snap), the next card peeking in.
+ */
+import type { LanguageCode } from '@i18n/utils';
+import Icon from '@components/ui/Icon.astro';
+import { shopEnabled, shopHomeUrl } from '~/config/shop';
+
+interface Props { lang: LanguageCode; }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+type L = Record<LanguageCode, string>;
+interface Dept { key: string; title: L; text: L; href: string; cta: L; external?: boolean }
+
+const details: L = { ar: 'التفاصيل', he: 'לפרטים', en: 'Learn more' };
+
+const depts: Dept[] = [
+  {
+    key: 'urgent',
+    title: { ar: 'طب الطوارئ', he: 'רפואה דחופה', en: 'Urgent Care' },
+    text: {
+      ar: 'علاج سريع للحالات العاجلة على يد طاقم طبي مختص، مع تصوير أشعة وتجبير في المكان.',
+      he: 'טיפול מהיר במצבים דחופים בידי צוות רפואי מומחה, עם צילום רנטגן וגיבוס במקום.',
+      en: 'Fast care for urgent cases by a specialist medical team, with on-site X-ray and casting.',
+    },
+    href: `${base}/${lang}/services/emergency`,
+    cta: details,
+  },
+  {
+    key: 'dental',
+    title: { ar: 'عيادة الأسنان', he: 'מרפאת שיניים', en: 'Dental Clinic' },
+    text: {
+      ar: 'فحص وتنظيف، حشوات وعلاجات، وعلاج طوارئ الأسنان على يد طاقم مختص.',
+      he: 'בדיקות וניקוי, סתימות וטיפולים, וטיפול בחירום שיניים בידי צוות מומחה.',
+      en: 'Check-ups and cleaning, fillings and treatments, and dental emergencies by a specialist team.',
+    },
+    href: `${base}/${lang}/services/dental`,
+    cta: details,
+  },
+  shopEnabled
+    ? {
+        key: 'ortho',
+        title: { ar: 'العظام', he: 'אורתופדיה', en: 'Orthopedics' },
+        text: {
+          ar: 'مستلزمات العظام في متجرنا الإلكتروني: دعامات وأحزمة ومستلزمات تأهيل، مع استلام من المركز أو توصيل.',
+          he: 'מוצרים אורתופדיים בחנות המקוונת שלנו: מגנים, תומכים ואביזרי שיקום, באיסוף מהמרכז או במשלוח.',
+          en: 'Orthopedic products in our online store: braces, supports and rehab aids, with pickup at the center or delivery.',
+        },
+        href: shopHomeUrl(lang),
+        cta: { ar: 'إلى المتجر', he: 'לחנות', en: 'Visit the store' },
+        external: true,
+      }
+    : {
+        key: 'ortho',
+        title: { ar: 'العظام', he: 'אורתופדיה', en: 'Orthopedics' },
+        text: {
+          ar: 'تجبير الكسور وخياطة الجروح وعلاج إصابات العظام والمفاصل.',
+          he: 'גיבוס שברים, תפירת פצעים וטיפול בפציעות של עצמות ומפרקים.',
+          en: 'Fracture casting, wound suturing and care for bone and joint injuries.',
+        },
+        href: `${base}/${lang}/services/fractures-suturing`,
+        cta: details,
+      },
+];
+
+const heading: L = { ar: 'أقسامنا', he: 'המחלקות שלנו', en: 'Our departments' };
+---
+<section class="relative z-10 bg-surface-alt pb-4 md:pb-6" aria-labelledby="home-departments-title">
+  <h2 id="home-departments-title" class="sr-only">{heading[lang]}</h2>
+  <div class="container max-w-[1280px]">
+    <ul role="list" class="dept-row relative -mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+      {depts.map((d) => (
+        <li class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
+          <a
+            href={d.href}
+            data-dept={d.key}
+            class="dept-card group flex h-full flex-col overflow-hidden rounded-2xl md:rounded-[1.5rem] bg-white shadow-card ring-1 ring-navy/5 transition-[transform,box-shadow] duration-300 ease-out-quint hover:-translate-y-1 hover:shadow-cardHover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal "
+          >
+            <span class="flex h-36 items-center justify-center overflow-hidden bg-white p-2 md:h-40 md:p-3 lg:h-44">
+              <img
+                src={`${base}/images/departments/${d.key}.webp`}
+                alt=""
+                width="1200"
+                height="750"
+                loading="eager"
+                decoding="async"
+                class="size-full object-contain transition-transform duration-500 ease-out-quint group-hover:scale-105"
+              />
+            </span>
+            <span class="flex min-w-0 flex-1 flex-col p-4 md:p-6">
+            <h3 class="text-lg font-semibold text-navy md:text-xl lg:text-2xl">{d.title[lang]}</h3>
+            <span class="mt-2 block h-1 w-8 rounded-full bg-teal md:mt-3 md:w-10" aria-hidden="true"></span>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted md:mt-3 md:text-[0.95rem]">{d.text[lang]}</p>
+            <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 md:mt-5 md:text-base">
+              {d.cta[lang]}
+              <Icon name="arrow-end" size={18} class="transition-transform duration-300 ease-out-quint group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+            </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Swipe row on phones: no visible scrollbar */
+  .dept-row { scrollbar-width: none; }
+  .dept-row::-webkit-scrollbar { display: none; }
+</style>

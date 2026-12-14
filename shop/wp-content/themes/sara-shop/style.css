@@ -1,0 +1,16 @@
+/*
+Theme Name: Sara Shop
+Theme URI: https://saramedical.co.il/
+Author: Active Digit
+Description: Classic WooCommerce theme for the Sarah Medical Center store. It repeats the chrome of the Sara site (emergency bar, header, navigation, language switcher, mobile menu, footer and quick contact buttons) in Arabic, Hebrew and English with Polylang, and styles every store view with the site's design tokens. The stylesheet is compiled with Tailwind into assets/css/theme.css (see README.md); this file only carries the theme header.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 8.0
+WC requires at least: 9.0
+WC tested up to: 11.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sara-shop
+Tags: e-commerce, rtl-language-support
+*/

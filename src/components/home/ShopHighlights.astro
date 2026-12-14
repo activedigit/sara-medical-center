@@ -1,0 +1,15 @@
+---
+/**
+ * Home page: orthopedic products from the online store.
+ * Renders only when the shop link-up is on (PUBLIC_SHOP_URL set at build time, see src/config/shop.ts); otherwise
+ * it outputs nothing and the page builds exactly as before. The section and its script live in
+ * ShopHighlightsSection.astro, so the script is only added to pages that actually show the section.
+ */
+import ShopHighlightsSection from './ShopHighlightsSection.astro';
+import { shopEnabled } from '~/config/shop';
+import type { LanguageCode } from '@i18n/languages';
+
+interface Props { lang: LanguageCode; }
+const { lang } = Astro.props;
+---
+{shopEnabled && <ShopHighlightsSection lang={lang} />}

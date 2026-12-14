@@ -1,0 +1,10 @@
+---
+/**
+ * The center's phone number inside running text: a tel link styled like the other links in body copy.
+ * dir="ltr" isolates the digits from the surrounding Arabic or Hebrew, so they read 04-884-8080 and never 8080-884-04
+ * (after Arabic letters the digit groups would otherwise be laid out right to left), and whitespace-nowrap keeps the
+ * number on one line (each hyphen is a line-break opportunity). No bidi control characters are needed.
+ */
+import { SITE } from '~/config/site';
+---
+<a href={SITE.phone.tel} dir="ltr" class="whitespace-nowrap text-teal-700 underline">{SITE.phone.display}</a>

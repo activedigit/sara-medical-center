@@ -17,9 +17,9 @@ const t = useTranslations(lang);
 <header class="site-header sticky top-0 z-[60] bg-white border-b border-surface-tint" data-site-header>
   <EmergencyBar lang={lang} />
   <div class="container max-w-[1280px] flex items-center justify-between gap-4 h-20 md:h-24">
-    <a href={`${import.meta.env.BASE_URL}/${lang}/`} class="flex items-center" aria-label={SITE.name[lang]}>
+    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/`} class="flex items-center" aria-label={SITE.name[lang]}>
       <img
-        src={`${import.meta.env.BASE_URL}/images/logo/sara-logo.jpg`}
+        src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/logo/sara-logo.jpg`}
         alt={SITE.name[lang]}
         width="80"
         height="80"
@@ -38,7 +38,7 @@ const t = useTranslations(lang);
         <Icon name="phone" size={16} />
         <span dir="ltr" class="font-bold">{SITE.phone.display}</span>
       </Button>
-      <Button variant="teal" size="sm" href={`${import.meta.env.BASE_URL}/${lang}/booking`} class="hidden xl:inline-flex">
+      <Button variant="teal" size="sm" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/booking`} class="hidden xl:inline-flex">
         {t('common.bookNow')}
       </Button>
       <MobileMenu lang={lang} pathname={pathname} />

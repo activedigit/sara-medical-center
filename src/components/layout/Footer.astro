@@ -1,7 +1,9 @@
 ---
 import { useTranslations, type LanguageCode } from '@i18n/utils';
 import { SITE } from '~/config/site';
+import { shopEnabled, shopHomeUrl } from '~/config/shop';
 import Icon from '@components/ui/Icon.astro';
+import NoWrapPlaces from '@components/ui/NoWrapPlaces.astro';
 
 interface Props { lang: LanguageCode; }
 const { lang } = Astro.props;
@@ -9,13 +11,19 @@ const t = useTranslations(lang);
 const year = 2026;
 
 const quickLinks = [
-  { href: `${import.meta.env.BASE_URL}/${lang}/about`, key: 'nav.about' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/services/`, key: 'nav.services' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/doctors/`, key: 'nav.doctors' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/insurance`, key: 'nav.insurance' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/news/`, key: 'nav.news' },
-  { href: `${import.meta.env.BASE_URL}/${lang}/booking`, key: 'nav.booking' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/about`, key: 'nav.about' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/services/`, key: 'nav.services' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/doctors/`, key: 'nav.doctors' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/insurance`, key: 'nav.insurance' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/news/`, key: 'nav.news' },
+  { href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/booking`, key: 'nav.booking' },
+  // Online store, last, only when PUBLIC_SHOP_URL is set at build time (src/config/shop.ts)
+  ...(shopEnabled ? [{ href: shopHomeUrl(lang), key: 'nav.shop' }] : []),
 ];
+
+// Bottom bar: from md up the floating Waze and call buttons (FloatingCTAs.astro, fixed bottom-6 end-6) sit at the
+// inline end of the viewport; md:pe-24 keeps the last link and its focus ring clear of them in both directions
+// (decision D5, the same token as the store footer). Column headings are h2 (page h1, then these sections).
 
 const hours = [
   { label: t('hours.sundayThursday'), value: '19:00 - 01:00' },
@@ -31,18 +39,18 @@ const hours = [
       <div class="space-y-4" data-reveal>
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-white p-1">
-            <img src={`${import.meta.env.BASE_URL}/images/logo/sara-logo.jpg`} alt={SITE.name[lang]} class="w-full h-full object-contain rounded-md" />
+            <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/logo/sara-logo.jpg`} alt={SITE.name[lang]} class="w-full h-full object-contain rounded-md" />
           </span>
           <div>
             <p class="font-bold text-lg">{SITE.shortName[lang]}</p>
-            <p class="text-xs text-white/70">{t('tagline')}</p>
+            <p class="text-xs text-white/70"><NoWrapPlaces text={t('tagline')} /></p>
           </div>
         </div>
-        <p class="text-sm text-white/80 leading-relaxed">{t('about.missionText')}</p>
+        <p class="text-sm text-white/80 leading-relaxed"><NoWrapPlaces text={t('about.missionText')} /></p>
       </div>
 
       <div data-reveal>
-        <h3 class="font-bold mb-4 text-teal">{t('footer.quickLinks')}</h3>
+        <h2 class="font-bold mb-4 text-teal">{t('footer.quickLinks')}</h2>
         <ul class="space-y-2 text-sm">
           {quickLinks.map((link) => (
             <li><a href={link.href} class="text-white/80 hover:text-teal transition-colors">{t(link.key)}</a></li>
@@ -51,7 +59,7 @@ const hours = [
       </div>
 
       <div data-reveal>
-        <h3 class="font-bold mb-4 text-teal">{t('footer.contactInfo')}</h3>
+        <h2 class="font-bold mb-4 text-teal">{t('footer.contactInfo')}</h2>
         <ul class="space-y-3 text-sm">
           <li class="flex items-start gap-2">
             <Icon name="phone" size={18} class="mt-0.5 flex-shrink-0 text-teal" />
@@ -59,7 +67,7 @@ const hours = [
           </li>
           <li class="flex items-start gap-2">
             <Icon name="map-pin" size={18} class="mt-0.5 flex-shrink-0 text-teal" />
-            <span class="text-white/90">{SITE.address[lang]}</span>
+            <span class="text-white/90"><NoWrapPlaces text={SITE.address[lang]} /></span>
           </li>
           <li class="flex items-start gap-2">
             <Icon name="mail" size={18} class="mt-0.5 flex-shrink-0 text-teal" />
@@ -81,7 +89,7 @@ const hours = [
       </div>
 
       <div data-reveal>
-        <h3 class="font-bold mb-4 text-teal">{t('footer.hours')}</h3>
+        <h2 class="font-bold mb-4 text-teal">{t('footer.hours')}</h2>
         <ul class="space-y-2 text-sm">
           {hours.map((row) => (
             <li class="flex justify-between gap-3">
@@ -97,12 +105,12 @@ const hours = [
 
   <div class="border-t border-white/10">
     <!-- Below md the fixed StickyMobileBar covers the bottom of the page: extra padding keeps these links above it -->
-    <div class="container max-w-[1280px] pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-white/60">
+    <div class="container max-w-[1280px] pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:py-6 md:pe-24 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-white/60">
       <p>© {year} {SITE.name[lang]}. {t('footer.rights')}.</p>
       <ul class="flex gap-4">
-        <li><a href={`${import.meta.env.BASE_URL}/${lang}/privacy`} class="hover:text-teal">{t('footer.privacyPolicy')}</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}/${lang}/accessibility`} class="hover:text-teal">{t('footer.accessibility')}</a></li>
-        <li><a href={`${import.meta.env.BASE_URL}/${lang}/contact`} class="hover:text-teal">{t('footer.publicFeedback')}</a></li>
+        <li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/privacy`} class="hover:text-teal">{t('footer.privacyPolicy')}</a></li>
+        <li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/accessibility`} class="hover:text-teal">{t('footer.accessibility')}</a></li>
+        <li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/contact`} class="hover:text-teal">{t('footer.publicFeedback')}</a></li>
       </ul>
     </div>
   </div>

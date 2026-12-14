@@ -19,7 +19,7 @@ const slug = post.slug.replace(/^[a-z]+\//, '');
 const localeCode = lang === 'ar' ? 'ar-EG' : lang === 'he' ? 'he-IL' : 'en-US';
 const formattedDate = new Intl.DateTimeFormat(localeCode, { year: 'numeric', month: 'long', day: 'numeric' }).format(post.data.publishDate);
 ---
-<Card href={`${import.meta.env.BASE_URL}/${lang}/news/${slug}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col group" data-reveal={reveal ? 'up' : undefined}>
+<Card href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang}/news/${slug}`} variant="outline" padding="md" hoverable={true} class="h-full flex flex-col group" data-reveal={reveal ? 'up' : undefined}>
   <NewsCover cover={post.data.cover} alt={post.data.heroImageAlt ?? post.data.title} class="news-cover" />
   <div class="flex flex-wrap gap-2 mb-3">
     {post.data.tags.slice(0, 2).map((tag) => (

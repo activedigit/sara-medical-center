@@ -1,0 +1,20 @@
+---
+/**
+ * Text in which hyphenated place names never break at the hyphen (decision D12): each match of PLACES is wrapped in
+ * <span class="whitespace-nowrap">, so "Umm al-Fahm", "A-Kuds", "אום אל-פחם" and "אל-קודס" each stay on one line.
+ * The strings keep the plain hyphen-minus, because U+2011 is missing from the Inter and Heebo web fonts and the same
+ * strings feed meta tags and JSON-LD. Use it only where the text is shown, never in attributes.
+ * Output is the text itself, escaped as usual, plus the spans. Arabic spells the names without a hyphen and is unchanged.
+ */
+interface Props {
+  text: string;
+}
+
+// A Hebrew prefix written together with the name ("באום אל-פחם") belongs to the same word and stays in the span
+const PLACES = /([א-ת]*אום אל-פחם|[א-ת]*אל-קודס|Umm al-Fahm|A-Kuds)/;
+
+const { text } = Astro.props;
+// split() with a capturing group puts each match at an odd index
+const parts = String(text ?? '').split(PLACES);
+---
+{parts.map((part, i) => (i % 2 === 1 ? <span class="whitespace-nowrap">{part}</span> : part))}

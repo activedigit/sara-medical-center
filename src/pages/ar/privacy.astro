@@ -1,6 +1,7 @@
 ---
 import PageLayout from '@layouts/PageLayout.astro';
 import Heading from '@components/ui/Heading.astro';
+import PhoneLink from '@components/ui/PhoneLink.astro';
 import { useTranslations } from '@i18n/utils';
 
 const lang = 'ar';
@@ -20,7 +21,7 @@ const t = useTranslations(lang);
       <h2 class="text-2xl font-bold text-navy mt-8">استخدام المعلومات</h2>
       <p>نستخدم معلوماتك فقط لأغراض التواصل معك، تأكيد المواعيد، وتقديم الخدمات الطبية. لا نشارك بياناتك مع أطراف ثالثة بدون موافقتك الصريحة، باستثناء ما يقتضيه القانون.</p>
       <h2 class="text-2xl font-bold text-navy mt-8">حقوقك</h2>
-      <p>لك الحق في الاطلاع على بياناتك، تعديلها، أو طلب حذفها في أي وقت. يمكنك التواصل معنا عبر الهاتف 04-884-8080.</p>
+      <p>لك الحق في الاطلاع على بياناتك، تعديلها، أو طلب حذفها في أي وقت. يمكنك التواصل معنا عبر الهاتف <PhoneLink />.</p>
       <h2 class="text-2xl font-bold text-navy mt-8">الأمان</h2>
       <p>نتخذ تدابير معقولة لحماية بياناتك من الوصول غير المصرح به أو الإفصاح أو التغيير.</p>
     </div>
